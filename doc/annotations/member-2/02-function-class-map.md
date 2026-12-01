@@ -99,4 +99,4 @@
 
 ## 4. 数据来源声明
 
-本文所有类名、方法名、常量名均来自 `src/maintained/src/net/micode/notes/ui/` 下 5 个文件的实际源码；未使用计划文档中的候选功能描述代替源码证据。
+本文所有类名、方法名、常量名均来自 `src/maintained/src/net/micode/notes/ui/` 下 5 个文件的实际源码。
