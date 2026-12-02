@@ -69,6 +69,8 @@
     <string name="menu_remove_remind">Delete reminder</string>
     <string name="menu_title_select_folder">Select folder</string>
     <string name="menu_move_parent_folder">Parent folder</string>
+    <string name="menu_undo">撤销</string>
+    <string name="menu_redo">重做</string>
     <string name="info_note_enter_desktop">Note added to home</string>
     <string name="alert_message_delete_folder">Confirm to delete folder and its notes?</string>
     <string name="alert_title_delete">Delete selected notes</string>
@@ -167,4 +169,36 @@
     <string name="reading_spacing_tight">Spacing: Tight</string>
     <string name="reading_spacing_normal">Spacing: Normal</string>
     <string name="reading_spacing_loose">Spacing: Loose</string>
+
+    <!-- M03 AI smart summary -->
+    <string name="menu_ai_summary">AI summary</string>
+    <string name="summary_title">AI summary</string>
+    <string name="summary_back">Back</string>
+    <string name="summary_empty_note">This note has no content</string>
+    <string name="summary_loading">Generating summary…</string>
+    <string name="summary_mock_hint">Demo mode: no data was sent</string>
+    <string name="summary_confirm_title">Send note to AI service?</string>
+    <string name="summary_confirm_message">The note text will be sent to the configured model service for summarization. It will not overwrite the original note.</string>
+    <string name="summary_continue">Continue</string>
+    <string name="summary_cancel">Cancel</string>
+    <string name="summary_cancelled">Summary cancelled</string>
+    <string name="summary_label_summary">Summary</string>
+    <string name="summary_label_points">Key points</string>
+    <string name="summary_label_keywords">Keywords</string>
+    <string name="summary_no_points">No key points</string>
+    <string name="summary_no_keywords">No keywords</string>
+    <string name="summary_copy">Copy</string>
+    <string name="summary_save_as_note">Save as note</string>
+    <string name="summary_regenerate">Regenerate</string>
+    <string name="summary_copied">Copied to clipboard</string>
+    <string name="summary_saved">Saved as a new note</string>
+    <string name="summary_save_failed">Failed to save note</string>
+    <string name="summary_error_empty_content">This note has no content to summarize</string>
+    <string name="summary_error_not_configured">AI service is not configured; running in demo mode</string>
+    <string name="summary_error_timeout">Request timed out</string>
+    <string name="summary_error_network">Network error</string>
+    <string name="summary_error_http">AI service error</string>
+    <string name="summary_error_invalid_json">Invalid model response</string>
+    <string name="summary_error_empty_response">Empty model response</string>
+    <string name="summary_error_unknown">Summary failed</string>
 </resources>

@@ -55,6 +55,28 @@
                 android:layout_marginLeft="2dip"
                 android:layout_marginRight="8dip"
                 android:textAppearance="@style/TextAppearanceSecondaryItem" />
+            <!-- 撤销按钮 -->
+            <ImageButton
+                android:id="@+id/btn_undo"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_gravity="center"
+                android:background="?android:attr/selectableItemBackground"
+                android:contentDescription="撤销"
+                android:src="@android:drawable/ic_menu_revert"
+                android:visibility="visible" />
+
+            <!-- 重做按钮 -->
+            <ImageButton
+                android:id="@+id/btn_redo"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_gravity="center"
+                android:layout_marginRight="50dp"
+                android:background="?android:attr/selectableItemBackground"
+                android:contentDescription="重做"
+                android:src="@android:drawable/ic_menu_rotate"
+                android:visibility="visible" />
 
             <ImageButton
                 android:layout_width="wrap_content"
@@ -138,6 +160,7 @@
         android:layout_width="wrap_content"
         android:background="@drawable/bg_color_btn_mask"
         android:layout_gravity="top|right" />
+
 
     <LinearLayout
         android:id="@+id/note_bg_color_selector"

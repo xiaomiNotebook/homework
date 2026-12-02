@@ -70,7 +70,9 @@ import java.util.HashSet;
 import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-
+import android.text.Editable;
+import android.text.TextWatcher;
+import java.util.Stack;
 
 /**
  * 便签编辑页，应用中最核心的界面。主要职责：
@@ -178,6 +180,10 @@ public class NoteEditActivity extends Activity implements OnClickListener,
     private String mUserQuery;
     private Pattern mPattern;
 
+    private Stack<String> mUndoStack = new Stack<>();
+    private Stack<String> mRedoStack = new Stack<>();
+    private boolean mIsUndoRedoAction = false;
+    private String mLastText = "";
     /**
      * 创建界面。savedInstanceState 为空说明是全新启动，需要根据 Intent 初始化数据（
      * initActivityState），失败就直接关闭页面；不为空说明是被系统回收后重建，数据恢复交给
@@ -476,6 +482,58 @@ public class NoteEditActivity extends Activity implements OnClickListener,
                 openOptionsMenu();
             }
         });
+        mLastText = mNoteEditor.getText().toString();
+        mNoteEditor.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {}
+
+            @Override
+            public void afterTextChanged(Editable s) {
+                if (!mIsUndoRedoAction) {
+                    String currentText = s.toString();
+                    if (!currentText.equals(mLastText)) {
+                        mUndoStack.push(mLastText);
+                        mLastText = currentText;
+                        mRedoStack.clear();
+                    }
+                }
+            }
+        });
+        // --- 绑定 M06 撤销与重做按钮 ---
+        findViewById(R.id.btn_undo).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if (!mUndoStack.isEmpty()) {
+                    mIsUndoRedoAction = true;
+                    mRedoStack.push(mLastText);
+                    mLastText = mUndoStack.pop();
+                    mNoteEditor.setText(mLastText);
+                    mNoteEditor.setSelection(mLastText.length());
+                    mIsUndoRedoAction = false;
+                } else {
+                    Toast.makeText(NoteEditActivity.this, "没有可撤销的操作", Toast.LENGTH_SHORT).show();
+                }
+            }
+        });
+
+        findViewById(R.id.btn_redo).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if (!mRedoStack.isEmpty()) {
+                    mIsUndoRedoAction = true;
+                    mUndoStack.push(mLastText);
+                    mLastText = mRedoStack.pop();
+                    mNoteEditor.setText(mLastText);
+                    mNoteEditor.setSelection(mLastText.length());
+                    mIsUndoRedoAction = false;
+                } else {
+                    Toast.makeText(NoteEditActivity.this, "没有可重做的操作", Toast.LENGTH_SHORT).show();
+                }
+            }
+        });
     }
 
     // 离开界面（切到后台、按返回、被其他页面覆盖）时自动保存，用户不需要手动点保存；随后收
@@ -621,6 +679,31 @@ public class NoteEditActivity extends Activity implements OnClickListener,
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
         switch (item.getItemId()) {
+            case R.id.menu_undo:
+                if (!mUndoStack.isEmpty()) {
+                    mIsUndoRedoAction = true;
+                    mRedoStack.push(mLastText);
+                    mLastText = mUndoStack.pop();
+                    mNoteEditor.setText(mLastText);
+                    mNoteEditor.setSelection(mLastText.length());
+                    mIsUndoRedoAction = false;
+                } else {
+                    Toast.makeText(this, "没有可撤销的操作", Toast.LENGTH_SHORT).show();
+                }
+                break;
+
+            case R.id.menu_redo:
+                if (!mRedoStack.isEmpty()) {
+                    mIsUndoRedoAction = true;
+                    mUndoStack.push(mLastText);
+                    mLastText = mRedoStack.pop();
+                    mNoteEditor.setText(mLastText);
+                    mNoteEditor.setSelection(mLastText.length());
+                    mIsUndoRedoAction = false;
+                } else {
+                    Toast.makeText(this, "没有可重做的操作", Toast.LENGTH_SHORT).show();
+                }
+                break;
             case R.id.menu_new_note:
                 createNewNote();
                 break;
@@ -651,6 +734,9 @@ public class NoteEditActivity extends Activity implements OnClickListener,
                 break;
             case R.id.menu_reading_mode:
                 openReadingMode();
+                break;
+            case R.id.menu_ai_summary:
+                openAiSummary();
                 break;
             case R.id.menu_share:
                 getWorkingText();
@@ -1017,6 +1103,24 @@ public class NoteEditActivity extends Activity implements OnClickListener,
         saveNote();
         Intent intent = new Intent(this, NoteReadingActivity.class);
         intent.putExtra(NoteReadingActivity.EXTRA_NOTE_ID, mWorkingNote.getNoteId());
+        startActivity(intent);
+    }
+
+    /**
+     * M03：进入 AI 摘要页。
+     *
+     * <p>与阅读模式一致：先 saveNote() 保证摘要页读到最新正文，只传 noteId 小参数，
+     * 正文由摘要页只读查询；是否发送内容由摘要页内的确认框决定，本方法不发起任何请求。
+     * 新建便签在空内容时不会入库，此时给出提示而不跳转。
+     */
+    private void openAiSummary() {
+        saveNote();
+        if (mWorkingNote.getNoteId() <= 0) {
+            Toast.makeText(this, R.string.summary_error_empty_content, Toast.LENGTH_SHORT).show();
+            return;
+        }
+        Intent intent = new Intent(this, NoteSummaryActivity.class);
+        intent.putExtra(NoteSummaryActivity.EXTRA_NOTE_ID, mWorkingNote.getNoteId());
         startActivity(intent);
     }
 
