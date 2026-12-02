@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!-- Copyright (c) 2010-2011, The MiCode Open Source Community (www.micode.net)
+
+     Licensed under the Apache License, Version 2.0 (the "License");
+     you may not use this file except in compliance with the License.
+     You may obtain a copy of the License at
+
+          http://www.apache.org/licenses/LICENSE-2.0
+
+     Unless required by applicable law or agreed to in writing, software
+     distributed under the License is distributed on an "AS IS" BASIS,
+     WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+     See the License for the specific language governing permissions and
+     limitations under the License.
+-->
+
+<resources>
+    <color name="user_query_highlight">#335b5b5b</color>
+
+    <!-- M03 AI 摘要页配色（浅色主题，与全局 Holo.Light 协调） -->
+    <color name="summary_brand">#5B6EE1</color>
+    <color name="summary_brand_dark">#3F51B5</color>
+    <color name="summary_brand_light">#EEF1FF</color>
+    <color name="summary_page_bg">#F4F6FB</color>
+    <color name="summary_card_bg">#FFFFFF</color>
+    <color name="summary_text_primary">#263238</color>
+    <color name="summary_text_secondary">#5C6A79</color>
+    <color name="summary_divider">#E6EAF3</color>
+    <color name="summary_accent_summary">#5B6EE1</color>
+    <color name="summary_accent_points">#F0A030</color>
+    <color name="summary_accent_keywords">#2EAD6B</color>
+    <color name="summary_button_disabled">#D5DAE5</color>
+</resources>
