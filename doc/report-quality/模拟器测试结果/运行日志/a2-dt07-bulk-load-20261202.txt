@@ -1,0 +1,439 @@
+--------- beginning of main
+12-02 10:37:30.768  6681  6681 I AconfigPackage: com.android.nfc.module.flags is mapped to com.android.nfcservices
+12-02 10:37:30.768  6681  6681 I AconfigPackage: com.android.adservices.ondevicepersonalization.flags is mapped to com.android.ondevicepersonalization
+12-02 10:37:30.768  6681  6681 I AconfigPackage: com.android.adbd.flags is mapped to com.android.adbd
+12-02 10:37:30.768  6681  6681 I AconfigPackage: com.android.bluetooth.flags is mapped to com.android.bt
+12-02 10:37:30.769  6681  6681 I AconfigPackage: com.android.devicelock.flags is mapped to com.android.devicelock
+12-02 10:37:30.769  6681  6681 I AconfigPackage: android.os.profiling is mapped to com.android.profiling
+12-02 10:37:30.769  6681  6681 I AconfigPackage: android.os.profiling.anomaly.flags is mapped to com.android.profiling
+12-02 10:37:30.769  6681  6681 I AconfigPackage: com.android.os.statsd.flags is mapped to com.android.os.statsd
+12-02 10:37:30.770  6681  6681 I AconfigPackage: com.android.rkpd.flags is mapped to com.android.rkpd
+12-02 10:37:30.770  6681  6681 I AconfigPackage: com.android.cellbroadcastreceiver.flags is mapped to com.android.cellbroadcast
+12-02 10:37:30.770  6681  6681 I AconfigPackage: com.android.adservices.flags is mapped to com.android.adservices
+12-02 10:37:30.770  6681  6681 I AconfigPackage: com.android.sdksandbox.flags is mapped to com.android.adservices
+12-02 10:37:30.770  6681  6681 I AconfigPackage: com.android.uwb.flags is mapped to com.android.uwb
+12-02 10:37:30.770  6681  6681 I AconfigPackage: com.android.ranging.flags is mapped to com.android.uwb
+12-02 10:37:30.770  6681  6681 I AconfigPackage: android.graphics.pdf.flags is mapped to com.android.mediaprovider
+12-02 10:37:30.770  6681  6681 I AconfigPackage: com.android.providers.media.flags is mapped to com.android.mediaprovider
+12-02 10:37:30.770  6681  6681 I AconfigPackage: android.graphics.pdf.flags.readonly is mapped to com.android.mediaprovider
+12-02 10:37:30.770  6681  6681 I AconfigPackage: com.android.tethering.mainline.beta is mapped to com.android.tethering
+12-02 10:37:30.770  6681  6681 I AconfigPackage: android.net.http is mapped to com.android.tethering
+12-02 10:37:30.770  6681  6681 I AconfigPackage: com.android.tethering.readonly.flags is mapped to com.android.tethering
+12-02 10:37:30.770  6681  6681 I AconfigPackage: android.net.vcn is mapped to com.android.tethering
+12-02 10:37:30.770  6681  6681 I AconfigPackage: com.android.net.flags is mapped to com.android.tethering
+12-02 10:37:30.770  6681  6681 I AconfigPackage: com.android.tethering.beta.test is mapped to com.android.tethering
+12-02 10:37:30.770  6681  6681 I AconfigPackage: com.android.nearby.flags is mapped to com.android.tethering
+12-02 10:37:30.770  6681  6681 I AconfigPackage: com.android.net.ct.flags is mapped to com.android.tethering
+12-02 10:37:30.770  6681  6681 I AconfigPackage: com.android.net.thread.flags is mapped to com.android.tethering
+12-02 10:37:30.770  6681  6681 I AconfigPackage: com.android.system.virtualmachine.flags is mapped to com.android.virt
+12-02 10:37:30.770  6681  6681 E FeatureFlagsImplExport: android.os.flagging.AconfigStorageReadException: ERROR_PACKAGE_NOT_FOUND: package android.xr cannot be found on the device
+12-02 10:37:30.774  6681  6681 D UiAutomationConnection: Created on user UserHandle{0}
+12-02 10:37:30.774  6681  6681 I UiAutomation: Initialized for user 0 on display 0
+12-02 10:37:30.775  6681  6681 W UiAutomation: Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+--------- beginning of system
+12-02 10:37:30.777   813  2249 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-02 10:37:30.777   813  2249 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation, flags=0x0) when called by user 0
+12-02 10:37:30.778   813  2249 V AccessibilityManagerService: onUserStateChangedLocked for userId: 0, forceUpdate: false
+12-02 10:37:30.781   813  2249 V AccessibilityUserState: updateShortcutTargets: type:accessibility_shortcut_target_service, current:{}, new:{}
+12-02 10:37:30.781   813  2249 V AccessibilityUserState: updateShortcutTargets: type:accessibility_button_targets, current:{}, new:{}
+12-02 10:37:30.781  2635  3069 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-02 10:37:30.781   813  2249 V AccessibilityUserState: updateShortcutTargets: type:accessibility_gesture_targets, current:{}, new:{}
+12-02 10:37:30.782   813  2249 V AccessibilityUserState: updateShortcutTargets: type:accessibility_qs_targets, current:{}, new:{}
+12-02 10:37:30.782   813  2249 V AccessibilityUserState: updateShortcutTargets: type:accessibility_key_gesture_targets, current:{}, new:{}
+12-02 10:37:30.782   813  2249 W MagnificationConnectionManager: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-02 10:37:30.783  2635  2782 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-02 10:37:30.784  2635  2782 I AiAiEcho: EchoTargets: 
+12-02 10:37:30.784  2635  2782 I AiAiEcho: Filtered by AiAi flag check: 
+12-02 10:37:30.784  2635  2782 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-02 10:37:30.784  2635  2782 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-02 10:37:30.785  2635  2782 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-02 10:37:30.785   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:30.786  2635  2782 I AiAiEcho: EchoTargets: 
+12-02 10:37:30.786  2635  2782 I AiAiEcho: Filtered by AiAi flag check: 
+12-02 10:37:30.786  2635  2782 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-02 10:37:30.786  2635  2782 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-02 10:37:30.786   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:30.786   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:30.787  2635  2782 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-02 10:37:30.787  2635  2782 I AiAiEcho: EchoTargets: 
+12-02 10:37:30.787  2635  2782 I AiAiEcho: Filtered by AiAi flag check: 
+12-02 10:37:30.787  2635  2782 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-02 10:37:30.787  2635  2782 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-02 10:37:30.787   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:30.788  2635  2782 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface ambientcue with targets# 0 (types=[])
+12-02 10:37:30.788   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:30.789  2635  2782 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-02 10:37:30.789   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:30.789   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:30.789  2635  2782 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-02 10:37:30.789   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:30.789  1090  1294 I AmbientCueRepository: Receiving SmartSpace targets # 0
+12-02 10:37:30.789   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:30.789   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:30.790   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:30.790   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:30.791   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:30.791   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:30.791   813  1915 V AccessibilityManagerService: onUserStateChangedLocked for userId: 0, forceUpdate: false
+12-02 10:37:30.792  1090  1090 W SsPagerDots: Total number of pages invalid: 0. Assuming 1 page.
+12-02 10:37:30.797   813  1915 V AccessibilityUserState: updateShortcutTargets: type:accessibility_shortcut_target_service, current:{}, new:{}
+12-02 10:37:30.797   813  1915 V AccessibilityUserState: updateShortcutTargets: type:accessibility_button_targets, current:{}, new:{}
+12-02 10:37:30.798   813  1915 V AccessibilityUserState: updateShortcutTargets: type:accessibility_gesture_targets, current:{}, new:{}
+12-02 10:37:30.798   813  1915 V AccessibilityUserState: updateShortcutTargets: type:accessibility_qs_targets, current:{}, new:{}
+12-02 10:37:30.798   813  1915 V AccessibilityUserState: updateShortcutTargets: type:accessibility_key_gesture_targets, current:{}, new:{}
+12-02 10:37:30.798   813  1915 W MagnificationConnectionManager: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-02 10:37:30.798  2635  3069 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-02 10:37:30.799   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:30.800   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:30.800   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:30.801   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:30.801   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:30.801   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:30.801   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:30.801  2635  2782 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-02 10:37:30.801   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:30.801   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:30.802  2635  2782 I AiAiEcho: EchoTargets: 
+12-02 10:37:30.802  2635  2782 I AiAiEcho: Filtered by AiAi flag check: 
+12-02 10:37:30.802  2635  2782 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-02 10:37:30.802   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:30.803   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:30.803   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:30.803   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:30.803   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:30.803   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:30.804   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:30.805   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:30.805   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:30.805   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:30.805   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:30.805   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:30.805   813   813 D BatterySaverPolicy: accessibility changed to true, updating policy.
+12-02 10:37:30.805  2635  2782 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-02 10:37:30.810  2635  2782 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-02 10:37:30.812  2635  2782 I AiAiEcho: EchoTargets: 
+12-02 10:37:30.812  2635  2782 I AiAiEcho: Filtered by AiAi flag check: 
+12-02 10:37:30.812  2635  2782 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-02 10:37:30.812  2635  2782 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-02 10:37:30.812  2635  2782 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-02 10:37:30.813  2635  2782 I AiAiEcho: EchoTargets: 
+12-02 10:37:30.813  2635  2782 I AiAiEcho: Filtered by AiAi flag check: 
+12-02 10:37:30.813  2635  2782 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-02 10:37:30.813  2635  2782 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-02 10:37:30.813  2635  2782 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface ambientcue with targets# 0 (types=[])
+12-02 10:37:30.814  1090  1294 I AmbientCueRepository: Receiving SmartSpace targets # 0
+12-02 10:37:30.818  2635  2782 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-02 10:37:30.821  2635  2782 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-02 10:37:30.821   813  1703 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+12-02 10:37:30.824   813  1150 D AccessibilityManagerService: .getAccessibilityShortcutTargets {shortcutType=32, userId=0}
+12-02 10:37:30.830  1090  1090 W SsPagerDots: Total number of pages invalid: 0. Assuming 1 page.
+12-02 10:37:31.898  6681  6681 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@31593; boundsInParent: Rect(0, 0 - 974, 61); boundsInScreen: Rect(53, 2368 - 1027, 2337); boundsInWindow: Rect(53, 2368 - 1027, 2337); packageName: net.micode.notes; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; granularScrollingSupported: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-02 10:37:31.899  6681  6681 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@aa2e; boundsInParent: Rect(0, 0 - 1080, 0); boundsInScreen: Rect(0, 2337 - 1080, 2337); boundsInWindow: Rect(0, 2337 - 1080, 2337); packageName: net.micode.notes; className: android.widget.FrameLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: android:id/split_action_bar; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; granularScrollingSupported: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-02 10:37:31.901  6681  6681 W AccessibilityNodeInfoDumper: Fetch time: 68ms
+12-02 10:37:31.904   813  1150 V AccessibilityManagerService: onUserStateChangedLocked for userId: 0, forceUpdate: false
+12-02 10:37:31.906   813  1150 V AccessibilityUserState: updateShortcutTargets: type:accessibility_shortcut_target_service, current:{}, new:{}
+12-02 10:37:31.906   813  1150 V AccessibilityUserState: updateShortcutTargets: type:accessibility_button_targets, current:{}, new:{}
+12-02 10:37:31.906   813  1150 V AccessibilityUserState: updateShortcutTargets: type:accessibility_gesture_targets, current:{}, new:{}
+12-02 10:37:31.906   813  1150 V AccessibilityUserState: updateShortcutTargets: type:accessibility_qs_targets, current:{}, new:{}
+12-02 10:37:31.906   813  1150 V AccessibilityUserState: updateShortcutTargets: type:accessibility_key_gesture_targets, current:{}, new:{}
+12-02 10:37:31.906   813  1150 W MagnificationConnectionManager: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-02 10:37:31.907   813  1150 D AccessibilityManagerService: restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+12-02 10:37:31.908   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:31.908  2635  2647 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-02 10:37:31.908   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:31.908   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:31.908   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:31.909   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:31.909   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:31.909   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:31.909   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:31.910   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:31.910   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:31.911  2635  2782 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-02 10:37:31.912  2635  2782 I AiAiEcho: EchoTargets: 
+12-02 10:37:31.912  2635  2782 I AiAiEcho: Filtered by AiAi flag check: 
+12-02 10:37:31.912  2635  2782 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-02 10:37:31.912  2635  2782 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-02 10:37:31.912   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:31.913   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:31.913   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:31.913   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:31.913  2635  2782 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-02 10:37:31.913  2635  2782 I AiAiEcho: EchoTargets: 
+12-02 10:37:31.913  2635  2782 I AiAiEcho: Filtered by AiAi flag check: 
+12-02 10:37:31.913  2635  2782 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-02 10:37:31.913  2635  2782 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-02 10:37:31.913  2635  2782 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-02 10:37:31.913  2635  2782 I AiAiEcho: EchoTargets: 
+12-02 10:37:31.913  2635  2782 I AiAiEcho: Filtered by AiAi flag check: 
+12-02 10:37:31.913  2635  2782 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-02 10:37:31.913  2635  2782 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-02 10:37:31.916  2635  2782 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface ambientcue with targets# 0 (types=[])
+12-02 10:37:31.916  6681  6681 D AndroidRuntime: Shutting down VM
+12-02 10:37:31.917  2635  2782 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-02 10:37:31.918  6681  6691 W libbinder.IPCThreadState: call to talkWithDriver in joinThreadPool returned error: -9 (Bad file descriptor), FD: -1
+12-02 10:37:31.917  1090  1294 I AmbientCueRepository: Receiving SmartSpace targets # 0
+12-02 10:37:31.918  6681  6694 W libbinder.IPCThreadState: call to talkWithDriver in joinThreadPool returned error: -9 (Bad file descriptor), FD: -1
+12-02 10:37:31.918  2635  2782 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-02 10:37:31.919  6681  6690 W libbinder.IPCThreadState: call to talkWithDriver in joinThreadPool returned error: -9 (Bad file descriptor), FD: -1
+12-02 10:37:31.920   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:31.920   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:31.920   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:31.921   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:31.921   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:31.921   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:31.921   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:31.921   813   813 D BatterySaverPolicy: accessibility changed to false, updating policy.
+12-02 10:37:31.927  1090  1090 W SsPagerDots: Total number of pages invalid: 0. Assuming 1 page.
+12-02 10:37:36.791   813   933 D ActivityManager: freezing 1778 com.google.android.gms
+12-02 10:37:37.362  6700  6700 W libbinder.BackendUnifiedServiceManager: Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: package
+12-02 10:37:37.518  2585  2585 I artd    : GetBestInfo: odex next to the dex file (/product/priv-app/PrebuiltGmsCore/oat/x86_64/PrebuiltGmsCore.odex) is kOatUpToDate with filter 'verify' executable 'false'
+12-02 10:37:37.519  2585  2585 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000001/CronetDynamite.apk has no usable artifacts
+12-02 10:37:37.521  2585  2585 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000002/DynamiteLoader.apk has no usable artifacts
+12-02 10:37:37.524  2585  2585 I artd    : GetBestInfo: vdex next to the dex file (/data/user/0/com.google.android.gms/app_dg_cache/9BCBC14EE674B00B958D4B0C5B4BD883630AA39E/oat/x86_64/the.vdex) is kOatUpToDate with filter 'verify' executable 'false'
+12-02 10:37:37.525   813   834 I system_server: Background young concurrent mark compact GC freed 23MB AllocSpace bytes, 8(160KB) LOS objects, 39% free, 34MB/56MB, paused 5.267ms,1.741ms total 119.792ms
+12-02 10:37:37.526  2585  5865 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000006/MapsDynamite.apk has no usable artifacts
+12-02 10:37:37.528  2585  5865 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000005/GoogleCertificates.apk has no usable artifacts
+12-02 10:37:37.530  2585  5865 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000007/MeasurementDynamite.apk has no usable artifacts
+12-02 10:37:39.122  1227  1357 D SatelliteController: iisInCarrierRoamingNbIotNtn: satellite is disabled
+12-02 10:37:39.130  1227  1357 D SatelliteController: getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-02 10:37:40.832   813   858 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:40.832   813   858 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:41.908   813   858 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:45.460  6713  6713 W libbinder.BackendUnifiedServiceManager: Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: SurfaceFlingerAIDL
+12-02 10:37:45.461  6713  6713 W libbinder.BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-02 10:37:45.461  6713  6713 W libbinder.ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-02 10:37:46.236  6717  6717 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-02 10:37:46.246  6717  6717 I AndroidRuntime: Using default boot image
+12-02 10:37:46.247  6717  6717 I AndroidRuntime: Leaving lock profiling enabled
+12-02 10:37:46.251  6717  6717 I app_process: Using CollectorTypeCMC GC.
+12-02 10:37:46.359  6717  6717 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-02 10:37:46.372  6717  6717 D nativeloader: Load libicu_jni.so using APEX ns com_android_art for caller /apex/com.android.art/javalib/core-oj.jar: ok
+12-02 10:37:46.372  6717  6717 D app_process: u_setTimeZoneFilesDirectory("/apex/com.android.tzdata/etc/tz/versioned/9/icu") succeeded. 
+12-02 10:37:46.373  6717  6717 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt76l.dat
+12-02 10:37:46.373  6717  6717 D nativeloader: Load libjavacore.so using APEX ns com_android_art for caller /apex/com.android.art/javalib/core-oj.jar: ok
+12-02 10:37:46.375  6717  6717 D nativeloader: Load libopenjdk.so using APEX ns com_android_art for caller /apex/com.android.art/javalib/core-oj.jar: ok
+12-02 10:37:46.377  6717  6717 I app_process: Priority-to-niceness mapping: 19, 16, 13, 10, 0, -2, -4, -5, -6, -8
+12-02 10:37:46.378  6717  6717 W app_process: Unexpected CPU variant for x86: x86_64.
+12-02 10:37:46.378  6717  6717 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, alderlake, default
+12-02 10:37:46.381  6717  6717 W app_process: ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*1947731759]#PCL[/system/framework/android.test.mock.jar*3673435773]} | PCL[])
+12-02 10:37:46.382  6717  6717 W app_process: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*3527284906]{PCL[/system/framework/android.test.base.jar*1947731759]#PCL[/system/framework/android.test.mock.jar*3673435773]}#PCL[/system/framework/android.test.base.jar*1947731759]} | PCL[/system/framework/android.test.runner.jar*3527284906])
+12-02 10:37:46.411  6717  6717 D nativeloader: Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+12-02 10:37:46.412  6717  6717 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-02 10:37:46.419  6717  6717 I AconfigPackage: android.media.swcodec.flags is mapped to com.android.media.swcodec
+12-02 10:37:46.419  6717  6717 I AconfigPackage: com.android.permission.flags is mapped to com.android.permission
+12-02 10:37:46.419  6717  6717 I AconfigPackage: com.android.permissioncontroller.flags is mapped to com.android.permission
+12-02 10:37:46.420  6717  6717 I AconfigPackage: com.android.icu is mapped to com.android.i18n
+12-02 10:37:46.420  6717  6717 I AconfigPackage: com.android.appsearch.flags is mapped to com.android.appsearch
+12-02 10:37:46.421  6717  6717 I AconfigPackage: android.uprobestats.mainline.flags is mapped to com.android.uprobestats
+12-02 10:37:46.421  6717  6717 I AconfigPackage: com.android.crashrecovery.flags is mapped to com.android.crashrecovery
+12-02 10:37:46.421  6717  6717 I AconfigPackage: android.provider.flags is mapped to com.android.configinfrastructure
+12-02 10:37:46.421  6717  6717 I AconfigPackage: com.android.server.deviceconfig is mapped to com.android.configinfrastructure
+12-02 10:37:46.421  6717  6717 I AconfigPackage: com.android.compos.flags is mapped to com.android.compos
+12-02 10:37:46.421  6717  6717 I AconfigPackage: com.android.art.flags is mapped to com.android.art
+12-02 10:37:46.421  6717  6717 I AconfigPackage: com.android.art.rw.flags is mapped to com.android.art
+12-02 10:37:46.421  6717  6717 I AconfigPackage: com.android.libcore is mapped to com.android.art
+12-02 10:37:46.421  6717  6717 I AconfigPackage: com.android.telephony.flags is mapped to com.android.telephonycore
+12-02 10:37:46.421  6717  6717 I AconfigPackage: com.android.media.extractor.flags is mapped to com.android.media
+12-02 10:37:46.421  6717  6717 I AconfigPackage: com.android.media.mainline.flags is mapped to com.android.media
+12-02 10:37:46.421  6717  6717 I AconfigPackage: com.android.wifi.flags is mapped to com.android.wifi
+12-02 10:37:46.421  6717  6717 I AconfigPackage: com.android.org.conscrypt.flags is mapped to com.android.conscrypt
+12-02 10:37:46.421  6717  6717 I AconfigPackage: com.android.org.conscrypt.net.flags is mapped to com.android.conscrypt
+12-02 10:37:46.421  6717  6717 I AconfigPackage: com.android.healthfitness.flags is mapped to com.android.healthfitness
+12-02 10:37:46.421  6717  6717 I AconfigPackage: com.android.ipsec.flags is mapped to com.android.ipsec
+12-02 10:37:46.422  6717  6717 I AconfigPackage: com.android.nfc.module.flags is mapped to com.android.nfcservices
+12-02 10:37:46.423  6717  6717 I AconfigPackage: com.android.adservices.ondevicepersonalization.flags is mapped to com.android.ondevicepersonalization
+12-02 10:37:46.423  6717  6717 I AconfigPackage: com.android.adbd.flags is mapped to com.android.adbd
+12-02 10:37:46.424  6717  6717 I AconfigPackage: com.android.bluetooth.flags is mapped to com.android.bt
+12-02 10:37:46.424  6717  6717 I AconfigPackage: com.android.devicelock.flags is mapped to com.android.devicelock
+12-02 10:37:46.424  6717  6717 I AconfigPackage: android.os.profiling is mapped to com.android.profiling
+12-02 10:37:46.425  6717  6717 I AconfigPackage: android.os.profiling.anomaly.flags is mapped to com.android.profiling
+12-02 10:37:46.426  6717  6717 I AconfigPackage: com.android.os.statsd.flags is mapped to com.android.os.statsd
+12-02 10:37:46.426  6717  6717 I AconfigPackage: com.android.rkpd.flags is mapped to com.android.rkpd
+12-02 10:37:46.426  6717  6717 I AconfigPackage: com.android.cellbroadcastreceiver.flags is mapped to com.android.cellbroadcast
+12-02 10:37:46.426  6717  6717 I AconfigPackage: com.android.adservices.flags is mapped to com.android.adservices
+12-02 10:37:46.426  6717  6717 I AconfigPackage: com.android.sdksandbox.flags is mapped to com.android.adservices
+12-02 10:37:46.426  6717  6717 I AconfigPackage: com.android.uwb.flags is mapped to com.android.uwb
+12-02 10:37:46.426  6717  6717 I AconfigPackage: com.android.ranging.flags is mapped to com.android.uwb
+12-02 10:37:46.426  6717  6717 I AconfigPackage: android.graphics.pdf.flags is mapped to com.android.mediaprovider
+12-02 10:37:46.426  6717  6717 I AconfigPackage: com.android.providers.media.flags is mapped to com.android.mediaprovider
+12-02 10:37:46.426  6717  6717 I AconfigPackage: android.graphics.pdf.flags.readonly is mapped to com.android.mediaprovider
+12-02 10:37:46.427  6717  6717 I AconfigPackage: com.android.tethering.mainline.beta is mapped to com.android.tethering
+12-02 10:37:46.427  6717  6717 I AconfigPackage: android.net.http is mapped to com.android.tethering
+12-02 10:37:46.427  6717  6717 I AconfigPackage: com.android.tethering.readonly.flags is mapped to com.android.tethering
+12-02 10:37:46.427  6717  6717 I AconfigPackage: android.net.vcn is mapped to com.android.tethering
+12-02 10:37:46.427  6717  6717 I AconfigPackage: com.android.net.flags is mapped to com.android.tethering
+12-02 10:37:46.427  6717  6717 I AconfigPackage: com.android.tethering.beta.test is mapped to com.android.tethering
+12-02 10:37:46.427  6717  6717 I AconfigPackage: com.android.nearby.flags is mapped to com.android.tethering
+12-02 10:37:46.427  6717  6717 I AconfigPackage: com.android.net.ct.flags is mapped to com.android.tethering
+12-02 10:37:46.427  6717  6717 I AconfigPackage: com.android.net.thread.flags is mapped to com.android.tethering
+12-02 10:37:46.427  6717  6717 I AconfigPackage: com.android.system.virtualmachine.flags is mapped to com.android.virt
+12-02 10:37:46.427  6717  6717 E FeatureFlagsImplExport: android.os.flagging.AconfigStorageReadException: ERROR_PACKAGE_NOT_FOUND: package android.xr cannot be found on the device
+12-02 10:37:46.431  6717  6717 D UiAutomationConnection: Created on user UserHandle{0}
+12-02 10:37:46.431  6717  6717 I UiAutomation: Initialized for user 0 on display 0
+12-02 10:37:46.431  6717  6717 W UiAutomation: Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-02 10:37:46.434   813   838 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-02 10:37:46.434   813   838 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation, flags=0x0) when called by user 0
+12-02 10:37:46.434   813   838 V AccessibilityManagerService: onUserStateChangedLocked for userId: 0, forceUpdate: false
+12-02 10:37:46.435   813   838 V AccessibilityUserState: updateShortcutTargets: type:accessibility_shortcut_target_service, current:{}, new:{}
+12-02 10:37:46.436   813   838 V AccessibilityUserState: updateShortcutTargets: type:accessibility_button_targets, current:{}, new:{}
+12-02 10:37:46.437   813   838 V AccessibilityUserState: updateShortcutTargets: type:accessibility_gesture_targets, current:{}, new:{}
+12-02 10:37:46.437   813   838 V AccessibilityUserState: updateShortcutTargets: type:accessibility_qs_targets, current:{}, new:{}
+12-02 10:37:46.437   813   838 V AccessibilityUserState: updateShortcutTargets: type:accessibility_key_gesture_targets, current:{}, new:{}
+12-02 10:37:46.437   813   838 W MagnificationConnectionManager: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-02 10:37:46.437  2635  2647 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-02 10:37:46.439  2635  2782 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-02 10:37:46.439  2635  2782 I AiAiEcho: EchoTargets: 
+12-02 10:37:46.439  2635  2782 I AiAiEcho: Filtered by AiAi flag check: 
+12-02 10:37:46.439  2635  2782 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-02 10:37:46.439  2635  2782 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-02 10:37:46.440  2635  2782 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-02 10:37:46.440  2635  2782 I AiAiEcho: EchoTargets: 
+12-02 10:37:46.440  2635  2782 I AiAiEcho: Filtered by AiAi flag check: 
+12-02 10:37:46.440  2635  2782 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-02 10:37:46.440   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:46.441  2635  2782 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-02 10:37:46.441  2635  2782 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-02 10:37:46.442   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:46.442   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:46.442  2635  2782 I AiAiEcho: EchoTargets: 
+12-02 10:37:46.442  2635  2782 I AiAiEcho: Filtered by AiAi flag check: 
+12-02 10:37:46.442  2635  2782 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-02 10:37:46.443  2635  2782 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-02 10:37:46.444  2635  2782 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface ambientcue with targets# 0 (types=[])
+12-02 10:37:46.444   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:46.444   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:46.445   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:46.445  1090  1294 I AmbientCueRepository: Receiving SmartSpace targets # 0
+12-02 10:37:46.445   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:46.445  2635  2782 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-02 10:37:46.445   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:46.445   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:46.445   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:46.446  2635  2782 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-02 10:37:46.446   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:46.446   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:46.446   813   838 V AccessibilityManagerService: onUserStateChangedLocked for userId: 0, forceUpdate: false
+12-02 10:37:46.448  1090  1090 W SsPagerDots: Total number of pages invalid: 0. Assuming 1 page.
+12-02 10:37:46.448   813   838 V AccessibilityUserState: updateShortcutTargets: type:accessibility_shortcut_target_service, current:{}, new:{}
+12-02 10:37:46.448   813   838 V AccessibilityUserState: updateShortcutTargets: type:accessibility_button_targets, current:{}, new:{}
+12-02 10:37:46.448   813   838 V AccessibilityUserState: updateShortcutTargets: type:accessibility_gesture_targets, current:{}, new:{}
+12-02 10:37:46.448   813   838 V AccessibilityUserState: updateShortcutTargets: type:accessibility_qs_targets, current:{}, new:{}
+12-02 10:37:46.448   813   838 V AccessibilityUserState: updateShortcutTargets: type:accessibility_key_gesture_targets, current:{}, new:{}
+12-02 10:37:46.449   813   838 W MagnificationConnectionManager: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-02 10:37:46.449   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:46.449   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:46.449  2635  2647 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-02 10:37:46.449   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:46.451   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:46.451   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:46.451   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:46.451   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:46.452   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:46.453   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:46.453   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:46.454   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:46.454   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:46.455   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:46.455   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:46.455   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:46.455   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:46.456  2635  2782 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-02 10:37:46.456  2635  2782 I AiAiEcho: EchoTargets: 
+12-02 10:37:46.456  2635  2782 I AiAiEcho: Filtered by AiAi flag check: 
+12-02 10:37:46.456  2635  2782 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-02 10:37:46.456  2635  2782 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-02 10:37:46.456  2635  2782 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-02 10:37:46.456  2635  2782 I AiAiEcho: EchoTargets: 
+12-02 10:37:46.456  2635  2782 I AiAiEcho: Filtered by AiAi flag check: 
+12-02 10:37:46.456  2635  2782 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-02 10:37:46.457  2635  2782 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-02 10:37:46.457  2635  2782 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-02 10:37:46.457  2635  2782 I AiAiEcho: EchoTargets: 
+12-02 10:37:46.457  2635  2782 I AiAiEcho: Filtered by AiAi flag check: 
+12-02 10:37:46.457  2635  2782 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-02 10:37:46.457   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:46.457  2635  2782 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-02 10:37:46.458   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:46.458   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:46.459   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:46.459  2635  2782 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface ambientcue with targets# 0 (types=[])
+12-02 10:37:46.461   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:46.461   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:46.461   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:46.461   813   813 D BatterySaverPolicy: accessibility changed to true, updating policy.
+12-02 10:37:46.462  2635  2782 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-02 10:37:46.462  1090  1294 I AmbientCueRepository: Receiving SmartSpace targets # 0
+12-02 10:37:46.463  2635  2782 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-02 10:37:46.467   813   838 D AccessibilityManagerService: .getAccessibilityShortcutTargets {shortcutType=32, userId=0}
+12-02 10:37:46.468  1090  1090 W SsPagerDots: Total number of pages invalid: 0. Assuming 1 page.
+12-02 10:37:47.328  6732  6732 W libbinder.BackendUnifiedServiceManager: Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: package
+12-02 10:37:47.386  2585  5865 I artd    : GetBestInfo: odex next to the dex file (/product/priv-app/PrebuiltGmsCore/oat/x86_64/PrebuiltGmsCore.odex) is kOatUpToDate with filter 'verify' executable 'false'
+12-02 10:37:47.388  2585  5865 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000001/CronetDynamite.apk has no usable artifacts
+12-02 10:37:47.389  2585  5865 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000002/DynamiteLoader.apk has no usable artifacts
+12-02 10:37:47.393  2585  5865 I artd    : GetBestInfo: vdex next to the dex file (/data/user/0/com.google.android.gms/app_dg_cache/9BCBC14EE674B00B958D4B0C5B4BD883630AA39E/oat/x86_64/the.vdex) is kOatUpToDate with filter 'verify' executable 'false'
+12-02 10:37:47.395  2585  5865 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000006/MapsDynamite.apk has no usable artifacts
+12-02 10:37:47.396  2585  5865 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000005/GoogleCertificates.apk has no usable artifacts
+12-02 10:37:47.397  2585  5865 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000007/MeasurementDynamite.apk has no usable artifacts
+12-02 10:37:47.530  6717  6717 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@aa35; boundsInParent: Rect(0, 0 - 1080, 0); boundsInScreen: Rect(0, 2337 - 1080, 2337); boundsInWindow: Rect(0, 2337 - 1080, 2337); packageName: net.micode.notes; className: android.widget.FrameLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: android:id/split_action_bar; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; granularScrollingSupported: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-02 10:37:47.534  6717  6717 W AccessibilityNodeInfoDumper: Fetch time: 71ms
+12-02 10:37:47.536   813   838 V AccessibilityManagerService: onUserStateChangedLocked for userId: 0, forceUpdate: false
+12-02 10:37:47.537   813   838 V AccessibilityUserState: updateShortcutTargets: type:accessibility_shortcut_target_service, current:{}, new:{}
+12-02 10:37:47.537   813   838 V AccessibilityUserState: updateShortcutTargets: type:accessibility_button_targets, current:{}, new:{}
+12-02 10:37:47.537   813   838 V AccessibilityUserState: updateShortcutTargets: type:accessibility_gesture_targets, current:{}, new:{}
+12-02 10:37:47.537   813   838 V AccessibilityUserState: updateShortcutTargets: type:accessibility_qs_targets, current:{}, new:{}
+12-02 10:37:47.537   813   838 V AccessibilityUserState: updateShortcutTargets: type:accessibility_key_gesture_targets, current:{}, new:{}
+12-02 10:37:47.537   813   838 W MagnificationConnectionManager: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-02 10:37:47.537   813   838 D AccessibilityManagerService: restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+12-02 10:37:47.538   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:47.538   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:47.538   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:47.538  2635  2647 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-02 10:37:47.539   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:47.539   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:47.539   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:47.539   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:47.539   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:47.539  2635  2782 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-02 10:37:47.539  2635  2782 I AiAiEcho: EchoTargets: 
+12-02 10:37:47.539  2635  2782 I AiAiEcho: Filtered by AiAi flag check: 
+12-02 10:37:47.539  2635  2782 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-02 10:37:47.539  2635  2782 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-02 10:37:47.540  2635  2782 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-02 10:37:47.540   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:47.540  2635  2782 I AiAiEcho: EchoTargets: 
+12-02 10:37:47.540  2635  2782 I AiAiEcho: Filtered by AiAi flag check: 
+12-02 10:37:47.540  2635  2782 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-02 10:37:47.540   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:47.540   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:47.540   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:47.541  2635  2782 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-02 10:37:47.541  2635  2782 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-02 10:37:47.541  2635  2782 I AiAiEcho: EchoTargets: 
+12-02 10:37:47.541  2635  2782 I AiAiEcho: Filtered by AiAi flag check: 
+12-02 10:37:47.541  2635  2782 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-02 10:37:47.541  2635  2782 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-02 10:37:47.542   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:47.542   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:47.542   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:47.543   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:47.543   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:47.544  6717  6726 W libbinder.IPCThreadState: call to talkWithDriver in joinThreadPool returned error: -9 (Bad file descriptor), FD: -1
+12-02 10:37:47.544  6717  6727 W libbinder.IPCThreadState: call to talkWithDriver in joinThreadPool returned error: -9 (Bad file descriptor), FD: -1
+12-02 10:37:47.544  6717  6735 W libbinder.IPCThreadState: call to talkWithDriver in joinThreadPool returned error: -9 (Bad file descriptor), FD: -1
+12-02 10:37:47.544   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:47.544   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:47.544  6717  6717 D AndroidRuntime: Shutting down VM
+12-02 10:37:47.545   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:47.545   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:37:47.545  2635  2782 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface ambientcue with targets# 0 (types=[])
+12-02 10:37:47.546   813   813 D BatterySaverPolicy: accessibility changed to false, updating policy.
+12-02 10:37:47.546  1090  1294 I AmbientCueRepository: Receiving SmartSpace targets # 0
+12-02 10:37:47.548  2635  2782 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-02 10:37:47.549  2635  2782 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-02 10:37:47.556  1090  1090 W SsPagerDots: Total number of pages invalid: 0. Assuming 1 page.
+12-02 10:37:49.122  1227  1357 D SatelliteController: iisInCarrierRoamingNbIotNtn: satellite is disabled
+12-02 10:37:49.123  1227  1357 D SatelliteController: getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-02 10:37:55.557  6745  6745 W libbinder.BackendUnifiedServiceManager: Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: SurfaceFlingerAIDL
+12-02 10:37:55.557  6745  6745 W libbinder.BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-02 10:37:55.559  6745  6745 W libbinder.ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
