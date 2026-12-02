@@ -1,22 +1,34 @@
 # M03 AI 智能摘要与重点提炼 —— 代码说明
 
-> 成员 2 负责的创新点。用户主动点击后，将单条便签正文发送给 OpenAI 兼容的大模型服务，  
-> 返回 **摘要 / 重点 / 关键词** 三段结构化结果并展示。原便签永不被覆盖。
+
+## 配置说明（使用时请务必替换成自己的api，不然ai功能运行不了！！）
+
+配置文件：`assets/ai.properties`。提交到仓库时 `ai.api.key` 必须是占位符 `<<YOUR_API_KEY>>`。
+
+```properties
+ai.mock=false
+ai.endpoint=https://ark.cn-beijing.volces.com/api/v3/chat/completions
+ai.api.key=<<YOUR_API_KEY>>
+ai.model=doubao-seed-evolving
+ai.timeout.ms=60000
+```
+
+| 字段              | 说明                                               |
+| --------------- | ------------------------------------------------ |
+| `ai.mock`       | `false` 真实调用；`true` 本地模拟，不外发数据                   |
+| `ai.endpoint`   | OpenAI 兼容的 `/chat/completions` 完整地址（示例为火山方舟华北地域） |
+| `ai.api.key`    | 以 `Authorization: Bearer <key>` 发送；**不要提交真实值**   |
+| `ai.model`      | 模型 ID；`doubao-seed-evolving` 为深度思考模型，无需日期后缀      |
+| `ai.timeout.ms` | 连接/读取超时，深度思考模型建议 60000                           |
+
+**用法**：把 `ai.api.key` 换成自己的 Key → Android Studio 点 Run → 打开便签走「AI 摘要」。  
+改 assets 文件必须重新 Run（重新打包 APK）才生效。
+
+> 火山方舟实测：该模型支持 `/api/v3/chat/completions`，返回的 `content` 是最终答案、  
+> `reasoning_content` 是思考过程；`AiClient` 只取 `content`，不受思考内容干扰。
 
 ---
-
-## 1. 用户视角的功能
-
-1. 打开一条**有正文**的便签 → 右上角溢出菜单（⋮）→ **「AI 摘要」**
-2. 弹出确认框「将便签发送至 AI 服务？」→ 点「继续」才会发起请求（点「取消」不外发任何数据）
-3. 页面展示三段结果：摘要、重点、关键词
-4. 底部三个按钮：**复制结果** / **另存为新便签**（不覆盖原文）/ **重新生成**
-
-未配置密钥时自动进入**演示模式（mock）**：不发网络请求，返回本地模拟结果，页面会明确标注。
-
----
-
-## 2. 代码文件清单
+## 代码文件清单
 
 ### 新增 · tool 层
 
@@ -55,41 +67,9 @@
 
 ---
 
-## 3. 架构与数据流
+## 核心类说明
 
-分层原则：**网络协议（tool）与业务语义（摘要）解耦**，UI 只消费结果。
-
-```mermaid
-flowchart TD
-    A[便签编辑页 NoteEditActivity] -->|菜单 AI 摘要 / 先 saveNote| B[NoteSummaryActivity]
-    B -->|只传 note_id, 正文只读查询| C{用户点继续?}
-    C -->|取消| Z[不外发任何数据]
-    C -->|继续| D[AiSettings.load 读配置]
-    D --> E[AsyncTask 后台线程]
-    E --> F[AiSummaryController.summarize]
-    F --> G[AiClient.call]
-    G --> H{AiTransport}
-    H -->|有配置| I[HttpAiTransport → 大模型 Chat API]
-    H -->|mock/无配置| J[MockAiTransport 本地模拟]
-    I --> K[提取 content 字段]
-    J --> K
-    K --> L[SummaryParser.parse 解析三段]
-    L --> M[展示摘要/重点/关键词]
-    M --> N[复制 / 另存新便签 / 重新生成]
-```
-
-关键点：
-
-- **先确认后发送**：`NoteSummaryActivity` 里 `mConfirmed` 为真才会起 `AsyncTask`
-- **只传 noteId**： Intent 只带 `EXTRA_NOTE_ID`，正文由结果页只读查库，不把正文塞进 Intent
-- **不覆盖原便签**：「另存」用 `WorkingNote` 新建一条便签；原文只读
-- **同步调用放后台**：`AiClient.call()` 是阻塞调用，UI 层用 `AsyncTask` 承载
-
----
-
-## 4. 核心类说明
-
-### AiClient（公共 AI 服务，成员 3 可直接复用）
+### AiClient（公共 AI 服务，可直接复用）
 
 - 统一请求 `AiRequest(systemPrompt, userContent)`、统一响应 `AiResponse(error, text, detail)`
 - 传输层通过 `AiTransport` 接口注入，默认按配置自动选 HTTP 或 Mock
@@ -122,35 +102,7 @@ summarize(config, noteContent) → Result(error, detail, Summary)
 
 ---
 
-## 5. 配置说明
-
-配置文件：`assets/ai.properties`。提交到仓库时 `ai.api.key` 必须是占位符 `<<YOUR_API_KEY>>`。
-
-```properties
-ai.mock=false
-ai.endpoint=https://ark.cn-beijing.volces.com/api/v3/chat/completions
-ai.api.key=<<YOUR_API_KEY>>
-ai.model=doubao-seed-evolving
-ai.timeout.ms=60000
-```
-
-| 字段              | 说明                                               |
-| --------------- | ------------------------------------------------ |
-| `ai.mock`       | `false` 真实调用；`true` 本地模拟，不外发数据                   |
-| `ai.endpoint`   | OpenAI 兼容的 `/chat/completions` 完整地址（示例为火山方舟华北地域） |
-| `ai.api.key`    | 以 `Authorization: Bearer <key>` 发送；**不要提交真实值**   |
-| `ai.model`      | 模型 ID；`doubao-seed-evolving` 为深度思考模型，无需日期后缀      |
-| `ai.timeout.ms` | 连接/读取超时，深度思考模型建议 60000                           |
-
-**用法**：把 `ai.api.key` 换成自己的 Key → Android Studio 点 Run → 打开便签走「AI 摘要」。  
-改 assets 文件必须重新 Run（重新打包 APK）才生效。
-
-> 火山方舟实测：该模型支持 `/api/v3/chat/completions`，返回的 `content` 是最终答案、  
-> `reasoning_content` 是思考过程；`AiClient` 只取 `content`，不受思考内容干扰。
-
----
-
-## 6. 其他成员如何复用（M04 待办提取）
+## 如何复用：
 
 公共 AI 服务是 `AiClient`，与摘要业务无关。换一套提示词即可复用：
 
@@ -172,7 +124,7 @@ if (response.isSuccess()) {
 
 ---
 
-## 7. 单元测试
+## 单元测试
 
 `src/test/java/net/micode/notes/tool/`，共 **19 条新增用例**，全部不依赖真实网络与密钥：
 
@@ -193,7 +145,7 @@ if (response.isSuccess()) {
 
 ---
 
-## 8. 安全说明
+## 安全说明
 
 - 真实 API Key **不写死在代码里**，运行时从配置读取
 - 仓库中的 `assets/ai.properties` 只保留占位符；`doc/evidence/member-2/ai.properties`（含真 Key）已被 `.gitignore` 排除
