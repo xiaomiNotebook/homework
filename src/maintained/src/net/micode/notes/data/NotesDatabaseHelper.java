@@ -53,13 +53,14 @@ public class NotesDatabaseHelper extends SQLiteOpenHelper {
     private static final String DB_NAME = "note.db";
 
     // 当前数据库版本；提升版本时必须同步补充 onUpgrade 的升级分支
-    private static final int DB_VERSION = 4;
+    private static final int DB_VERSION = 5;
 
     // 表名常量：note 存"便签/文件夹"，data 存便签的数据体
     public interface TABLE {
         public static final String NOTE = "note";
 
         public static final String DATA = "data";
+        public static final String NOTE_HISTORY = "note_history";
     }
 
     private static final String TAG = "NotesDatabaseHelper";
@@ -354,7 +355,7 @@ public class NotesDatabaseHelper extends SQLiteOpenHelper {
      * 获取进程内单例。方法级 synchronized 保证初始化互斥。
      * 注意：入参 context 会被构造器持有，务必传入 Application Context，否则可能泄漏 Activity/Context。
      */
-    static synchronized NotesDatabaseHelper getInstance(Context context) {
+    public static synchronized NotesDatabaseHelper getInstance(Context context) {
         if (mInstance == null) {
             mInstance = new NotesDatabaseHelper(context);
         }
@@ -368,6 +369,12 @@ public class NotesDatabaseHelper extends SQLiteOpenHelper {
     public void onCreate(SQLiteDatabase db) {
         createNoteTable(db);
         createDataTable(db);
+        // 新增：创建历史表
+        db.execSQL("CREATE TABLE IF NOT EXISTS " + TABLE.NOTE_HISTORY + " ("
+                + "_id INTEGER PRIMARY KEY AUTOINCREMENT, "
+                + "note_id INTEGER, "
+                + "content TEXT, "
+                + "modified_date INTEGER)");
     }
 
     /**
@@ -387,7 +394,7 @@ public class NotesDatabaseHelper extends SQLiteOpenHelper {
 
         if (oldVersion == 1) {
             upgradeToV2(db);
-            skipV2 = true; // this upgrade including the upgrade from v2 to v3
+            skipV2 = true;
             oldVersion++;
         }
 
@@ -402,6 +409,12 @@ public class NotesDatabaseHelper extends SQLiteOpenHelper {
             oldVersion++;
         }
 
+        // 新增 V4 到 V5 的升级逻辑
+        if (oldVersion == 4) {
+            upgradeToV5(db);
+            oldVersion++;
+        }
+
         if (reCreateTriggers) {
             reCreateNoteTableTriggers(db);
             reCreateDataTableTriggers(db);
@@ -412,7 +425,6 @@ public class NotesDatabaseHelper extends SQLiteOpenHelper {
                     + "fails");
         }
     }
-
     /**
      * v1->v2：直接删除并重建两张表。
      * 注意：这会丢弃全部既有数据(整表重建)，且新建的表结构是"当前最新版"而非历史上的 v2 结构。
@@ -448,5 +460,16 @@ public class NotesDatabaseHelper extends SQLiteOpenHelper {
     private void upgradeToV4(SQLiteDatabase db) {
         db.execSQL("ALTER TABLE " + TABLE.NOTE + " ADD COLUMN " + NoteColumns.VERSION
                 + " INTEGER NOT NULL DEFAULT 0");
+    }
+
+    /**
+     * v4->v5：新增便签历史版本表
+     */
+    private void upgradeToV5(SQLiteDatabase db) {
+        db.execSQL("CREATE TABLE IF NOT EXISTS " + TABLE.NOTE_HISTORY + " ("
+                + "_id INTEGER PRIMARY KEY AUTOINCREMENT, "
+                + "note_id INTEGER, "
+                + "content TEXT, "
+                + "modified_date INTEGER)");
     }
 }
