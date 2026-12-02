@@ -1,0 +1,122 @@
+18:36:44.866 INFO  Scanner configuration file: D:\sonar-scanner-8.5.0.16571-windows-x64\bin\..\conf\sonar-scanner.properties
+18:36:44.872 INFO  Project root configuration file: NONE
+18:36:44.896 INFO  SonarScanner CLI 8.5.0.16571
+18:36:44.904 INFO  Windows 11 10.0 amd64
+18:36:48.361 INFO  Communicating with SonarQube Community Build 26.11.0.134175
+18:36:48.362 INFO  JRE provisioning: os[windows], arch[amd64]
+18:36:48.988 INFO  Starting SonarScanner Engine...
+18:36:48.990 INFO  Java 21.0.13 Eclipse Adoptium (64-bit)
+18:36:52.516 INFO  Load global settings
+18:36:52.660 INFO  Load global settings (done) | time=144ms
+18:36:52.664 INFO  Server id: 147B411E-AaIxJuV2b_YykJLGmOHK
+18:36:53.054 INFO  Loading required plugins
+18:36:53.055 INFO  Load plugins index
+18:36:53.080 INFO  Load plugins index (done) | time=20ms
+18:36:53.080 INFO  Load/download plugins
+18:36:53.093 INFO  Load/download plugins (done) | time=11ms
+18:36:53.516 INFO  Load project settings for component key: 'a2-micode-notes-original'
+18:36:53.538 INFO  Load project settings for component key: 'a2-micode-notes-original' (done) | time=21ms
+18:36:53.557 INFO  Process project properties
+18:36:53.581 INFO  Process project properties (done) | time=23ms
+18:36:53.599 INFO  Project key: a2-micode-notes-original
+18:36:53.599 INFO  Base dir: D:\xiaomi\a2-sonar-baseline
+18:36:53.599 INFO  Working dir: D:\xiaomi\a2-sonar-baseline\.scannerwork
+18:36:53.664 INFO  Load quality profiles
+18:36:53.716 INFO  Load quality profiles (done) | time=52ms
+18:36:53.736 WARN  SCM provider autodetection failed. Please use "sonar.scm.provider" to define SCM of your project, or disable the SCM Sensor in the project settings.
+18:36:53.757 INFO  Load active rules
+18:36:54.063 INFO  Load active rules (done) | time=306ms
+18:36:54.070 INFO  Load analysis cache
+18:36:54.092 INFO  Load analysis cache (1.6 kB) | time=22ms
+18:36:54.218 INFO  Preprocessing files...
+18:36:54.299 INFO  1 language detected in 39 preprocessed files (done) | time=81ms
+18:36:54.299 INFO  0 files ignored because of inclusion/exclusion patterns
+18:36:54.301 INFO  Loading plugins for detected languages
+18:36:54.302 INFO  Load/download plugins
+18:36:54.324 INFO  Load/download plugins (done) | time=22ms
+18:36:54.491 INFO  Load project repositories
+18:36:54.606 INFO  Load project repositories (done) | time=115ms
+18:36:54.642 INFO  Indexing files...
+18:36:54.642 INFO  Project configuration:
+18:36:54.643 INFO    Excluded sources: **/R.java, **/BuildConfig.java
+18:36:54.660 INFO  39 files indexed (done) | time=18ms
+18:36:54.662 INFO  Quality profile for java: Sonar way comprehensive
+18:36:54.662 INFO  ------------- Run sensors on module MiCode Notes - original baseline
+18:36:54.726 INFO  Load metrics repository
+18:36:54.754 INFO  Load metrics repository (done) | time=28ms
+18:36:55.735 INFO  Sensor IaC YAML File Type Classification Sensor [iac]
+18:36:55.740 INFO  Sensor IaC YAML File Type Classification Sensor [iac] (done) | time=4ms
+18:36:55.740 INFO  Sensor JavaSensor [java]
+18:36:55.751 INFO  Configured Java source version (sonar.java.source): 8, preview features enabled (sonar.java.enablePreview): false
+18:36:55.770 INFO  Server-side caching is enabled. The Java analyzer will not try to leverage data from a previous analysis.
+18:36:55.775 INFO  Using ECJ batch to parse 39 Main java source files with batch size 212 KB.
+18:36:56.056 INFO  Starting batch processing.
+18:36:56.852 INFO  The Java analyzer cannot skip unchanged files in this context. A full analysis is performed for all files.
+18:37:02.933 INFO  100% analyzed
+18:37:02.934 INFO  Batch processing: Done.
+18:37:02.934 INFO  Did not optimize analysis for any files, performed a full analysis for all 39 files.
+18:37:02.937 WARN  Unresolved imports/types have been detected during analysis. Enable DEBUG mode to see them.
+18:37:02.938 WARN  Use of preview features have been detected during analysis. Enable DEBUG mode to see them.
+18:37:02.938 INFO  No "Test" source files to scan.
+18:37:02.938 INFO  No "Generated" source files to scan.
+18:37:02.939 INFO  Sensor JavaSensor [java] (done) | time=7197ms
+18:37:02.939 INFO  Sensor JaCoCo XML Report Importer [jacoco]
+18:37:02.941 INFO  'sonar.coverage.jacoco.xmlReportPaths' is not defined. Using default locations: target/site/jacoco/jacoco.xml,target/site/jacoco-it/jacoco.xml,build/reports/jacoco/test/jacocoTestReport.xml
+18:37:02.943 INFO  No report imported, no coverage information will be imported by JaCoCo XML Report Importer
+18:37:02.943 INFO  Sensor JaCoCo XML Report Importer [jacoco] (done) | time=4ms
+18:37:02.943 INFO  Sensor IaC hadolint report Sensor [iac]
+18:37:02.944 INFO  Sensor IaC hadolint report Sensor [iac] (done) | time=1ms
+18:37:02.944 INFO  Sensor Java Config Sensor [iac]
+18:37:02.944 INFO  There are no files to be analyzed for the Java language
+18:37:02.944 INFO  Sensor Java Config Sensor [iac] (done) | time=0ms
+18:37:02.945 INFO  Sensor IaC Docker Sensor [iac]
+18:37:02.948 INFO  There are no files to be analyzed for the Docker language
+18:37:02.949 INFO  Sensor IaC Docker Sensor [iac] (done) | time=4ms
+18:37:02.949 INFO  Sensor SurefireSensor [java]
+18:37:02.949 INFO  parsing [D:\xiaomi\a2-sonar-baseline\target\surefire-reports]
+18:37:02.950 INFO  Sensor SurefireSensor [java] (done) | time=1ms
+18:37:02.950 INFO  Sensor TextAndSecretsSensor [text]
+18:37:02.982 INFO  Available processors: 12
+18:37:02.983 INFO  Using 12 threads for analysis.
+18:37:03.350 INFO  The property "sonar.tests" is not set. To improve the analysis accuracy, we categorize a file as a test file if any of the following is true:
+  * The filename starts with "test"
+  * The filename contains "test." or "tests."
+  * Any directory in the file path is named: "doc", "docs", "test", "tests", "mock" or "mocks"
+  * Any directory in the file path has a name ending in "test" or "tests"
+
+18:37:03.386 INFO  Start fetching files for the text and secrets analysis
+18:37:03.617 INFO  Using Git CLI to retrieve dirty files
+18:37:03.667 WARN  Retrieving only language associated files, make sure to run the analysis inside a git repository to make use of inclusions specified via "sonar.text.inclusions"
+18:37:03.668 INFO  Starting the text and secrets analysis
+18:37:03.669 INFO  39 source files to be analyzed for the text and secrets analysis
+18:37:03.848 INFO  39/39 source files have been analyzed for the text and secrets analysis
+18:37:03.850 INFO  Sensor TextAndSecretsSensor [text] (done) | time=901ms
+18:37:03.863 INFO  ------------- Run sensors on project
+18:37:04.040 INFO  Sensor JaCoCo Aggregate XML Report Importer [jacoco]
+18:37:04.040 INFO  Sensor JaCoCo Aggregate XML Report Importer [jacoco] (done) | time=0ms
+18:37:04.041 INFO  Sensor IaC Project Sensor [iac]
+18:37:04.043 INFO  Sensor IaC Project Sensor [iac] (done) | time=2ms
+18:37:04.043 INFO  Sensor Java SpringContextModelSensor [java]
+18:37:04.043 INFO  Sensor Java SpringContextModelSensor [java] (done) | time=0ms
+18:37:04.044 INFO  Sensor Zero Coverage Sensor
+18:37:04.167 INFO  Sensor Zero Coverage Sensor (done) | time=123ms
+18:37:04.167 INFO  Sensor Java CPD Block Indexer
+18:37:04.308 INFO  Sensor Java CPD Block Indexer (done) | time=142ms
+18:37:04.309 INFO  Sensor JavaProjectSensor [java]
+18:37:04.312 INFO  Sensor JavaProjectSensor [java] (done) | time=2ms
+18:37:04.312 INFO  ------------- Gather SCA dependencies on project
+18:37:04.319 INFO  Dependency analysis skipped
+18:37:04.322 INFO  SCM Publisher No SCM system was detected. You can use the 'sonar.scm.provider' property to explicitly specify it.
+18:37:04.334 INFO  CPD Executor 3 files had no CPD blocks
+18:37:04.334 INFO  CPD Executor Calculating CPD for 36 files
+18:37:04.452 INFO  CPD Executor CPD calculation finished (done) | time=117ms
+18:37:04.929 INFO  Analysis report generated in 464ms, dir size=921.4 kB
+18:37:07.021 INFO  Analysis report compressed in 2090ms, zip size=297.0 kB
+18:37:07.131 INFO  Analysis report uploaded in 111ms
+18:37:07.135 INFO  ANALYSIS SUCCESSFUL, you can find the results at: http://127.0.0.1:9000/dashboard?id=a2-micode-notes-original
+18:37:07.136 INFO  Note that you will be able to access the updated dashboard once the server has processed the submitted analysis report
+18:37:07.136 INFO  More about the report processing at http://127.0.0.1:9000/api/ce/task?id=4e66ebad-0e66-4207-ba48-5934b38f896f
+18:37:07.452 INFO  Analysis total time: 18.400 s
+18:37:07.488 INFO  SonarScanner Engine completed successfully
+18:37:07.566 INFO  EXECUTION SUCCESS
+18:37:07.567 INFO  Total time: 22.706s

@@ -158,4 +158,36 @@
     <string name="reading_spacing_tight">行距：紧凑</string>
     <string name="reading_spacing_normal">行距：标准</string>
     <string name="reading_spacing_loose">行距：宽松</string>
+
+    <!-- M03 AI 智能摘要 -->
+    <string name="menu_ai_summary">AI 摘要</string>
+    <string name="summary_title">AI 摘要</string>
+    <string name="summary_back">返回</string>
+    <string name="summary_empty_note">该便签暂无内容</string>
+    <string name="summary_loading">正在生成摘要…</string>
+    <string name="summary_mock_hint">演示模式：未发送任何数据</string>
+    <string name="summary_confirm_title">将便签发送至 AI 服务？</string>
+    <string name="summary_confirm_message">便签正文将发送至已配置的模型服务进行摘要，不会覆盖原文。</string>
+    <string name="summary_continue">继续</string>
+    <string name="summary_cancel">取消</string>
+    <string name="summary_cancelled">已取消摘要</string>
+    <string name="summary_label_summary">摘要</string>
+    <string name="summary_label_points">重点</string>
+    <string name="summary_label_keywords">关键词</string>
+    <string name="summary_no_points">无重点信息</string>
+    <string name="summary_no_keywords">无关键词</string>
+    <string name="summary_copy">复制结果</string>
+    <string name="summary_save_as_note">另存为新便签</string>
+    <string name="summary_regenerate">重新生成</string>
+    <string name="summary_copied">已复制到剪贴板</string>
+    <string name="summary_saved">已另存为新便签</string>
+    <string name="summary_save_failed">另存便签失败</string>
+    <string name="summary_error_empty_content">该便签没有可摘要的内容</string>
+    <string name="summary_error_not_configured">未配置 AI 服务，当前为演示模式</string>
+    <string name="summary_error_timeout">请求超时</string>
+    <string name="summary_error_network">网络异常</string>
+    <string name="summary_error_http">AI 服务返回错误</string>
+    <string name="summary_error_invalid_json">模型返回格式无效</string>
+    <string name="summary_error_empty_response">模型返回为空</string>
+    <string name="summary_error_unknown">摘要生成失败</string>
 </resources>
