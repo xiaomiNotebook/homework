@@ -201,4 +201,30 @@
     <string name="summary_error_invalid_json">Invalid model response</string>
     <string name="summary_error_empty_response">Empty model response</string>
     <string name="summary_error_unknown">Summary failed</string>
+
+    <!-- M04 AI to-do extraction -->
+    <string name="menu_todo_extract">Extract to-dos</string>
+    <string name="todo_title">AI to-do extraction</string>
+    <string name="todo_status_loading">Extracting to-dos...</string>
+    <string name="todo_status_empty">No to-do items found</string>
+    <string name="todo_note_empty">This note is empty</string>
+    <string name="todo_unspecified">Not specified</string>
+    <string name="todo_item_detail">Date: %1$s    Priority: %2$s</string>
+    <string name="todo_confirm">Create checklist</string>
+    <string name="todo_cancel">Cancel</string>
+    <string name="todo_edit_pending">Editing is not available yet</string>
+    <string name="todo_delete_title">Delete to-do</string>
+    <string name="todo_delete_message">Delete this to-do item?</string>
+    <string name="todo_error_not_configured">AI service is not configured</string>
+    <string name="todo_error_timeout">Request timed out, please try again</string>
+    <string name="todo_error_network">Network error, please check your connection</string>
+    <string name="todo_error_http">AI service returned an HTTP error</string>
+    <string name="todo_error_empty_response">AI returned an empty response</string>
+    <string name="todo_error_invalid_response">AI returned an unexpected format</string>
+    <string name="todo_error_unknown">Failed to extract to-dos</string>
+    <string name="todo_edit_dialog_title">Edit to-do</string>
+    <string name="todo_edit_title_hint">Title</string>
+    <string name="todo_edit_date_hint">Date (leave empty if not specified)</string>
+    <string name="todo_edit_priority_hint">Priority (leave empty if not specified)</string>
+    <string name="todo_edit_title_required">Title cannot be empty</string>
 </resources>
