@@ -1,0 +1,854 @@
+--------- beginning of main
+12-01 11:24:18.423   331  4326 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-01 11:24:18.423   331  4326 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7bebe6699310
+12-01 11:24:18.423   331  4326 I resolv  : doQuery: rcode=0, ancount=1, return value=60
+12-01 11:24:18.423   331  4327 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7bebf6696cf0
+12-01 11:24:18.424   331  4327 I resolv  : doQuery: rcode=0, ancount=1, return value=48
+12-01 11:24:18.424   820  4312 D TrafficStats: tagSocket(69) with statsTag=0xffffff81, statsUid=-1
+12-01 11:24:18.700  1951  2020 D EGL_emulation: app_time_stats: avg=504.45ms min=494.82ms max=514.09ms count=2
+12-01 11:24:19.668   775   775 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-01 11:24:19.739  1951  2020 D EGL_emulation: app_time_stats: avg=519.47ms min=514.01ms max=524.94ms count=2
+--------- beginning of system
+12-01 11:24:20.407   550   580 I DropBoxManagerService: add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-01 11:24:20.408   550   580 I DropBoxManagerService: add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-01 11:24:20.408   550   580 I DropBoxManagerService: add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-01 11:24:20.408   550   580 I DropBoxManagerService: add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-01 11:24:20.410   550   580 I DropBoxManagerService: add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-01 11:24:20.410   550   580 I DropBoxManagerService: add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-01 11:24:20.410   550   580 I DropBoxManagerService: add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-01 11:24:21.253  1951  2020 D EGL_emulation: app_time_stats: avg=504.53ms min=491.41ms max=515.59ms count=3
+12-01 11:24:21.432   775   775 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-01 11:24:21.696   775   775 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-01 11:24:22.277  1951  2020 D EGL_emulation: app_time_stats: avg=512.05ms min=511.97ms max=512.12ms count=2
+12-01 11:24:22.939   550  1485 W ProcessStats: Tracking association SourceState{37872e7 system/1000 BFgs #3494} whose proc state 4 is better than process ProcessState{a10ac02 com.google.android.inputmethod.latin/10142 pkg=com.google.android.inputmethod.latin} proc state 6 (11 skipped)
+12-01 11:24:23.323  1951  2020 D EGL_emulation: app_time_stats: avg=522.69ms min=514.68ms max=530.69ms count=2
+12-01 11:24:23.875   550   644 D OomAdjuster: Not killing cached processes
+12-01 11:24:24.339  1951  2020 D EGL_emulation: app_time_stats: avg=507.64ms min=497.27ms max=518.01ms count=2
+12-01 11:24:24.851   550   643 D ActivityManager: freezing 3281 com.google.android.gms.ui
+12-01 11:24:25.363  1951  2020 D EGL_emulation: app_time_stats: avg=512.19ms min=511.16ms max=513.22ms count=2
+12-01 11:24:25.509   820  4313 D NetworkMonitor/100: PROBE_HTTPS https://www.google.com/generate_204 Probe failed with exception java.net.SocketTimeoutException: failed to connect to www.google.com/2001::1 (port 443) from /fec0::5054:ff:fe12:3456 (port 39772) after 10000ms
+12-01 11:24:26.392  1951  2020 D EGL_emulation: app_time_stats: avg=514.41ms min=510.45ms max=518.38ms count=2
+12-01 11:24:26.743   775   775 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-01 11:24:27.419  1951  2020 D EGL_emulation: app_time_stats: avg=513.16ms min=497.08ms max=529.24ms count=2
+12-01 11:24:28.434  1951  2020 D EGL_emulation: app_time_stats: avg=507.52ms min=500.93ms max=514.11ms count=2
+12-01 11:24:28.439   820  4312 D TrafficStats: tagSocket(69) with statsTag=0xffffff81, statsUid=-1
+12-01 11:24:28.583  1323  1768 D EGL_emulation: app_time_stats: avg=728.27ms min=9.64ms max=14747.04ms count=21
+12-01 11:24:28.597  1323  1323 W AndroidSpellCheckerService: AndroidSpellCheckerService.initialize():82 initialize...
+12-01 11:24:28.597  1323  1323 I ShortcutsDataManager: ShortcutsDataManager.onContentChanged():70 onContentChanged()
+12-01 11:24:28.598  1323  1323 W AndroidSpellCheckerService: AndroidSpellCheckerService.initialize():94 initialize...done
+12-01 11:24:28.767   775   775 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-01 11:24:28.791  1323  1925 I native  : I0000 00:00:1796095468.791285    1925 input-context-store.cc:255] Ignoring stale client request for FetchSuggestions
+12-01 11:24:28.792  1323  1925 W Delight5Decoder: Delight5DecoderWrapper.shouldAbandonMessage():1983 Detected old [FetchSuggestions] request in background: 10<11
+12-01 11:24:28.796  1323  1323 W InputContextProxyV4: InputContextProxyV4.applyClientDiffInternal():897 Ignore [FetchSuggestions] diff due to stale request: 6<14, inputStateId=6, lastInputStateId=9
+12-01 11:24:28.806  1323  1925 I native  : I0000 00:00:1796095468.806647    1925 input-context-store.cc:255] Ignoring stale client request for FetchSuggestions
+12-01 11:24:28.836  1323  1323 W InputContextProxyV4: InputContextProxyV4.applyClientDiffInternal():897 Ignore [FetchSuggestions] diff due to stale request: 12<16, inputStateId=9, lastInputStateId=11
+12-01 11:24:28.837  1323  1323 W InputContextProxyV4: InputContextProxyV4.applyClientDiffInternal():897 Ignore [FetchSuggestions] diff due to stale request: 15<16, inputStateId=10, lastInputStateId=11
+12-01 11:24:28.843  1323  1925 I native  : I0000 00:00:1796095468.843878    1925 input-context-store.cc:255] Ignoring stale client request for FetchSuggestions
+12-01 11:24:28.844  1323  1323 W InputContextProxyV4: InputContextProxyV4.applyClientDiffInternal():897 Ignore [FetchSuggestions] diff due to stale request: 18<20, inputStateId=13, lastInputStateId=13
+12-01 11:24:28.847  1323  1323 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3483 setKeyboardViewShown() : type = HEADER, shownType = SHOW_MANDATORY_WITH_ANIMATION
+12-01 11:24:28.847  1323  1323 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3530 setKeyboardViewShown() : shouldShow = true
+12-01 11:24:28.944  1323  1332 I putmethod.latin: JIT allocated 105KB for compiled code of boolean drz.a(ikb, java.lang.Object[])
+12-01 11:24:28.944  1323  1332 I putmethod.latin: Compiler allocated 5215KB to compile boolean drz.a(ikb, java.lang.Object[])
+12-01 11:24:28.962  1323  1323 W InputContextProxyV4: InputContextProxyV4.applyClientDiffInternal():897 Ignore [FetchSuggestions] diff due to stale request: 22<23, inputStateId=16, lastInputStateId=17
+12-01 11:24:28.993  1323  1323 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3483 setKeyboardViewShown() : type = HEADER, shownType = SHOW_MANDATORY_WITH_ANIMATION
+12-01 11:24:28.993  1323  1323 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3530 setKeyboardViewShown() : shouldShow = true
+12-01 11:24:29.028  1323  1323 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3483 setKeyboardViewShown() : type = HEADER, shownType = SHOW_MANDATORY_WITH_ANIMATION
+12-01 11:24:29.029  1323  1323 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3530 setKeyboardViewShown() : shouldShow = true
+12-01 11:24:29.108  1323  1925 I native  : I0000 00:00:1796095469.108027    1925 input-context-store.cc:255] Ignoring stale client request for FetchSuggestions
+12-01 11:24:29.109  1323  1323 W InputContextProxyV4: InputContextProxyV4.applyClientDiffInternal():897 Ignore [FetchSuggestions] diff due to stale request: 28<30, inputStateId=23, lastInputStateId=23
+12-01 11:24:29.115  1323  1323 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3483 setKeyboardViewShown() : type = HEADER, shownType = SHOW_MANDATORY_WITH_ANIMATION
+12-01 11:24:29.115  1323  1323 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3530 setKeyboardViewShown() : shouldShow = true
+12-01 11:24:29.177  1323  1323 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3483 setKeyboardViewShown() : type = HEADER, shownType = SHOW_MANDATORY_WITH_ANIMATION
+12-01 11:24:29.177  1323  1323 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3530 setKeyboardViewShown() : shouldShow = true
+12-01 11:24:29.209  1323  1332 I putmethod.latin: JIT allocated 84KB for compiled code of boolean dsd.a(ikb, java.lang.Object[])
+12-01 11:24:29.210  1323  1332 I putmethod.latin: Compiler allocated 4231KB to compile boolean dsd.a(ikb, java.lang.Object[])
+12-01 11:24:29.218  1323  1323 I KeyboardViewController: KeyboardViewController.lambda$showSelfAndAncestors$6():609 current view doesn't has the priority com.google.android.libraries.inputmethod.accesspoint.widget.AccessPointsBar{9ed27da I.E...... ......ID 0,0-836,121 #7f0b0018 app:id/0_resource_name_obfuscated} to show itself, DEFAULT
+12-01 11:24:29.219  1323  1323 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3483 setKeyboardViewShown() : type = HEADER, shownType = SHOW_MANDATORY_WITH_ANIMATION
+12-01 11:24:29.220  1323  1323 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3530 setKeyboardViewShown() : shouldShow = true
+12-01 11:24:29.315  1323  1323 I KeyboardViewController: KeyboardViewController.lambda$showSelfAndAncestors$6():609 current view doesn't has the priority com.google.android.libraries.inputmethod.accesspoint.widget.AccessPointsBar{9ed27da I.E...... ......ID 0,0-836,121 #7f0b0018 app:id/0_resource_name_obfuscated} to show itself, DEFAULT
+12-01 11:24:29.323  1323  1925 I native  : I0000 00:00:1796095469.323102    1925 input-context-store.cc:255] Ignoring stale client request for FetchSuggestions
+12-01 11:24:29.377  1323  1323 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3483 setKeyboardViewShown() : type = HEADER, shownType = SHOW_MANDATORY_WITH_ANIMATION
+12-01 11:24:29.378  1323  1323 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3530 setKeyboardViewShown() : shouldShow = true
+12-01 11:24:29.390  1323  1323 W InputContextProxyV4: InputContextProxyV4.applyClientDiffInternal():897 Ignore [FetchSuggestions] diff due to stale request: 38<43, inputStateId=31, lastInputStateId=35
+12-01 11:24:29.392  1323  1323 W InputContextProxyV4: InputContextProxyV4.applyClientDiffInternal():897 Ignore [FetchSuggestions] diff due to stale request: 40<43, inputStateId=32, lastInputStateId=35
+12-01 11:24:29.431  1323  1323 W InputContextProxyV4: InputContextProxyV4.applyClientDiffInternal():897 Ignore [FetchSuggestions] diff due to stale request: 42<43, inputStateId=34, lastInputStateId=35
+12-01 11:24:29.472  1951  2020 D EGL_emulation: app_time_stats: avg=53.71ms min=16.71ms max=123.61ms count=19
+12-01 11:24:29.547  1323  1925 I native  : I0000 00:00:1796095469.547526    1925 input-context-store.cc:255] Ignoring stale client request for FetchSuggestions
+12-01 11:24:29.570  1323  1323 W InputContextProxyV4: InputContextProxyV4.applyClientDiffInternal():897 Ignore [FetchSuggestions] diff due to stale request: 47<54, inputStateId=40, lastInputStateId=44
+12-01 11:24:29.570  1323  1323 W InputContextProxyV4: InputContextProxyV4.applyClientDiffInternal():897 Ignore [FetchSuggestions] diff due to stale request: 50<54, inputStateId=41, lastInputStateId=44
+12-01 11:24:29.591  1323  1768 D EGL_emulation: app_time_stats: avg=71.99ms min=2.86ms max=264.68ms count=13
+12-01 11:24:29.597  1323  1323 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3483 setKeyboardViewShown() : type = HEADER, shownType = SHOW_MANDATORY_WITH_ANIMATION
+12-01 11:24:29.597  1323  1323 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3530 setKeyboardViewShown() : shouldShow = true
+12-01 11:24:29.692  1323  1323 W InputContextProxyV4: InputContextProxyV4.applyClientDiffInternal():897 Ignore [FetchSuggestions] diff due to stale request: 57<58, inputStateId=47, lastInputStateId=48
+12-01 11:24:29.715  1323  1323 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3483 setKeyboardViewShown() : type = HEADER, shownType = SHOW_MANDATORY_WITH_ANIMATION
+12-01 11:24:29.715  1323  1323 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3530 setKeyboardViewShown() : shouldShow = true
+12-01 11:24:29.726  1323  1323 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3483 setKeyboardViewShown() : type = HEADER, shownType = SHOW_MANDATORY_WITH_ANIMATION
+12-01 11:24:29.727  1323  1323 I GoogleInputMethodService: GoogleInputMethodService.setKeyboardViewShown():3530 setKeyboardViewShown() : shouldShow = true
+12-01 11:24:29.840  1323  1323 W InputContextProxyV4: InputContextProxyV4.applyClientDiffInternal():897 Ignore [FetchSuggestions] diff due to stale request: 63<66, inputStateId=53, lastInputStateId=56
+12-01 11:24:29.844  1323  1778 W Binder  : Caught a RuntimeException from the binder stub implementation.
+12-01 11:24:29.844  1323  1778 W Binder  : java.lang.IndexOutOfBoundsException: Index -1 out of bounds for length 0
+12-01 11:24:29.844  1323  1778 W Binder  : 	at jdk.internal.util.Preconditions.outOfBounds(Preconditions.java:64)
+12-01 11:24:29.844  1323  1778 W Binder  : 	at jdk.internal.util.Preconditions.outOfBoundsCheckIndex(Preconditions.java:70)
+12-01 11:24:29.844  1323  1778 W Binder  : 	at jdk.internal.util.Preconditions.checkIndex(Preconditions.java:266)
+12-01 11:24:29.844  1323  1778 W Binder  : 	at java.util.Objects.checkIndex(Objects.java:359)
+12-01 11:24:29.844  1323  1778 W Binder  : 	at java.util.ArrayList.remove(ArrayList.java:511)
+12-01 11:24:29.844  1323  1778 W Binder  : 	at ept.onGetSentenceSuggestionsMultiple(PG:88)
+12-01 11:24:29.844  1323  1778 W Binder  : 	at android.service.textservice.SpellCheckerService$InternalISpellCheckerSession.onGetSentenceSuggestionsMultiple(SpellCheckerService.java:286)
+12-01 11:24:29.844  1323  1778 W Binder  : 	at com.android.internal.textservice.ISpellCheckerSession$Stub.onTransact(ISpellCheckerSession.java:122)
+12-01 11:24:29.844  1323  1778 W Binder  : 	at android.os.Binder.execTransactInternal(Binder.java:1344)
+12-01 11:24:29.844  1323  1778 W Binder  : 	at android.os.Binder.execTransact(Binder.java:1275)
+12-01 11:24:29.877  1323  1323 W InputContextProxyV4: InputContextProxyV4.applyClientDiffInternal():897 Ignore [FetchSuggestions] diff due to stale request: 65<66, inputStateId=55, lastInputStateId=56
+12-01 11:24:30.103  4344  4344 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-01 11:24:30.103  4344  4344 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-01 11:24:30.120   133   133 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-01 11:24:30.120  4344  4345 I Gralloc4: mapper 4.x is not supported
+--------- beginning of kernel
+12-01 11:24:30.089     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-01 11:24:30.161   550   689 E WifiScoringParams: Invalid frequency(-1), using 5G as default rssi array
+12-01 11:24:30.257   550   593 D OomAdjuster: Not killing cached processes
+12-01 11:24:30.275   550   636 D ActivityManager: sync unfroze 2972 com.google.android.dialer for 6
+12-01 11:24:30.278   550   636 D CompatibilityChangeReporter: Compat change id reported: 265195908; UID 10131; state: ENABLED
+12-01 11:24:30.299  2972  2972 I DialerFlags: com.android.dialer.phenotype.Flags.lambda$registerDialerMendelConfigPackage$0:130 phenotype register status: true
+12-01 11:24:30.299  2972  2972 I DialerFlags: com.android.dialer.phenotype.Flags.lambda$registerDialerDirectbootMendelConfigPackage$1:142 directboot-aware phenotype register status: true
+12-01 11:24:30.299  2972  2972 I DialerFlags: com.android.dialer.phenotype.Flags.lambda$registerDialerSharedDirectbootMendelConfigPackage$2:156 dialer-shared-directboot-aware phenotype register status: true
+12-01 11:24:30.314  2972  2972 I DialerCallerIdFeedbackDeletionWorker: com.android.dialer.calleridfeedback.impl.database.retention.CallerIdFeedbackDeletionWorker.startWork:60 startWork
+12-01 11:24:30.315  2972  2972 I DialerCallerIdFeedbackEnabledFn: com.android.dialer.calleridfeedback.impl.CallerIdFeedbackEnabledFn.isEnabled:41 Caller ID feedback enabled [CONTEXT ratelimit_period="1 MINUTES [skipped: 1]" ]
+12-01 11:24:30.324  2972  3006 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=6f85695f-c336-4a88-8fd0-ef4ce12580d5, tags={ com.google.apps.tiktok.contrib.work.TikTokListenableWorker, TikTokWorker#com.android.dialer.calleridfeeback.impl.database.retention.CallerIdFeedbackDeletionWorker } ]
+12-01 11:24:30.334  2972  2972 I DialerXatuMetricsWorker: com.android.dialer.xatu.impl.storage.postcall.XatuMetricsWorker.startWork:66 enter
+12-01 11:24:30.346  2972  4349 W TimedProcessReaper: Scheduling killing of process to refresh configuration
+12-01 11:24:30.366  2972  4349 W TimedProcessReaper: Scheduling killing of process to refresh configuration
+12-01 11:24:30.371  2972  4349 W TimedProcessReaper: Scheduling killing of process to refresh configuration
+12-01 11:24:30.393  2972  3009 I DialerCallerIdFeedbackDatabase: com.android.dialer.calleridfeedback.impl.database.CallerIdFeedbackDatabase.deleteAllMatching:409 feedbackCreationTimestamp list empty
+12-01 11:24:30.394  2972  3009 I DialerCallerIdFeedbackDatabase: com.android.dialer.calleridfeedback.impl.database.CallerIdFeedbackDatabase$1.onSuccess:351 Deleted old caller IDs.
+12-01 11:24:30.402  2972  3010 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=2fc6ecef-5733-455e-a1a8-64344d521605, tags={ com.google.apps.tiktok.contrib.work.TikTokListenableWorker, TikTokWorker#com.android.dialer.xatu.impl.storage.postcall.XatuMetricsWorker } ]
+12-01 11:24:30.492  1323  1323 I GoogleInputMethodService: GoogleInputMethodService.onKeyDown():2444 Received KEYCODE_BACK. isAllViewsInvisible=false
+12-01 11:24:30.494   550   576 D AutofillManagerService: onBackKeyPressed()
+12-01 11:24:30.496   550  3775 I ImeTracker: net.micode.notes:dd258722: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_SOFT_INPUT_BY_BACK_KEY
+12-01 11:24:30.498  1323  1323 I GoogleInputMethodService: GoogleInputMethodService.onFinishInputView():2241 
+12-01 11:24:30.502  1323  1323 I KeyboardWrapper: KeyboardWrapper.consumeEvent():275 Skip consuming an event as current keyboard is deactivated (state=0, keyboard existence=true)
+12-01 11:24:30.502  1323  1323 I VoiceInputManagerWrapper: VoiceInputManagerWrapper.shutdown():77 shutdown()
+12-01 11:24:30.503  1323  1323 I AndroidIME: AbstractIme.onDeactivate():207 LatinIme.onDeactivate()
+12-01 11:24:30.576  1951  1951 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=ImeCallback=ImeOnBackInvokedCallback@230880114 Callback=android.window.IOnBackInvokedCallback$Stub$Proxy@4668859
+12-01 11:24:30.579   550  2601 D CoreBackPreview: Window{bce1965 u0 net.micode.notes/net.micode.notes.ui.NoteEditActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@c1ce524, mPriority=0, mIsAnimationCallback=false}
+12-01 11:24:30.589  1951  2020 D EGL_emulation: app_time_stats: avg=100.82ms min=10.17ms max=500.84ms count=11
+12-01 11:24:30.786  1951  1951 I ImeTracker: net.micode.notes:aa33969a: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+12-01 11:24:30.787   550  3775 I ImeTracker: net.micode.notes:aa33969a: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-01 11:24:30.788  1951  1951 I ImeTracker: net.micode.notes:dd258722: onHidden
+12-01 11:24:30.791   775   775 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-01 11:24:30.815   775   952 D EGL_emulation: app_time_stats: avg=634.38ms min=1.69ms max=16722.55ms count=27
+12-01 11:24:30.882  4357  4357 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-01 11:24:30.883  4357  4357 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-01 11:24:30.910   133   133 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-01 11:24:30.911  4357  4358 I Gralloc4: mapper 4.x is not supported
+12-01 11:24:30.879     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-01 11:24:31.315     0     0 I logd    : logdr: UID=2000 GID=2000 PID=4359 n tail=500 logMask=99 pid=0 start=0ns deadline=0ns
+12-01 11:24:31.442   775   775 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-01 11:24:31.798   775   775 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-01 11:24:31.820   775   952 D EGL_emulation: app_time_stats: avg=8.10ms min=1.40ms max=29.71ms count=52
+12-01 11:24:31.862  1951  2020 D EGL_emulation: app_time_stats: avg=313.98ms min=49.18ms max=512.37ms count=4
+12-01 11:24:32.511  4085  4118 W A       : Batch timed out; batchId=1 taskId=-1000002
+12-01 11:24:32.513   550  1458 W JobScheduler: Job didn't exist in JobStore: ff5d5ec #u0a132/-1000002 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+12-01 11:24:32.517  4085  4120 I A       : NGA Sync: MDD Task: MDD.CHARGING.PERIODIC.TASK done.
+12-01 11:24:32.517  4085  4120 I A       : NGA Sync: isNgaSyncEnabled: false; enableFileGroupPopulator: false; requiresMddAssets: false
+12-01 11:24:32.518  4085  4113 I A       : Refresh account policy.
+12-01 11:24:32.519  4085  4119 W SearchServiceCore: Abort, client detached.
+12-01 11:24:32.519  4085  4119 W SearchServiceCore: Abort, client detached.
+12-01 11:24:32.519  4085  4119 W SearchServiceCore: Abort, client detached.
+12-01 11:24:32.808   775   775 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-01 11:24:32.868  1951  2020 D EGL_emulation: app_time_stats: avg=503.25ms min=499.87ms max=506.64ms count=2
+12-01 11:24:33.810   775   775 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-01 11:24:33.883  1951  2020 D EGL_emulation: app_time_stats: avg=507.10ms min=497.92ms max=516.28ms count=2
+12-01 11:24:33.903   550   643 D ActivityManager: freezing 1340 com.google.android.permissioncontroller
+12-01 11:24:34.137   550  1458 D WifiNl80211Manager: Scan result ready event
+12-01 11:24:34.137   550  1458 D WifiNative: Scan result ready event
+12-01 11:24:34.373   331  2222 W resolv  : SSL_connect write error 0, mark 0xf0064: Try again
+12-01 11:24:34.396   331  2222 W resolv  : TLS Handshake failed
+12-01 11:24:34.396   331  2222 W resolv  : query failed
+12-01 11:24:34.396   331  2222 W resolv  : validateDnsTlsServer returned 0 for 10.0.2.3
+12-01 11:24:34.398   331  2222 W resolv  : Validation failed
+12-01 11:24:34.826   775   775 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-01 11:24:34.912  1951  2020 D EGL_emulation: app_time_stats: avg=514.19ms min=510.08ms max=518.30ms count=2
+12-01 11:24:35.476   550   593 D OomAdjuster: Not killing cached processes
+12-01 11:24:35.840   775   775 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-01 11:24:35.944  1951  2020 D EGL_emulation: app_time_stats: avg=515.54ms min=505.19ms max=525.89ms count=2
+12-01 11:24:36.845   775   775 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-01 11:24:36.962  1951  2020 D EGL_emulation: app_time_stats: avg=509.27ms min=503.85ms max=514.69ms count=2
+12-01 11:24:37.180   331  4363 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10128 0}
+12-01 11:24:37.180   331  4365 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-01 11:24:37.180   331  4365 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7bec66690950
+12-01 11:24:37.180   331  4365 I resolv  : doQuery: rcode=0, ancount=8, return value=164
+12-01 11:24:37.181   331  4364 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-01 11:24:37.181   331  4364 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7bec36695a10
+12-01 11:24:37.181   331  4364 I resolv  : doQuery: rcode=0, ancount=8, return value=260
+12-01 11:24:37.182  1529  4362 D TrafficStats: tagSocket(87) with statsTag=0x30005500, statsUid=-1
+12-01 11:24:37.850   775   775 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-01 11:24:37.979  1951  2020 D EGL_emulation: app_time_stats: avg=508.47ms min=503.86ms max=513.07ms count=2
+12-01 11:24:38.018  1296  1296 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.clearcut.service.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentDirectBootAwareApiService }
+12-01 11:24:38.453   820  4312 D NetworkMonitor/100: PROBE_FALLBACK http://www.google.com/gen_204 Probe failed with exception java.net.SocketTimeoutException: failed to connect to www.google.com/2001::1 (port 80) from /fec0::5054:ff:fe12:3456 (port 42318) after 10000ms
+12-01 11:24:38.454   820  4312 D NetworkMonitor/100: isCaptivePortal: isSuccessful()=false isPortal()=false RedirectUrl=null isPartialConnectivity()=true Time=23047ms
+12-01 11:24:38.455   550   696 D ConnectivityService: [100 CELLULAR] validation failed
+12-01 11:24:38.995  1951  2020 D EGL_emulation: app_time_stats: avg=507.98ms min=501.07ms max=514.89ms count=2
+12-01 11:24:39.405  1296  2436 W IsDeviceCompliantOp: failed to get future: allow [CONTEXT service_id=257 ]
+12-01 11:24:39.405  1296  2436 W IsDeviceCompliantOp: java.util.concurrent.TimeoutException: Waited 60 seconds (plus 3860514 nanoseconds delay) for dlny@479fad8[status=PENDING, info=[inputFuture=[dlnx@d6dce31[status=PENDING, setFuture=[dlnx@779e916[status=PENDING, setFuture=[dlny@f12297[status=PENDING, info=[inputFuture=[dlny@6ffec84[status=PENDING, info=[inputFuture=[dlnx@7201c6d[status=PENDING, info=[inputFuture=[dlne@aa380a2[status=PENDING, info=[inputFuture=[dlny@81b5133[status=PENDING, info=[inputFuture=[aplc@6d14cf0], function=[apmt@25cd2b]]]], exceptionType=[class enms], fallback=[apmu@e2f1269]]]], function=[aplq@7dd04ee]]]], function=[apms@eafcd8f]]]], function=[aplo@2b21107]]]]]]]], function=[apml@d16481c]]]
+12-01 11:24:39.405  1296  2436 W IsDeviceCompliantOp: 	at dlnv.get(:com.google.android.gms@231818047@23.18.18 (190800-535401451):30)
+12-01 11:24:39.405  1296  2436 W IsDeviceCompliantOp: 	at apmo.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+12-01 11:24:39.405  1296  2436 W IsDeviceCompliantOp: 	at apmo.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):17)
+12-01 11:24:39.405  1296  2436 W IsDeviceCompliantOp: 	at avsy.eo(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+12-01 11:24:39.405  1296  2436 W IsDeviceCompliantOp: 	at avtf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):14)
+12-01 11:24:39.405  1296  2436 W IsDeviceCompliantOp: 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-01 11:24:39.405  1296  2436 W IsDeviceCompliantOp: 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-01 11:24:39.405  1296  2436 W IsDeviceCompliantOp: 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):8)
+12-01 11:24:39.405  1296  2436 W IsDeviceCompliantOp: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-01 11:24:39.405  1296  2436 W IsDeviceCompliantOp: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-01 11:24:39.405  1296  2436 W IsDeviceCompliantOp: 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-01 11:24:39.405  1296  2436 W IsDeviceCompliantOp: 	at java.lang.Thread.run(Thread.java:1012)
+12-01 11:24:39.407  1296  2071 W DroidguardProvider: droidguard took a lot of time : 29967 millis [CONTEXT service_id=257 ]
+12-01 11:24:39.413   331  4367 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10128 0}
+12-01 11:24:39.414   331  4369 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-01 11:24:39.414   331  4368 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-01 11:24:39.414   331  4368 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7bec366938d0
+12-01 11:24:39.414   331  4368 I resolv  : doQuery: rcode=0, ancount=8, return value=273
+12-01 11:24:39.498  1529  2960 W ChimeraConfigurator: Error syncing flags: zgv: SYNC_TIMEOUT, java.util.concurrent.TimeoutException: Timed out waiting for Task
+12-01 11:24:39.498  1529  2960 I GmsDebugLogger: [79] SYNC_TIMEOUT, java.util.concurrent.TimeoutException: Timed out waiting for Task
+12-01 11:24:39.508  1529  2960 I GmsDebugLogger: [52] 
+12-01 11:24:39.512  1529  2960 W ChimeraConfigService: Retry attempt was throttled. [CONTEXT service_id=264 ]
+12-01 11:24:39.512  1529  2960 I GmsDebugLogger: [83] 1 [tflite_dynamite]
+12-01 11:24:39.530  1529  2960 I ChimeraConfigurator: Starting update, reason: 4 urgentFeatures: maps_core:-1
+12-01 11:24:39.549  1529  1537 I gle.android.gms: Compiler allocated 4744KB to compile boolean zec.j(int, zdr, java.util.List, zeb)
+12-01 11:24:39.607  1529  3817 D TrafficStats: tagSocket(6) with statsTag=0x30003000, statsUid=-1
+12-01 11:24:39.651   331  4369 I resolv  : res_nsend: used send_dg 177 terrno: 0
+12-01 11:24:39.651   331  4369 I resolv  : doQuery: rcode=0, ancount=8, return value=177
+12-01 11:24:39.655  1296  3112 D TrafficStats: tagSocket(120) with statsTag=0x30008100, statsUid=-1
+12-01 11:24:39.877   775   775 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-01 11:24:40.042  1951  2020 D EGL_emulation: app_time_stats: avg=523.25ms min=514.56ms max=531.93ms count=2
+12-01 11:24:40.419   550   643 D ActivityManager: freezing 2972 com.google.android.dialer
+12-01 11:24:40.499   550   593 D OomAdjuster: Not killing cached processes
+12-01 11:24:40.887   775   775 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-01 11:24:41.053  1951  2020 D EGL_emulation: app_time_stats: avg=505.13ms min=498.77ms max=511.49ms count=2
+12-01 11:24:41.056  1951  1951 E FrameTracker: force finish cuj, time out: J<IME_INSETS_ANIMATION::1@0@net.micode.notes>
+12-01 11:24:41.435   775   775 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-01 11:24:41.902   775   775 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-01 11:24:42.081  1951  2020 D EGL_emulation: app_time_stats: avg=513.52ms min=512.49ms max=514.54ms count=2
+12-01 11:24:42.252   331  4373 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10128 0}
+12-01 11:24:42.252   331  4375 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-01 11:24:42.253   331  4375 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7bec66690950
+12-01 11:24:42.253   331  4375 I resolv  : doQuery: rcode=0, ancount=8, return value=164
+12-01 11:24:42.253   331  4374 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-01 11:24:42.253   331  4374 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7bec36695a10
+12-01 11:24:42.253   331  4374 I resolv  : doQuery: rcode=0, ancount=8, return value=260
+12-01 11:24:42.255  2865  3000 D TrafficStats: tagSocket(110) with statsTag=0x1803, statsUid=10128
+12-01 11:24:42.571  2865  3000 D TrafficStats: tagSocket(111) with statsTag=0x1803, statsUid=10128
+12-01 11:24:42.610   550  1458 W ProcessStats: Tracking association SourceState{f99077c com.google.android.gms.unstable/10128 BFgs #3551} whose proc state 4 is better than process ProcessState{2e8e2b0 com.google.process.gservices/10128 pkg=com.google.android.gsf} proc state 13 (22 skipped)
+12-01 11:24:42.651  2865  2897 E id.gms.unstable: Attempt to load writable dex file: /data/user/0/com.google.android.gms/app_fb/f.apk
+12-01 11:24:42.652  2865  2897 D CompatibilityChangeReporter: Compat change id reported: 218865702; UID 10128; state: DISABLED
+12-01 11:24:42.652  2865  2897 W ziparchive: Unable to open '/data/user/0/com.google.android.gms/app_fb/f.dm': No such file or directory
+12-01 11:24:42.712  2865  4376 E id.gms.unstable: Could not write anonymous vdex /data/user/0/com.google.android.gms/app_fb/oat/x86_64/f.vdex: Could not create directory /data/user/0/com.google.android.gms/app_fb/oat
+12-01 11:24:42.716  2865  2897 D libEGL  : loaded /vendor/lib64/egl/libEGL_emulation.so
+12-01 11:24:42.718  2865  2897 D libEGL  : loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+12-01 11:24:42.719  2865  2897 D libEGL  : loaded /vendor/lib64/egl/libGLESv2_emulation.so
+12-01 11:24:42.902   775   775 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-01 11:24:42.912   550  1458 I RemoteProvisionSysSvc: getRegistration(android.hardware.security.keymint.IRemotelyProvisionedComponent/default)
+12-01 11:24:42.919   550   636 D CompatibilityChangeReporter: Compat change id reported: 265195908; UID 10186; state: ENABLED
+12-01 11:24:43.006   550  1458 D ActivityManager: sync unfroze 3652 com.google.android.rkpdapp for 6
+12-01 11:24:43.010  3652  3652 V ActivityThread: getPackageInfo() caused update to cached ApplicationInfo for package com.google.android.rkpdapp
+12-01 11:24:43.015   550   550 I RegistrationProxy: onServiceConnected: com.android.rkpdapp.service.RemoteProvisioningService
+12-01 11:24:42.988     0     0 I servicemanager: Found android.hardware.security.keymint.IRemotelyProvisionedComponent/default in device VINTF manifest.
+12-01 11:24:43.031   550  1458 I RegistrationProxy: IGetRegistrationCallback.onSuccess
+12-01 11:24:43.038   550  1458 I RemoteProvisionSysSvc: Fetching key 10128 for client 189379259
+12-01 11:24:43.039   550  1458 I RegistrationProxy: getKeyAsync operation started with callback 175653848
+12-01 11:24:43.039  3652  4381 I RkpdRegistrationBinder: Key requested for : android.hardware.security.keymint.IRemotelyProvisionedComponent/default, clientUid: 1017, keyId: 10128, callback: 67461996
+12-01 11:24:43.053  3652  4381 I RkpdRegistrationBinder: No key assigned, looking for an available key with expiry of 2026-12-04T03:24:43.053023Z
+12-01 11:24:43.053  3652  4381 I RkpdRegistrationBinder: No key assigned, looking for an available key with expiry of 2026-12-01T04:24:43.040032Z
+12-01 11:24:43.054  3652  4381 I RkpdRegistrationBinder: No keys are available, kicking off provisioning
+12-01 11:24:43.054   550  1458 I RegistrationProxy: Provisioning required before keys are available for android.security.rkp.service.RegistrationProxy$2@a7843d8
+12-01 11:24:43.055  3652  4381 V RkpdServerInterface: Requesting data from server. Attempt 1
+12-01 11:24:43.057   331  4383 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10186 0}
+12-01 11:24:43.058   331  4384 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-01 11:24:43.061   331  4385 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-01 11:24:43.077   331  4384 I resolv  : res_nsend: used send_dg 275 terrno: 0
+12-01 11:24:43.077   331  4384 I resolv  : doQuery: rcode=0, ancount=8, return value=275
+12-01 11:24:43.084   331  4385 I resolv  : res_nsend: used send_dg 179 terrno: 0
+12-01 11:24:43.085   331  4385 I resolv  : doQuery: rcode=0, ancount=8, return value=179
+12-01 11:24:43.090  3652  4381 D TrafficStats: tagSocket(81) with statsTag=0x0, statsUid=-1
+12-01 11:24:43.411   156  4378 W keystore2: system/security/keystore2/src/watchdog.rs:114 - ### Keystore Watchdog report - BEGIN ###
+12-01 11:24:43.411   156  4378 W keystore2: system/security/keystore2/src/watchdog.rs:123 - When extracting from a bug report, please include this header
+12-01 11:24:43.411   156  4378 W keystore2: system/security/keystore2/src/watchdog.rs:124 - and all 1 records below.
+12-01 11:24:43.411   156  4378 W keystore2: system/security/keystore2/src/watchdog.rs:164 - ThreadId(1) Calling get_rkpd_attestation_key() Pending: 503.471168ms Overdue 3.471839ms
+12-01 11:24:43.411   156  4378 W keystore2: system/security/keystore2/src/watchdog.rs:175 - ### Keystore Watchdog report - END ###
+12-01 11:24:43.595  1951  2020 D EGL_emulation: app_time_stats: avg=504.51ms min=495.65ms max=516.17ms count=3
+12-01 11:24:43.911   775   775 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-01 11:24:44.424   156  4378 W keystore2: system/security/keystore2/src/watchdog.rs:114 - ### Keystore Watchdog report - BEGIN ###
+12-01 11:24:44.424   156  4378 W keystore2: system/security/keystore2/src/watchdog.rs:123 - When extracting from a bug report, please include this header
+12-01 11:24:44.424   156  4378 W keystore2: system/security/keystore2/src/watchdog.rs:124 - and all 1 records below.
+12-01 11:24:44.424   156  4378 W keystore2: system/security/keystore2/src/watchdog.rs:164 - ThreadId(1) Calling get_rkpd_attestation_key() Pending: 1.516647082s Overdue 1.016647698s
+12-01 11:24:44.424   156  4378 W keystore2: system/security/keystore2/src/watchdog.rs:175 - ### Keystore Watchdog report - END ###
+12-01 11:24:44.620  1951  2020 D EGL_emulation: app_time_stats: avg=512.47ms min=510.52ms max=514.43ms count=2
+12-01 11:24:44.923   775   775 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-01 11:24:44.956     0     0 W healthd : battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+12-01 11:24:45.439   156  4378 W keystore2: system/security/keystore2/src/watchdog.rs:114 - ### Keystore Watchdog report - BEGIN ###
+12-01 11:24:45.439   156  4378 W keystore2: system/security/keystore2/src/watchdog.rs:123 - When extracting from a bug report, please include this header
+12-01 11:24:45.439   156  4378 W keystore2: system/security/keystore2/src/watchdog.rs:124 - and all 1 records below.
+12-01 11:24:45.439   156  4378 W keystore2: system/security/keystore2/src/watchdog.rs:164 - ThreadId(1) Calling get_rkpd_attestation_key() Pending: 2.531843099s Overdue 2.031843758s
+12-01 11:24:45.439   156  4378 W keystore2: system/security/keystore2/src/watchdog.rs:175 - ### Keystore Watchdog report - END ###
+12-01 11:24:45.472  1529  4366 D TrafficStats: tagSocket(93) with statsTag=0x30002500, statsUid=-1
+12-01 11:24:45.581   550  1458 D OomAdjuster: Not killing cached processes
+12-01 11:24:45.637  1951  2020 D EGL_emulation: app_time_stats: avg=508.53ms min=503.44ms max=513.62ms count=2
+12-01 11:24:45.650   331  4390 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10128 0}
+12-01 11:24:45.651   331  4391 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-01 11:24:45.651   331  4392 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-01 11:24:45.651   331  4391 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7bec366985d0
+12-01 11:24:45.651   331  4391 I resolv  : doQuery: rcode=0, ancount=8, return value=264
+12-01 11:24:45.669   331  4392 I resolv  : res_nsend: used send_dg 168 terrno: 0
+12-01 11:24:45.670   331  4392 I resolv  : doQuery: rcode=0, ancount=8, return value=168
+12-01 11:24:45.672  1529  2927 D TrafficStats: tagSocket(105) with statsTag=0x30000408, statsUid=-1
+12-01 11:24:45.929   775   775 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-01 11:24:46.021   550  1844 W BatteryExternalStatsWorker: error reading Bluetooth stats: 11
+12-01 11:24:46.025   550  1458 D TelephonyManager: requestModemActivityInfo: Sending result to app: ModemActivityInfo{ mTimestamp=192024 mSleepTimeMs=0 mIdleTimeMs=192019 mActivityStatsTechSpecificInfo=[{mRat=UNKNOWN,mFrequencyRange=UNKNOWN,mTxTimeMs[]=[0, 0, 0, 0, 0],mRxTimeMs=0}]}
+12-01 11:24:46.089   331   363 I netd    : tetherGetStats() -> {[]} <4.22ms>
+12-01 11:24:46.285  1529  2461 E WakeLock: IntentOp:.chimera.container.InitConfigOperation ** IS FORCE-RELEASED ON TIMEOUT **
+12-01 11:24:46.454   156  4378 W keystore2: system/security/keystore2/src/watchdog.rs:114 - ### Keystore Watchdog report - BEGIN ###
+12-01 11:24:46.454   156  4378 W keystore2: system/security/keystore2/src/watchdog.rs:123 - When extracting from a bug report, please include this header
+12-01 11:24:46.454   156  4378 W keystore2: system/security/keystore2/src/watchdog.rs:124 - and all 1 records below.
+12-01 11:24:46.454   156  4378 W keystore2: system/security/keystore2/src/watchdog.rs:164 - ThreadId(1) Calling get_rkpd_attestation_key() Pending: 3.546614978s Overdue 3.046615614s
+12-01 11:24:46.454   156  4378 W keystore2: system/security/keystore2/src/watchdog.rs:175 - ### Keystore Watchdog report - END ###
+12-01 11:24:46.517  1296  2022 W HeterodyneSyncer: Sync failed [CONTEXT service_id=51 ]
+12-01 11:24:46.517  1296  2022 W HeterodyneSyncer: bwdx: 29504: Network error
+12-01 11:24:46.517  1296  2022 W HeterodyneSyncer: 	at bwhy.D(:com.google.android.gms@231818047@23.18.18 (190800-535401451):210)
+12-01 11:24:46.517  1296  2022 W HeterodyneSyncer: 	at bwhy.p(:com.google.android.gms@231818047@23.18.18 (190800-535401451):61)
+12-01 11:24:46.517  1296  2022 W HeterodyneSyncer: 	at bwhy.w(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-01 11:24:46.517  1296  2022 W HeterodyneSyncer: 	at bwhy.o(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-01 11:24:46.517  1296  2022 W HeterodyneSyncer: 	at bwgn.g(:com.google.android.gms@231818047@23.18.18 (190800-535401451):13)
+12-01 11:24:46.517  1296  2022 W HeterodyneSyncer: 	at bwfc.e(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-01 11:24:46.517  1296  2022 W HeterodyneSyncer: 	at bwfc.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-01 11:24:46.517  1296  2022 W HeterodyneSyncer: 	at avsy.eo(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+12-01 11:24:46.517  1296  2022 W HeterodyneSyncer: 	at avtf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):14)
+12-01 11:24:46.517  1296  2022 W HeterodyneSyncer: 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-01 11:24:46.517  1296  2022 W HeterodyneSyncer: 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-01 11:24:46.517  1296  2022 W HeterodyneSyncer: 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+12-01 11:24:46.517  1296  2022 W HeterodyneSyncer: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-01 11:24:46.517  1296  2022 W HeterodyneSyncer: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-01 11:24:46.517  1296  2022 W HeterodyneSyncer: 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-01 11:24:46.517  1296  2022 W HeterodyneSyncer: 	at java.lang.Thread.run(Thread.java:1012)
+12-01 11:24:46.517  1296  2022 W HeterodyneSyncer: Caused by: java.io.IOException: request timeout
+12-01 11:24:46.517  1296  2022 W HeterodyneSyncer: 	at bwia.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):41)
+12-01 11:24:46.517  1296  2022 W HeterodyneSyncer: 	at bwhy.D(:com.google.android.gms@231818047@23.18.18 (190800-535401451):166)
+12-01 11:24:46.517  1296  2022 W HeterodyneSyncer: 	... 15 more
+12-01 11:24:46.517  1296  2022 W HeterodyneSyncer: Caused by: java.util.concurrent.TimeoutException: Waited 60000 milliseconds (plus 15 milliseconds, 663941 nanoseconds delay) for blo@883b877[status=PENDING, info=[tag=[avwn@553fce4]]]
+12-01 11:24:46.517  1296  2022 W HeterodyneSyncer: 	at blk.get(:com.google.android.gms@231818047@23.18.18 (190800-535401451):30)
+12-01 11:24:46.517  1296  2022 W HeterodyneSyncer: 	at blp.get(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-01 11:24:46.517  1296  2022 W HeterodyneSyncer: 	at bwia.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):31)
+12-01 11:24:46.517  1296  2022 W HeterodyneSyncer: 	... 16 more
+12-01 11:24:46.547  1296  3186 D TrafficStats: tagSocket(199) with statsTag=0x1203, statsUid=10128
+12-01 11:24:46.552  1296  2022 E bwfc    : Phenotype API error. Event # edax@3c25fe84, EventCode: 17 [CONTEXT service_id=51 ]
+12-01 11:24:46.552  1296  2022 E bwfc    : bwdx: 29504: Network error
+12-01 11:24:46.552  1296  2022 E bwfc    : 	at bwhy.D(:com.google.android.gms@231818047@23.18.18 (190800-535401451):210)
+12-01 11:24:46.552  1296  2022 E bwfc    : 	at bwhy.p(:com.google.android.gms@231818047@23.18.18 (190800-535401451):61)
+12-01 11:24:46.552  1296  2022 E bwfc    : 	at bwhy.w(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-01 11:24:46.552  1296  2022 E bwfc    : 	at bwhy.o(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-01 11:24:46.552  1296  2022 E bwfc    : 	at bwgn.g(:com.google.android.gms@231818047@23.18.18 (190800-535401451):13)
+12-01 11:24:46.552  1296  2022 E bwfc    : 	at bwfc.e(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-01 11:24:46.552  1296  2022 E bwfc    : 	at bwfc.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-01 11:24:46.552  1296  2022 E bwfc    : 	at avsy.eo(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+12-01 11:24:46.552  1296  2022 E bwfc    : 	at avtf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):14)
+12-01 11:24:46.552  1296  2022 E bwfc    : 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-01 11:24:46.552  1296  2022 E bwfc    : 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-01 11:24:46.552  1296  2022 E bwfc    : 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+12-01 11:24:46.552  1296  2022 E bwfc    : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-01 11:24:46.552  1296  2022 E bwfc    : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-01 11:24:46.552  1296  2022 E bwfc    : 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-01 11:24:46.552  1296  2022 E bwfc    : 	at java.lang.Thread.run(Thread.java:1012)
+12-01 11:24:46.552  1296  2022 E bwfc    : Caused by: java.io.IOException: request timeout
+12-01 11:24:46.552  1296  2022 E bwfc    : 	at bwia.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):41)
+12-01 11:24:46.552  1296  2022 E bwfc    : 	at bwhy.D(:com.google.android.gms@231818047@23.18.18 (190800-535401451):166)
+12-01 11:24:46.552  1296  2022 E bwfc    : 	... 15 more
+12-01 11:24:46.552  1296  2022 E bwfc    : Caused by: java.util.concurrent.TimeoutException: Waited 60000 milliseconds (plus 15 milliseconds, 663941 nanoseconds delay) for blo@883b877[status=PENDING, info=[tag=[avwn@553fce4]]]
+12-01 11:24:46.552  1296  2022 E bwfc    : 	at blk.get(:com.google.android.gms@231818047@23.18.18 (190800-535401451):30)
+12-01 11:24:46.552  1296  2022 E bwfc    : 	at blp.get(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-01 11:24:46.552  1296  2022 E bwfc    : 	at bwia.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):31)
+12-01 11:24:46.552  1296  2022 E bwfc    : 	... 16 more
+12-01 11:24:46.561  1296  2022 W AsyncOperation: operation=RegisterSyncOperationCall, opStatusCode=29504 [CONTEXT service_id=51 ]
+12-01 11:24:46.561  1296  2022 W AsyncOperation: OperationException[Status{statusCode=Network error, resolution=null}]
+12-01 11:24:46.561  1296  2022 W AsyncOperation: 	at bwfc.e(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-01 11:24:46.561  1296  2022 W AsyncOperation: 	at bwfc.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-01 11:24:46.561  1296  2022 W AsyncOperation: 	at avsy.eo(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+12-01 11:24:46.561  1296  2022 W AsyncOperation: 	at avtf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):14)
+12-01 11:24:46.561  1296  2022 W AsyncOperation: 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-01 11:24:46.561  1296  2022 W AsyncOperation: 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-01 11:24:46.561  1296  2022 W AsyncOperation: 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+12-01 11:24:46.561  1296  2022 W AsyncOperation: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-01 11:24:46.561  1296  2022 W AsyncOperation: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-01 11:24:46.561  1296  2022 W AsyncOperation: 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-01 11:24:46.561  1296  2022 W AsyncOperation: 	at java.lang.Thread.run(Thread.java:1012)
+12-01 11:24:46.564  1296  2022 E IPCThreadState: Binder transaction failure: 245627/29189/-22
+12-01 11:24:46.533     0     0 I binder  : 2022:1296 cannot find target node
+12-01 11:24:46.533     0     0 I binder  : 1296:2022 transaction async to 0:0 failed 245627/29189/-22, size 212-0 line 3210
+12-01 11:24:46.576  1296  1304 I .gms.persistent: Compiler allocated 5850KB to compile void bwhy.D(java.util.Set, java.util.List, dmtw, java.lang.String, boolean, dzew, bwhx, java.util.LinkedHashMap, dhlq, boolean, edam)
+12-01 11:24:46.606  4085  4095 D CompatibilityChangeReporter: Compat change id reported: 150939131; UID 10132; state: ENABLED
+12-01 11:24:46.607  1296  4340 W NetworkScheduler: Immediate task was not started com.google.android.gms/.droidguard.DroidGuardGcmTaskService{u=0 tag="dg_task" trigger=window{start=0s,end=1s,earliest=0s,latest=0s} requirements=[NET_CONNECTED,REACHABILITY_URIS:tcp://www.googleapis.com:443] attributes=[] scheduled=0s last_run=N/A exec_window_multiplier=1.0000 jid=N/A status=PENDING retries=0 client_lib=GMS_TASK_SCHEDULER-231818000}. Rescheduling immediate tasks can cause excessive battery drain.
+12-01 11:24:46.652  1951  2020 D EGL_emulation: app_time_stats: avg=506.96ms min=493.62ms max=520.30ms count=2
+12-01 11:24:46.654  1296  2022 I HeterodyneSyncer: Removed 0 invalid users [CONTEXT service_id=51 ]
+12-01 11:24:46.861  1296  3186 D TrafficStats: tagSocket(240) with statsTag=0x1203, statsUid=10128
+12-01 11:24:46.923  1296  2552 D TrafficStats: tagSocket(101) with statsTag=0x30000401, statsUid=10128
+12-01 11:24:46.940   775   775 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-01 11:24:47.015  1529  2461 E WakeLock: IntentOp:.chimera.container.InitConfigOperation ** IS FORCE-RELEASED ON TIMEOUT **
+12-01 11:24:47.168  1529  2461 E WakeLock: IntentOp:.chimera.container.InitConfigOperation ** IS FORCE-RELEASED ON TIMEOUT **
+12-01 11:24:47.465   156  4378 W keystore2: system/security/keystore2/src/watchdog.rs:114 - ### Keystore Watchdog report - BEGIN ###
+12-01 11:24:47.465   156  4378 W keystore2: system/security/keystore2/src/watchdog.rs:123 - When extracting from a bug report, please include this header
+12-01 11:24:47.465   156  4378 W keystore2: system/security/keystore2/src/watchdog.rs:124 - and all 1 records below.
+12-01 11:24:47.465   156  4378 W keystore2: system/security/keystore2/src/watchdog.rs:164 - ThreadId(1) Calling get_rkpd_attestation_key() Pending: 4.557558158s Overdue 4.057558749s
+12-01 11:24:47.465   156  4378 W keystore2: system/security/keystore2/src/watchdog.rs:175 - ### Keystore Watchdog report - END ###
+12-01 11:24:47.678  1951  2020 D EGL_emulation: app_time_stats: avg=512.68ms min=512.56ms max=512.80ms count=2
+12-01 11:24:47.957   775   775 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-01 11:24:48.695  1951  2020 D EGL_emulation: app_time_stats: avg=508.70ms min=499.48ms max=517.92ms count=2
+12-01 11:24:48.737  1323  1323 I GoogleInputMethodService: GoogleInputMethodService.onKeyDown():2444 Received KEYCODE_BACK. isAllViewsInvisible=false
+12-01 11:24:48.738   550   576 D AutofillManagerService: onBackKeyPressed()
+12-01 11:24:48.751  1951  1972 D CompatibilityChangeReporter: Compat change id reported: 150939131; UID 10192; state: DISABLED
+12-01 11:24:48.777   775   838 V WindowManagerShell: Transition requested: android.os.BinderProxy@523cc38 TransitionRequestInfo { type = CLOSE, triggerTask = null, remoteTransition = null, displayChange = null }
+12-01 11:24:48.805  1951  1951 D CompatibilityChangeReporter: Compat change id reported: 78294732; UID 10192; state: DISABLED
+12-01 11:24:48.808   395   395 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-01 11:24:48.895   775   838 V WindowManagerShell: onTransitionReady android.os.BinderProxy@523cc38: {id=7 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=CLOSE f=FILLS_TASK leash=Surface(name=ActivityRecord{43e58d2 u0 net.micode.notes/.ui.NoteEditActivity)/@0x3c73411 sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0},{null m=TO_FRONT f=FILLS_TASK leash=Surface(name=ActivityRecord{783167a u0 net.micode.notes/.ui.NotesListActivity)/@0x3d48976 sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0}]}
+12-01 11:24:48.895   775   838 V WindowManagerShell: Playing animation for (#7)android.os.BinderProxy@523cc38@0
+12-01 11:24:48.895   775   838 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultMixedHandler@d53d29a
+12-01 11:24:48.895   775   838 V WindowManagerShell:  try handler com.android.wm.shell.keyguard.KeyguardTransitionHandler@3f7c7cb
+12-01 11:24:48.895   775   838 V WindowManagerShell:  try handler com.android.wm.shell.activityembedding.ActivityEmbeddingController@1621ba8
+12-01 11:24:48.895   775   838 V WindowManagerShell:  try handler com.android.wm.shell.recents.RecentsTransitionHandler@72326c1
+12-01 11:24:48.895   775   838 V ShellRecents: RecentsTransitionHandler.startAnimation: no controller found
+12-01 11:24:48.895   775   838 V WindowManagerShell:  try handler com.android.wm.shell.pip.PipTransition@a0c7e66
+12-01 11:24:48.895   775   838 V WindowManagerShell:  try handler com.android.wm.shell.splitscreen.StageCoordinator@eb915a7
+12-01 11:24:48.895   775   838 V WindowManagerShell:  try handler com.android.wm.shell.transition.RemoteTransitionHandler@f914a54
+12-01 11:24:48.895   775   838 V WindowManagerShell: Transition doesn't have explicit remote, search filters for match for {id=7 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=CLOSE f=FILLS_TASK leash=Surface(name=ActivityRecord{43e58d2 u0 net.micode.notes/.ui.NoteEditActivity)/@0x3c73411 sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0},{null m=TO_FRONT f=FILLS_TASK leash=Surface(name=ActivityRecord{783167a u0 net.micode.notes/.ui.NotesListActivity)/@0x3d48976 sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0}]}
+12-01 11:24:48.896   775   838 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x0 checks=[{atype=dream independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=null},{atype=home independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@5fafd90, appThread = android.app.IApplicationThread$Stub$Proxy@2800689, debugName = LauncherToDream }}
+12-01 11:24:48.896   775   838 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=TOP topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@976b68e, appThread = android.app.IApplicationThread$Stub$Proxy@2ff2eaf, debugName = QuickstepLaunchHome }}
+12-01 11:24:48.896   775   838 V WindowManagerShell:  Delegate animation for #7 to null
+12-01 11:24:48.896   775   838 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultTransitionHandler@67a6dfd
+12-01 11:24:48.896   775   838 V WindowManagerShell: start default transition animation, info = {id=7 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=CLOSE f=FILLS_TASK leash=Surface(name=ActivityRecord{43e58d2 u0 net.micode.notes/.ui.NoteEditActivity)/@0x3c73411 sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0},{null m=TO_FRONT f=FILLS_TASK leash=Surface(name=ActivityRecord{783167a u0 net.micode.notes/.ui.NotesListActivity)/@0x3d48976 sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0}]}
+12-01 11:24:48.896   775   838 V WindowManagerShell: loadAnimation: anim=android.view.animation.AnimationSet@fda004d animAttr=0x6 type=CLOSE isEntrance=true
+12-01 11:24:48.897   775   838 V WindowManagerShell: loadAnimation: anim=android.view.animation.AnimationSet@9f7ea50 animAttr=0x7 type=CLOSE isEntrance=false
+12-01 11:24:48.909   550   575 V WindowManager: Sent Transition #7 createdAt=12-01 11:24:48.775 via request=TransitionRequestInfo { type = CLOSE, triggerTask = null, remoteTransition = null, displayChange = null }
+12-01 11:24:48.909   550   575 V WindowManager:     startWCT=WindowContainerTransaction { changes = {} hops = [] errorCallbackToken=null taskFragmentOrganizer=null }
+12-01 11:24:48.909   550   575 V WindowManager:     info={id=7 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=CLOSE f=FILLS_TASK leash=Surface(name=ActivityRecord{43e58d2 u0 net.micode.notes/.ui.NoteEditActivity)/@0xc0be6e1 sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0},{null m=TO_FRONT f=FILLS_TASK leash=Surface(name=ActivityRecord{783167a u0 net.micode.notes/.ui.NotesListActivity)/@0xb34848 sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0}]}
+12-01 11:24:48.914   775   952 E OpenGLRenderer: Unable to match the desired swap behavior.
+12-01 11:24:48.921   156  4378 W keystore2: system/security/keystore2/src/watchdog.rs:114 - ### Keystore Watchdog report - BEGIN ###
+12-01 11:24:48.922   156  4378 W keystore2: system/security/keystore2/src/watchdog.rs:123 - When extracting from a bug report, please include this header
+12-01 11:24:48.922   156  4378 W keystore2: system/security/keystore2/src/watchdog.rs:124 - and all 2 records below.
+12-01 11:24:48.922   156  4378 W keystore2: system/security/keystore2/src/watchdog.rs:154 - ThreadId(1) IKeystoreSecurityLevel::generateKey Pending: 6.016847478s Overdue 1.016848312s: SecurityLevel r#TRUSTED_ENVIRONMENT
+12-01 11:24:48.922   156  4378 W keystore2: system/security/keystore2/src/watchdog.rs:164 - ThreadId(1) Calling get_rkpd_attestation_key() Pending: 6.014141301s Overdue 5.514141893s
+12-01 11:24:48.922   156  4378 W keystore2: system/security/keystore2/src/watchdog.rs:175 - ### Keystore Watchdog report - END ###
+12-01 11:24:49.013   550   629 I ImeTracker: net.micode.notes:682e1f4b: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-01 11:24:49.013   550   629 I ImeTracker: net.micode.notes:682e1f4b: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-01 11:24:49.016  1323  1323 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227 
+12-01 11:24:49.020  1323  1323 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+12-01 11:24:49.020  1323  1323 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=net.micode.notes fieldId=0 fieldName=null extras=null}, false)
+12-01 11:24:49.020  1323  1323 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-01 11:24:49.021  1323  1323 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-01 11:24:49.022  1323  1323 I ShortcutsDataManager: AbstractContentDataManager.startImportContentTask():234 startImportContentTask()
+12-01 11:24:49.022  1323  1676 I ShortcutsDataManager: AbstractContentDataManager$ImportContentTask.doInBackground():248 doInBackground()
+12-01 11:24:49.022  1323  1676 I PersonalDictionaryDataHandler: PersonalDictionaryDataHandler.beginProcess():111 LanguageTags = [en-US]
+12-01 11:24:49.062  1323  1323 I GoogleInputMethodService: GoogleInputMethodService.onKeyDown():2444 Received KEYCODE_BACK. isAllViewsInvisible=false
+12-01 11:24:49.066   550   576 D AutofillManagerService: onBackKeyPressed()
+12-01 11:24:49.079   775   775 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-01 11:24:49.099   775   952 E OpenGLRenderer: Unable to match the desired swap behavior.
+12-01 11:24:49.141  1323  1676 I ShortcutsDataManager: AbstractContentDataManager.importRecords():338 importRecords() : Success : Count = 0
+12-01 11:24:49.149  1323  1676 I ShortcutsDataManager: AbstractContentDataManager.importContentData():288 importContentData() : Ending import process
+12-01 11:24:49.151  1323  1925 I Delight5Decoder: Delight5DecoderWrapper.unloadLanguageModel():857 unloadLanguageModel() : 4, version [n/a]
+12-01 11:24:49.198  1092  1092 D b/254119092: clearActivity
+12-01 11:24:49.198  1092  1092 D b/254119092: mActivity and mContext agree taskbarIsPresent=false
+12-01 11:24:49.203   775   838 V WindowManagerShell:  animated by com.android.wm.shell.transition.DefaultTransitionHandler@67a6dfd
+12-01 11:24:49.203   775   838 W Looper  : Slow dispatch took 308ms wmshell.main h=android.os.Handler c=com.android.wm.shell.transition.Transitions$TransitionPlayerImpl$$ExternalSyntheticLambda0@af95b7c m=0
+12-01 11:24:49.204   775   838 W Looper  : Slow delivery took 279ms wmshell.main h=android.os.Handler c=null m=1
+12-01 11:24:49.206   775   838 V WindowManagerShell: Transition requested: android.os.BinderProxy@3f3ec05 TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=7 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=net.micode.notes/.ui.NotesListActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{net.micode.notes/net.micode.notes.ui.NotesListActivity} numActivities=0 lastActiveTime=194797 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@1a3345a} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 136 - 0, 0) topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-01 11:24:49.207  1092  1092 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@4858d1a
+12-01 11:24:49.230   550   629 D CoreBackPreview: Window{9da4eaa u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}: Setting back callback null
+12-01 11:24:49.232   550  1569 D SearchUiPerUserService: Removing callback for session Id=com.google.android.apps.nexuslauncher:5a0b878e-c513-4713-ba2a-6631d88670ba,0 and callback=android.os.BinderProxy@e3916a0
+12-01 11:24:49.262  1323  1676 I PersonalLanguageModelUpdater: PersonalLanguageModelUpdater$UpdateOperation.performInternal():162 run() : Added 0 words and 0 shortcuts
+12-01 11:24:49.263  1323  1676 I DynamicLanguageModelOperation: DynamicLanguageModelOperation.perform():41 perform() : 4 : cje : Completed
+12-01 11:24:49.264  1323  1925 I Delight5Decoder: Delight5DecoderWrapper.loadLanguageModel():649 loadLanguageModel() : 4, version [n/a]
+12-01 11:24:49.264  1323  1323 I ShortcutsDataManager: AbstractContentDataManager$ImportContentTask.onPostExecute():259 onPostExecute() : Result = [2,0]
+12-01 11:24:49.264  1323  1323 I ShortcutsDataManager: ShortcutsDataManager.onImportFinished():80 onImportFinished() : Result = 2 : Count = 0
+12-01 11:24:49.265  1323  1925 I Delight5Decoder: Delight5DecoderWrapper.loadLanguageModel():690 Loaded dynamic LM 4.en
+12-01 11:24:49.266   775   838 W Looper  : Drained
+12-01 11:24:49.268   550  1372 W InputManager-JNI: Input channel object '9da4eaa com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity (client)' was disposed without first being removed with the input manager!
+12-01 11:24:49.278   550  1569 D SearchUiPerUserService: Removing all callbacks for session Id=com.google.android.apps.nexuslauncher:5a0b878e-c513-4713-ba2a-6631d88670ba,0 and 0 callbacks.
+12-01 11:24:49.279  1092  1092 W WindowOnBackDispatcher: OnBackInvokedCallback is not enabled for the application.
+12-01 11:24:49.279  1092  1092 W WindowOnBackDispatcher: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+12-01 11:24:49.409  1092  1147 I AiAiSuggestUi: Connecting to system intelligence module.
+12-01 11:24:49.420  1092  1292 I AiAiSuggestUi: Successfully connected to system intelligence: 
+12-01 11:24:49.472  1092  1092 D AutofillManager: Fill dialog is enabled:false, hints=[]
+12-01 11:24:49.489  1092  1092 D DeviceSearchAlg: search timeout = %d200
+12-01 11:24:49.491  1092  1092 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-01 11:24:49.491  1092  1092 W BcSmartspaceView: Current card is not present in the Adapter; cannot log.
+12-01 11:24:49.496  1092  1092 I OverviewComponentObserver: updateOverviewTargets: mIsHomeDisabled=false, isDefaultHomeNull=false, mIsDefaultHome=true
+12-01 11:24:49.534   550  1569 D SearchUiPerUserService: Creating SearchSessionInfo for session Id=com.google.android.apps.nexuslauncher:e0b51d03-28d6-4441-9345-2187e8ecf2a0,0
+12-01 11:24:49.534  1436  1436 I AiAiEcho: SearchContextManagerImpl::setSearchContext resultTypes=[141151] extras=[Bundle[mParcelledData.dataSize=684]] sessionId=[com.google.android.apps.nexuslauncher:e0b51d03-28d6-4441-9345-2187e8ecf2a0,0]
+12-01 11:24:49.536   550  1569 D SearchUiPerUserService: Storing callback for session Id=com.google.android.apps.nexuslauncher:e0b51d03-28d6-4441-9345-2187e8ecf2a0,0 and callback=android.os.BinderProxy@d9eda0a
+12-01 11:24:49.537  1092  1147 D SearchTargetUtil:  query= size=1
+12-01 11:24:49.537  1092  1147 D SearchTargetUtil: layoutType=icon_row resultType=4096 packageName= extras=Bundle{icon_container_enabled=true,zero_state_all_apps_web_suggest_count=3,rank=1.0,key_ipc_start=195537,hide_subtitle=true,zero_state_qsb_web_suggest_count=10,}ParentID: null targetID: SESSION_INFO:0::zero_state_flags
+12-01 11:24:49.562  4085  4085 W A       : Calling with an invalid UID, the interface will not work
+12-01 11:24:49.563  1092  1092 I ContentCaptureHelper: Setting logging level to DEBUG
+12-01 11:24:49.564  1092  1092 D ContentCaptureManager: setFlushViewTreeAppearingEventDisabled(): setting to false
+12-01 11:24:49.564  1092  1092 D ContentCaptureManager: updateWindowAttributes(): window flags=-2137980672
+12-01 11:24:49.578   849  1112 D BtGatt.ScanManager: uid 10128 isForeground true scanMode -1
+12-01 11:24:49.578   849  1112 D BtGatt.ScanManager: uid 10128 isForeground true scanMode -1
+12-01 11:24:49.625  1092  1147 I ImeTracker: com.google.android.apps.nexuslauncher:a606f0b3: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-01 11:24:49.625  1092  1147 I ImeTracker: com.google.android.apps.nexuslauncher:a606f0b3: onFailed at PHASE_CLIENT_VIEW_SERVED
+12-01 11:24:49.626   550  1569 D CoreBackPreview: Window{e04d2b0 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@384906b, mPriority=0, mIsAnimationCallback=false}
+12-01 11:24:49.646  1092  1620 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-01 11:24:49.683   775   838 V WindowManagerShell: Transition animation finished (aborted=false), notifying core (#7)android.os.BinderProxy@523cc38@0
+12-01 11:24:49.685   550   575 V WindowManager: Finish Transition #7: created at 12-01 11:24:48.775 collect-started=0.123ms request-sent=0.297ms started=4.267ms ready=24.466ms sent=118.749ms finished=908.858ms
+12-01 11:24:49.687   775   838 V WindowManagerShell: Track 0 became idle
+12-01 11:24:49.698  1092  1092 W BcSmartspaceCard: No title view to update
+12-01 11:24:49.698  1092  1092 I BcSmartspaceCard: setFormattedContentDescription: text=null, iconDescription=null, contentDescription=null
+12-01 11:24:49.714  1951  1951 D AutofillManager: view not autofillable - has multiline input type
+12-01 11:24:49.804  4424  4424 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-01 11:24:49.805  4424  4424 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-01 11:24:49.817   133   133 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-01 11:24:49.817  4424  4426 I Gralloc4: mapper 4.x is not supported
+12-01 11:24:49.785     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-01 11:24:49.932   156  4378 W keystore2: system/security/keystore2/src/watchdog.rs:114 - ### Keystore Watchdog report - BEGIN ###
+12-01 11:24:49.932   156  4378 W keystore2: system/security/keystore2/src/watchdog.rs:123 - When extracting from a bug report, please include this header
+12-01 11:24:49.932   156  4378 W keystore2: system/security/keystore2/src/watchdog.rs:124 - and all 2 records below.
+12-01 11:24:49.932   156  4378 W keystore2: system/security/keystore2/src/watchdog.rs:154 - ThreadId(1) IKeystoreSecurityLevel::generateKey Pending: 7.0271305s Overdue 2.027131296s: SecurityLevel r#TRUSTED_ENVIRONMENT
+12-01 11:24:49.932   156  4378 W keystore2: system/security/keystore2/src/watchdog.rs:164 - ThreadId(1) Calling get_rkpd_attestation_key() Pending: 7.024385101s Overdue 6.524385686s
+12-01 11:24:49.932   156  4378 W keystore2: system/security/keystore2/src/watchdog.rs:175 - ### Keystore Watchdog report - END ###
+12-01 11:24:50.127  1951  2020 D EGL_emulation: app_time_stats: avg=413.72ms min=55.07ms max=1063.66ms count=3
+12-01 11:24:50.514  1323  1545 I VoiceInputManagerWrapper: VoiceInputManagerWrapper.shutdownVoiceInternal():95 shutdownVoiceInternal()
+12-01 11:24:50.655   550  1569 D OomAdjuster: Not killing cached processes
+12-01 11:24:50.717  1092  1926 E SurfaceSyncGroup: Failed to receive transaction ready in 1000ms. Marking SurfaceSyncGroup(wmsSync-VRI[NexusLauncherActivity]#2) as ready
+12-01 11:24:50.718   550  1569 I WindowManager: finishDrawing of relaunch: Window{e04d2b0 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity} 1551ms
+12-01 11:24:50.719  1092  1926 E SurfaceSyncGroup: Failed to receive transaction ready in 1000ms. Marking SurfaceSyncGroup(VRI[NexusLauncherActivity]#3) as ready
+12-01 11:24:50.833   775   838 V WindowManagerShell: onTransitionReady android.os.BinderProxy@3f3ec05: {id=8 t=CLOSE f=0x0 trk=1 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@a999c03} m=TO_FRONT f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x2e16067 sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@e428780} m=CLOSE f=NONE leash=Surface(name=Task=7)/@0xbff9e14 sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{554463d token=android.os.Binder@b465b94})/@0x57896bd sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0}]}
+12-01 11:24:50.833   775   838 V WindowManagerShell: Playing animation for (#8)android.os.BinderProxy@3f3ec05@1
+12-01 11:24:50.833   775   838 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultMixedHandler@d53d29a
+12-01 11:24:50.833   775   838 V WindowManagerShell:  try handler com.android.wm.shell.keyguard.KeyguardTransitionHandler@3f7c7cb
+12-01 11:24:50.833   775   838 V WindowManagerShell:  try handler com.android.wm.shell.activityembedding.ActivityEmbeddingController@1621ba8
+12-01 11:24:50.833   775   838 V WindowManagerShell:  try handler com.android.wm.shell.recents.RecentsTransitionHandler@72326c1
+12-01 11:24:50.833   775   838 V ShellRecents: RecentsTransitionHandler.startAnimation: no controller found
+12-01 11:24:50.833   775   838 V WindowManagerShell:  try handler com.android.wm.shell.pip.PipTransition@a0c7e66
+12-01 11:24:50.833   775   838 V WindowManagerShell:  try handler com.android.wm.shell.splitscreen.StageCoordinator@eb915a7
+12-01 11:24:50.833   775   838 V WindowManagerShell:  try handler com.android.wm.shell.transition.RemoteTransitionHandler@f914a54
+12-01 11:24:50.833   775   838 V WindowManagerShell: Transition doesn't have explicit remote, search filters for match for {id=8 t=CLOSE f=0x0 trk=1 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@a999c03} m=TO_FRONT f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x2e16067 sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@e428780} m=CLOSE f=NONE leash=Surface(name=Task=7)/@0xbff9e14 sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{554463d token=android.os.Binder@b465b94})/@0x57896bd sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0}]}
+12-01 11:24:50.833   775   838 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x0 checks=[{atype=dream independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=null},{atype=home independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@49ce1b9, appThread = android.app.IApplicationThread$Stub$Proxy@1a8a9fe, debugName = LauncherToDream }}
+12-01 11:24:50.833   775   838 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=TOP topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@10ff55f, appThread = android.app.IApplicationThread$Stub$Proxy@7089bac, debugName = QuickstepLaunchHome }}
+12-01 11:24:50.833   775   838 D RemoteTransitionHandler: Found filterPair{{types=[] flags=0x0] notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=TOP topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@10ff55f, appThread = android.app.IApplicationThread$Stub$Proxy@7089bac, debugName = QuickstepLaunchHome }}
+12-01 11:24:50.833   775   838 V WindowManagerShell:  Delegate animation for #8 to RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@10ff55f, appThread = android.app.IApplicationThread$Stub$Proxy@7089bac, debugName = QuickstepLaunchHome }
+12-01 11:24:50.843   550   575 V WindowManager: Sent Transition #8 createdAt=12-01 11:24:49.092 via request=TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=7 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=net.micode.notes/.ui.NotesListActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{net.micode.notes/net.micode.notes.ui.NotesListActivity} numActivities=0 lastActiveTime=194797 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{e1f225e Task{4c90dc4 #7 type=standard A=10192:net.micode.notes}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 136 - 0, 0) topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-01 11:24:50.843   550   575 V WindowManager:     startWCT=WindowContainerTransaction { changes = {} hops = [] errorCallbackToken=null taskFragmentOrganizer=null }
+12-01 11:24:50.843   550   575 V WindowManager:     info={id=8 t=CLOSE f=0x0 trk=1 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{d46e10d Task{20a64c4 #1 type=home}}} m=TO_FRONT f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0xa51a712 sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0},{WCT{RemoteToken{e1f225e Task{4c90dc4 #7 type=standard A=10192:net.micode.notes}}} m=CLOSE f=NONE leash=Surface(name=Task=7)/@0xf97cee3 sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{554463d token=android.os.Binder@b465b94})/@0xb0e169d sb=Rect(0, 0 - 1080, 2340) eb=Rect(0, 0 - 1080, 2340) d=0}]}
+12-01 11:24:50.847   775   838 V WindowManagerShell:  animated by com.android.wm.shell.transition.RemoteTransitionHandler@f914a54
+12-01 11:24:50.937   156  4378 W keystore2: system/security/keystore2/src/watchdog.rs:114 - ### Keystore Watchdog report - BEGIN ###
+12-01 11:24:50.937   156  4378 W keystore2: system/security/keystore2/src/watchdog.rs:123 - When extracting from a bug report, please include this header
+12-01 11:24:50.937   156  4378 W keystore2: system/security/keystore2/src/watchdog.rs:124 - and all 2 records below.
+12-01 11:24:50.937   156  4378 W keystore2: system/security/keystore2/src/watchdog.rs:154 - ThreadId(1) IKeystoreSecurityLevel::generateKey Pending: 8.031965422s Overdue 3.031966238s: SecurityLevel r#TRUSTED_ENVIRONMENT
+12-01 11:24:50.937   156  4378 W keystore2: system/security/keystore2/src/watchdog.rs:164 - ThreadId(1) Calling get_rkpd_attestation_key() Pending: 8.029220938s Overdue 7.529221523s
+12-01 11:24:50.937   156  4378 W keystore2: system/security/keystore2/src/watchdog.rs:175 - ### Keystore Watchdog report - END ###
+12-01 11:24:51.243  1092  1092 D CompatibilityChangeReporter: Compat change id reported: 163400105; UID 10169; state: ENABLED
+12-01 11:24:51.245  1092  1092 W TextView: onProvideContentCaptureStructure(): calling assumeLayout()
+12-01 11:24:51.248  1092  1092 D TISBindHelper: TIS service connected
+12-01 11:24:51.249  1092  1092 D b/254119092: Set mActivity=com.google.android.apps.nexuslauncher.NexusLauncherActivity@e92ec8c
+12-01 11:24:51.249  1092  1092 D b/254119092: mActivity and mContext agree taskbarIsPresent=false
+12-01 11:24:51.250  1092  1092 D MainContentCaptureSession: handleScheduleFlush(act:com.google.android.apps.nexuslauncher/.NexusLauncherActivity [state=1 (WAITING_FOR_SERVER), disabled=false], reason=FORCE_FLUSH): not a timeout reason because mDirectServiceInterface is not ready yet
+12-01 11:24:51.252   550  1462 W AppSearchIcing: icing-search-engine.cc:283: Error: 5, Message: Document (com.google.android.googlequicksearchbox$OneSearchZeroStateGoogleSuggestions/default, zp) not found.
+12-01 11:24:51.252  1092  1092 I Choreographer: Skipped 99 frames!  The application may be doing too much work on its main thread.
+12-01 11:24:51.265  1092  1743 D OneSearchSuggestProvider: Created the binder channel successfully for end point service =com.google.android.apps.search.googleapp.search.suggest.plugins.onesearch.server.OneSearchSuggestService , mChannel=z1{delegate=s1{logId=5, target=directaddress:///AndroidComponentAddress%5BIntent%20%7B%20act=grpc.io.action.BIND%20cmp=com.google.android.googlequicksearchbox/com.google.android.apps.search.googleapp.search.suggest.plugins.onesearch.server.OneSearchSuggestService%20%7D%5D}} , mOneSearchConnection=X1.T@908be3b
+12-01 11:24:51.269  1092  1575 I OpenGLRenderer: Davey! duration=2061ms; Flags=1, FrameTimelineVsyncId=16633, IntendedVsync=195180593910, Vsync=195580593894, InputEventId=0, HandleInputStart=195596122712, AnimationStart=195596123570, PerformTraversalsStart=195596216383, DrawStart=195721540522, FrameDeadline=195197260576, FrameInterval=195596020192, FrameStartTime=16666666, SyncQueued=195741065710, SyncStart=195741487710, IssueDrawCommandsStart=195743122915, SwapBuffers=197047635563, FrameCompleted=197242022942, DequeueBufferDuration=5357, QueueBufferDuration=1402224, GpuCompleted=197241949448, SwapBuffersCompleted=197242022942, DisplayPresentTime=0, CommandSubmissionCompleted=197047635563, 
+12-01 11:24:51.291  1436  1674 I AiAiEcho: Predicting[0]: 
+12-01 11:24:51.291  1436  1674 I AiAiEcho: EchoTargets: 
+12-01 11:24:51.291  1436  1674 I AiAiEcho: Filtered by AiAi flag check: 
+12-01 11:24:51.291  1436  1674 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-01 11:24:51.294  1436  1674 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-01 11:24:51.314   550  1569 D CompatibilityChangeReporter: Compat change id reported: 214016041; UID 10169; state: ENABLED
+12-01 11:24:51.314   550  1569 I ImeTracker: com.google.android.apps.nexuslauncher:763526e: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-01 11:24:51.314   550  1569 I ImeTracker: com.google.android.apps.nexuslauncher:763526e: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-01 11:24:51.340  1323  1323 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227 
+12-01 11:24:51.352  1323  1323 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+12-01 11:24:51.353  1323  1323 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.google.android.apps.nexuslauncher fieldId=0 fieldName=null extras=null}, false)
+12-01 11:24:51.354  1323  1323 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-01 11:24:51.371  1323  1323 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-01 11:24:51.417  1092  1292 I OpenGLRenderer: Davey! duration=1768ms; Flags=0, FrameTimelineVsyncId=16867, IntendedVsync=195597260560, Vsync=197247260494, InputEventId=0, HandleInputStart=197253479650, AnimationStart=197253480503, PerformTraversalsStart=197253829961, DrawStart=197254682789, FrameDeadline=197263927160, FrameInterval=197252927276, FrameStartTime=16666666, SyncQueued=197261312085, SyncStart=197272317275, IssueDrawCommandsStart=197277187362, SwapBuffers=197341613075, FrameCompleted=197376629167, DequeueBufferDuration=4244, QueueBufferDuration=790299, GpuCompleted=197376536551, SwapBuffersCompleted=197376629167, DisplayPresentTime=-4294967296, CommandSubmissionCompleted=197341613075, 
+12-01 11:24:51.425  4085  4085 D CompatibilityChangeReporter: Compat change id reported: 237531167; UID 10132; state: DISABLED
+12-01 11:24:51.427  4085  4085 W OpenGLRenderer: Unknown dataspace 0
+12-01 11:24:51.486   775   775 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-01 11:24:51.608  4085  4085 I A       : Created gRPC endpoint to "search" for service class com.google.android.apps.search.googleapp.search.suggest.plugins.onesearch.server.OneSearchSuggestService
+12-01 11:24:51.714  1092  1101 I s.nexuslauncher: Background young concurrent copying GC freed 63448(2405KB) AllocSpace objects, 13(1600KB) LOS objects, 32% free, 7700KB/11MB, paused 56us,15us total 418.805ms
+12-01 11:24:51.749  1460  1460 I GsaVoiceInteractionSrv: Handling ACTION_START_HOTWORD
+12-01 11:24:51.750  1460  2112 I GsaVoiceInteractionSrv: disregardVoiceMatch: false
+12-01 11:24:51.868   384   384 I android.hardware.power-service.example: Power isModeSupported: 6
+12-01 11:24:51.948   156  4378 W keystore2: system/security/keystore2/src/watchdog.rs:114 - ### Keystore Watchdog report - BEGIN ###
+12-01 11:24:51.948   156  4378 W keystore2: system/security/keystore2/src/watchdog.rs:123 - When extracting from a bug report, please include this header
+12-01 11:24:51.948   156  4378 W keystore2: system/security/keystore2/src/watchdog.rs:124 - and all 2 records below.
+12-01 11:24:51.948   156  4378 W keystore2: system/security/keystore2/src/watchdog.rs:154 - ThreadId(1) IKeystoreSecurityLevel::generateKey Pending: 9.043131029s Overdue 4.043131858s: SecurityLevel r#TRUSTED_ENVIRONMENT
+12-01 11:24:51.948   156  4378 W keystore2: system/security/keystore2/src/watchdog.rs:164 - ThreadId(1) Calling get_rkpd_attestation_key() Pending: 9.04038788s Overdue 8.540388462s
+12-01 11:24:51.948   156  4378 W keystore2: system/security/keystore2/src/watchdog.rs:175 - ### Keystore Watchdog report - END ###
+12-01 11:24:51.966   395   410 D PermissionCache: checking android.permission.WAKEUP_SURFACE_FLINGER for uid=10169 => granted (397 us)
+12-01 11:24:51.966   395   410 W VsyncModulator: setTransactionSchedule: Unexpected EarlyEnd
+12-01 11:24:51.978  4085  4085 W SnapshotHandler: Unable to retrieve flag snapshot for com.google.android.libraries.search.rendering.xuikit.device#com.google.android.googlequicksearchbox, using defaults.
+12-01 11:24:51.978  4085  4085 W SnapshotHandler: java.io.FileNotFoundException: /data/user/0/com.google.android.googlequicksearchbox/files/phenotype/shared/com.google.android.libraries.search.rendering.xuikit.device#com.google.android.googlequicksearchbox.pb: open failed: ENOENT (No such file or directory)
+12-01 11:24:51.978  4085  4085 W SnapshotHandler: 	at libcore.io.IoBridge.open(IoBridge.java:574)
+12-01 11:24:51.978  4085  4085 W SnapshotHandler: 	at java.io.FileInputStream.<init>(FileInputStream.java:160)
+12-01 11:24:51.978  4085  4085 W SnapshotHandler: 	at com.google.android.libraries.storage.a.a.v.e(PG:3)
+12-01 11:24:51.978  4085  4085 W SnapshotHandler: 	at com.google.android.libraries.storage.a.a.c.e(PG:2)
+12-01 11:24:51.978  4085  4085 W SnapshotHandler: 	at com.google.android.libraries.storage.a.g.n.b(PG:1)
+12-01 11:24:51.978  4085  4085 W SnapshotHandler: 	at com.google.android.libraries.storage.a.g.m.a(PG:1)
+12-01 11:24:51.978  4085  4085 W SnapshotHandler: 	at com.google.android.libraries.storage.a.i.c(PG:2)
+12-01 11:24:51.978  4085  4085 W SnapshotHandler: 	at com.google.android.libraries.phenotype.client.stable.aa.b(PG:3)
+12-01 11:24:51.978  4085  4085 W SnapshotHandler: 	at com.google.android.libraries.phenotype.client.stable.bb.c(PG:12)
+12-01 11:24:51.978  4085  4085 W SnapshotHandler: 	at com.google.android.libraries.phenotype.client.stable.bb.b(PG:3)
+12-01 11:24:51.978  4085  4085 W SnapshotHandler: 	at f.a.a.ab.a.a.c.a(PG:1)
+12-01 11:24:51.978  4085  4085 W SnapshotHandler: 	at com.google.android.libraries.search.n.a.e.g.x.d(PG:2)
+12-01 11:24:51.978  4085  4085 W SnapshotHandler: 	at com.google.android.apps.gsa.binaries.velvet.app.avz.b(PG:11)
+12-01 11:24:51.978  4085  4085 W SnapshotHandler: 	at dagger.a.e.b(PG:1)
+12-01 11:24:51.978  4085  4085 W SnapshotHandler: 	at com.google.android.apps.gsa.binaries.velvet.app.awa.e(Unknown Source:2)
+12-01 11:24:51.978  4085  4085 W SnapshotHandler: 	at com.google.android.apps.search.googleapp.discover.streamui.f.a.a(PG:3)
+12-01 11:24:51.978  4085  4085 W SnapshotHandler: 	at com.google.android.apps.gsa.binaries.velvet.app.mw.c(Unknown Source:2416)
+12-01 11:24:51.978  4085  4085 W SnapshotHandler: 	at com.google.android.apps.gsa.binaries.velvet.app.mw.b(PG:1)
+12-01 11:24:51.978  4085  4085 W SnapshotHandler: 	at dagger.a.e.b(PG:1)
+12-01 11:24:51.978  4085  4085 W SnapshotHandler: 	at com.google.android.apps.gsa.binaries.velvet.app.mw.c(Unknown Source:2427)
+12-01 11:24:51.978  4085  4085 W SnapshotHandler: 	at com.google.android.apps.gsa.binaries.velvet.app.mw.b(PG:1)
+12-01 11:24:51.978  4085  4085 W SnapshotHandler: 	at dagger.a.e.b(PG:1)
+12-01 11:24:51.978  4085  4085 W SnapshotHandler: 	at com.google.android.apps.gsa.binaries.velvet.app.mw.c(Unknown Source:2511)
+12-01 11:24:51.978  4085  4085 W SnapshotHandler: 	at com.google.android.apps.gsa.binaries.velvet.app.mw.b(PG:1)
+12-01 11:24:51.978  4085  4085 W SnapshotHandler: 	at dagger.a.e.b(PG:1)
+12-01 11:24:51.978  4085  4085 W SnapshotHandler: 	at com.google.android.apps.gsa.binaries.velvet.app.mx.as(PG:33)
+12-01 11:24:51.978  4085  4085 W SnapshotHandler: 	at com.google.android.apps.search.googleapp.discover.streamui.impl.l.onAttach(PG:11)
+12-01 11:24:51.978  4085  4085 W SnapshotHandler: 	at android.support.v4.app.Fragment.performAttach(PG:5)
+12-01 11:24:51.978  4085  4085 W SnapshotHandler: 	at android.support.v4.app.by.e(PG:144)
+12-01 11:24:51.978  4085  4085 W SnapshotHandler: 	at android.support.v4.app.FragmentManager.ap(PG:112)
+12-01 11:24:51.978  4085  4085 W SnapshotHandler: 	at android.support.v4.app.FragmentManager.ar(PG:10)
+12-01 11:24:51.978  4085  4085 W SnapshotHandler: 	at android.support.v4.app.FragmentManager.D(PG:3)
+12-01 11:24:51.978  4085  4085 W SnapshotHandler: 	at android.support.v4.app.a.d(PG:2)
+12-01 11:24:51.978  4085  4085 W SnapshotHandler: 	at com.google.android.apps.search.googleapp.launcher.minusone.e.onCreateView(PG:40)
+12-01 11:24:51.978  4085  4085 W SnapshotHandler: 	at android.support.v4.app.Fragment.performCreateView(PG:3)
+12-01 11:24:51.978  4085  4085 W SnapshotHandler: 	at android.support.v4.app.by.c(PG:17)
+12-01 11:24:51.978  4085  4085 W SnapshotHandler: 	at android.support.v4.app.by.e(PG:181)
+12-01 11:24:51.978  4085  4085 W SnapshotHandler: 	at android.support.v4.app.FragmentManager.ap(PG:112)
+12-01 11:24:51.978  4085  4085 W SnapshotHandler: 	at android.support.v4.app.FragmentManager.ar(PG:10)
+12-01 11:24:51.978  4085  4085 W SnapshotHandler: 	at android.support.v4.app.FragmentManager.D(PG:3)
+12-01 11:24:51.978  4085  4085 W SnapshotHandler: 	at android.support.v4.app.a.d(PG:2)
+12-01 11:24:51.978  4085  4085 W SnapshotHandler: 	at com.google.android.apps.search.googleapp.launcher.a.i.k.j(PG:28)
+12-01 11:24:51.978  4085  4085 W SnapshotHandler: 	at com.google.android.apps.search.googleapp.launcher.a.i.b.onResume(PG:4)
+12-01 11:24:51.978  4085  4085 W SnapshotHandler: 	at android.support.v4.app.Fragment.performResume(PG:3)
+12-01 11:24:51.978  4085  4085 W SnapshotHandler: 	at android.support.v4.app.by.e(PG:175)
+12-01 11:24:51.978  4085  4085 W SnapshotHandler: 	at android.support.v4.app.FragmentManager.F(PG:4)
+12-01 11:24:51.978  4085  4085 W SnapshotHandler: 	at android.support.v4.app.FragmentManager.z(PG:2)
+12-01 11:24:51.978  4085  4085 W SnapshotHandler: 	at android.support.v4.app.FragmentManager.x(PG:1)
+12-01 11:24:51.978  4085  4085 W SnapshotHandler: 	at android.support.v4.app.Fragment.performResume(PG:7)
+12-01 11:24:51.978  4085  4085 W SnapshotHandler: 	at android.support.v4.app.by.e(PG:175)
+12-01 11:24:51.978  4085  4085 W SnapshotHandler: 	at android.support.v4.app.FragmentManager.F(PG:4)
+12-01 11:24:51.978  4085  4085 W SnapshotHandler: 	at android.support.v4.app.FragmentManager.z(PG:2)
+12-01 11:24:51.978  4085  4085 W SnapshotHandler: 	at android.support.v4.app.FragmentManager.x(PG:1)
+12-01 11:24:51.978  4085  4085 W SnapshotHandler: 	at android.support.v4.app.ar.k(PG:1)
+12-01 11:24:51.978  4085  4085 W SnapshotHandler: 	at com.google.apps.tiktok.inject.c.a.c.j(PG:4)
+12-01 11:24:51.978  4085  4085 W SnapshotHandler: 	at com.google.android.apps.search.googleapp.launcher.a.i.f.j(PG:1)
+12-01 11:24:51.978  4085  4085 W SnapshotHandler: 	at com.google.android.apps.search.googleapp.launcher.a.ad.v(PG:10)
+12-01 11:24:51.978  4085  4085 W SnapshotHandler: 	at com.google.android.apps.search.googleapp.launcher.a.x.run(PG:9)
+12-01 11:24:51.978  4085  4085 W SnapshotHandler: 	at com.google.apps.tiktok.tracing.ei.run(PG:2)
+12-01 11:24:51.978  4085  4085 W SnapshotHandler: 	at android.os.Handler.handleCallback(Handler.java:958)
+12-01 11:24:51.978  4085  4085 W SnapshotHandler: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-01 11:24:51.978  4085  4085 W SnapshotHandler: 	at android.os.Looper.loopOnce(Looper.java:205)
+12-01 11:24:51.978  4085  4085 W SnapshotHandler: 	at android.os.Looper.loop(Looper.java:294)
+12-01 11:24:51.978  4085  4085 W SnapshotHandler: 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+12-01 11:24:51.978  4085  4085 W SnapshotHandler: 	at java.lang.reflect.Method.invoke(Native Method)
+12-01 11:24:51.978  4085  4085 W SnapshotHandler: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+12-01 11:24:51.978  4085  4085 W SnapshotHandler: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+12-01 11:24:51.978  4085  4085 W SnapshotHandler: Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+12-01 11:24:51.978  4085  4085 W SnapshotHandler: 	at libcore.io.Linux.open(Native Method)
+12-01 11:24:51.978  4085  4085 W SnapshotHandler: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:563)
+12-01 11:24:51.978  4085  4085 W SnapshotHandler: 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:274)
+12-01 11:24:51.978  4085  4085 W SnapshotHandler: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:563)
+12-01 11:24:51.978  4085  4085 W SnapshotHandler: 	at android.app.ActivityThread$AndroidOs.open(ActivityThread.java:8063)
+12-01 11:24:51.978  4085  4085 W SnapshotHandler: 	at libcore.io.IoBridge.open(IoBridge.java:560)
+12-01 11:24:51.978  4085  4085 W SnapshotHandler: 	... 66 more
+12-01 11:24:52.139  4085  4085 I A       : Constructor was called
+12-01 11:24:52.142  4085  4085 I A       : No savedInstanceState.
+12-01 11:24:52.145  4085  4085 I A       : makeRequest: subscribing to new source
+12-01 11:24:52.147  4085  4085 I A       : OnCreate Was Called
+12-01 11:24:52.193   775   838 V WindowManagerShell: Transition animation finished (aborted=false), notifying core (#8)android.os.BinderProxy@3f3ec05@1
+12-01 11:24:52.195   550   575 V WindowManager: Finish Transition #8: created at 12-01 11:24:49.092 collect-started=0.037ms request-sent=0.118ms started=114.622ms ready=114.579ms sent=1735.193ms finished=3102.089ms
+12-01 11:24:52.211  4085  4085 I A       : getMinusOnePromotion
+12-01 11:24:52.215  4085  4115 W A       : Couldn't calculate ClientInstanceId, no account name
+12-01 11:24:52.215  4085  4115 W A       : Couldn't calculate ClientInstanceId, no AndroidId
+12-01 11:24:52.235   775   838 V WindowManagerShell: Track 1 became idle
+12-01 11:24:52.235   775   838 V WindowManagerShell: All active transition animations finished
+12-01 11:24:52.235   775   838 W Looper  : Slow dispatch took 42ms wmshell.main h=android.os.Handler c=com.android.wm.shell.transition.RemoteTransitionHandler$1$$ExternalSyntheticLambda0@ee1680a m=0
+12-01 11:24:52.263   550   636 D CompatibilityChangeReporter: Compat change id reported: 265195908; UID 10192; state: ENABLED
+12-01 11:24:52.275  1951  1965 W System  : A resource failed to call AbstractCursor.close. 
+12-01 11:24:52.275  1951  1965 W System  : A resource failed to call CursorWrapperInner.close. 
+12-01 11:24:52.311  1951  1951 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@9e597e0
+12-01 11:24:52.311   550   629 D CoreBackPreview: Window{bce1965 u0 net.micode.notes/net.micode.notes.ui.NoteEditActivity}: Setting back callback null
+12-01 11:24:52.312  1951  1951 D AutofillManager: view not autofillable - has multiline input type
+12-01 11:24:52.329   775   952 D EGL_emulation: app_time_stats: avg=52245.00ms min=52245.00ms max=52245.00ms count=1
+12-01 11:24:52.331   550  1844 W InputManager-JNI: Input channel object 'bce1965 net.micode.notes/net.micode.notes.ui.NoteEditActivity (client)' was disposed without first being removed with the input manager!
+12-01 11:24:52.356  1951  1951 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@5f872fa
+12-01 11:24:52.378   550  1844 D CoreBackPreview: Window{e900a3d u0 net.micode.notes/net.micode.notes.ui.NotesListActivity}: Setting back callback null
+12-01 11:24:52.386   550  1844 W InputManager-JNI: Input channel object 'e900a3d net.micode.notes/net.micode.notes.ui.NotesListActivity (client)' was disposed without first being removed with the input manager!
+12-01 11:24:52.390   550  1372 W InputManager-JNI: Input channel object 'Letterbox_fullWindow_ActivityRecord{783167a u0 net.micode.notes/.ui.NotesListActivity t7} (client)' was disposed without first being removed with the input manager!
+12-01 11:24:52.427  4085  4120 I A       : #enqueuePeriodicJob: running = false
+12-01 11:24:52.445  4085  4118 I A       : loading data on surface MinusOne.
+12-01 11:24:52.455  4085  4085 I Choreographer: Skipped 56 frames!  The application may be doing too much work on its main thread.
+12-01 11:24:52.482  4085  4085 I A       : onApplyWindowInsets: systemWindowInsets=Insets{left=0, top=136, right=0, bottom=66}
+12-01 11:24:52.484  4085  4085 I A       : onApplyWindowInsets: systemWindowInsets=Insets{left=0, top=136, right=0, bottom=66}
+12-01 11:24:52.485   550  1372 D CoreBackPreview: Window{bc7f7c2 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@3ee04ed, mPriority=0, mIsAnimationCallback=false}
+12-01 11:24:52.490   395   751 W ServiceManagerCppClient: Permission failure: android.permission.ROTATE_SURFACE_FLINGER from uid=10132 pid=4085
+12-01 11:24:52.490   395   751 D PermissionCache: checking android.permission.ROTATE_SURFACE_FLINGER for uid=10132 => denied (328 us)
+12-01 11:24:52.490   395   751 W ServiceManagerCppClient: Permission failure: android.permission.INTERNAL_SYSTEM_WINDOW from uid=10132 pid=4085
+12-01 11:24:52.490   395   751 D PermissionCache: checking android.permission.INTERNAL_SYSTEM_WINDOW for uid=10132 => denied (244 us)
+12-01 11:24:52.490   395   751 W ServiceManagerCppClient: Permission failure: android.permission.ACCESS_SURFACE_FLINGER from uid=10132 pid=4085
+12-01 11:24:52.490   395   751 D PermissionCache: checking android.permission.ACCESS_SURFACE_FLINGER for uid=10132 => denied (227 us)
+12-01 11:24:52.496  4085  4428 D libEGL  : loaded /vendor/lib64/egl/libEGL_emulation.so
+12-01 11:24:52.498  4085  4428 D libEGL  : loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+12-01 11:24:52.499  4085  4428 D libEGL  : loaded /vendor/lib64/egl/libGLESv2_emulation.so
+12-01 11:24:52.583  1092  1620 D EGL_emulation: app_time_stats: avg=161.54ms min=23.88ms max=358.43ms count=7
+12-01 11:24:52.642  4085  4428 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-01 11:24:52.660  1092  1092 W FrameTracker: Missed App frame:UNKNOWN: 76, 17132, 0, CUJ=J<LAUNCHER_APP_CLOSE_TO_HOME>
+12-01 11:24:52.661  1092  1092 W FrameTracker: Missed SF frame:UNKNOWN: 76, 17132, 0, CUJ=J<LAUNCHER_APP_CLOSE_TO_HOME>
+12-01 11:24:52.661  1092  1092 W FrameTracker: Missing HWUI jank callback for vsyncId: 17132, CUJ=J<LAUNCHER_APP_CLOSE_TO_HOME>
+12-01 11:24:52.661  1092  1092 W FrameTracker: Missed App frame:UNKNOWN: 74, 17157, 760215618, CUJ=J<LAUNCHER_APP_CLOSE_TO_HOME>
+12-01 11:24:52.661  1092  1092 W FrameTracker: Missed SF frame:UNKNOWN: 74, 17157, 760215618, CUJ=J<LAUNCHER_APP_CLOSE_TO_HOME>
+12-01 11:24:52.661  1092  1092 W FrameTracker: Missed App frame:UNKNOWN: 74, 17204, 519160006, CUJ=J<LAUNCHER_APP_CLOSE_TO_HOME>
+12-01 11:24:52.661  1092  1092 W FrameTracker: Missed SF frame:UNKNOWN: 74, 17204, 519160006, CUJ=J<LAUNCHER_APP_CLOSE_TO_HOME>
+12-01 11:24:52.662  1092  1092 W FrameTracker: Missing SF jank callback for vsyncId: 17227, CUJ=J<LAUNCHER_APP_CLOSE_TO_HOME>
+12-01 11:24:52.662  1092  1498 V PerfettoTrigger: Not triggering com.android.telemetry.interaction-jank-monitor-9 - not enough time since last trigger
+12-01 11:24:52.712  4085  4118 W NamedFutures: Timeout future task has been cancelled: 60000 milliseconds
+12-01 11:24:52.725  4085  4118 W NamedFutures: Timeout future task has been cancelled: 60000 milliseconds
+12-01 11:24:52.765  4085  4146 W A       : Calling registerSyncInternal api failed.
+12-01 11:24:52.804  4085  4120 I A       : #scheduledRefresh: enable_prod_refresh is true but we have no valid refresh schedule
+12-01 11:24:52.772     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-01 11:24:52.824   133   133 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-01 11:24:52.827  4085  4428 I Gralloc4: mapper 4.x is not supported
+12-01 11:24:52.833   550  1844 W ProcessStats: Tracking association SourceState{6d16b6e com.google.android.googlequicksearchbox:search/10132 BTop #3617} whose proc state 2 is better than process ProcessState{4a92c95 com.google.android.gms.persistent/10128 pkg=com.google.android.gms} proc state 4 (201 skipped)
+12-01 11:24:52.882  1296  3796 I FontLog : Received query Google Sans, URI content://com.google.android.gms.fonts [CONTEXT service_id=132 ]
+12-01 11:24:52.883  1296  3796 I FontLog : Query [Google Sans] resolved to {Google Sans, wdth 100.0, wght 400, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+12-01 11:24:52.888  1296  3796 I FontLog : Font PFD returned from cache for {Google Sans, wdth 100.0, wght 400, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+12-01 11:24:52.890  4085  4140 E BgTaskExecutorImpl: EXCLUSIVE background task SEND_GSA_HOME_REQUEST was cancelled.
+12-01 11:24:52.890  4085  4140 E BgTaskExecutorImpl: java.util.concurrent.CancellationException: Task was cancelled.
+12-01 11:24:52.890  4085  4140 E BgTaskExecutorImpl: 	at com.google.common.util.concurrent.d.s(PG:3)
+12-01 11:24:52.890  4085  4140 E BgTaskExecutorImpl: 	at com.google.common.util.concurrent.d.get(PG:4)
+12-01 11:24:52.890  4085  4140 E BgTaskExecutorImpl: 	at com.google.common.util.concurrent.eb.a(PG:1)
+12-01 11:24:52.890  4085  4140 E BgTaskExecutorImpl: 	at com.google.common.util.concurrent.ci.r(PG:2)
+12-01 11:24:52.890  4085  4140 E BgTaskExecutorImpl: 	at com.google.common.util.concurrent.cb.run(PG:4)
+12-01 11:24:52.890  4085  4140 E BgTaskExecutorImpl: 	at com.google.android.apps.gsa.shared.util.c.a.cf.b(PG:1)
+12-01 11:24:52.890  4085  4140 E BgTaskExecutorImpl: 	at com.google.android.apps.gsa.shared.util.c.a.ci.run(PG:1)
+12-01 11:24:52.890  4085  4140 E BgTaskExecutorImpl: 	at com.google.android.libraries.i.ae.run(PG:1)
+12-01 11:24:52.890  4085  4140 E BgTaskExecutorImpl: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-01 11:24:52.890  4085  4140 E BgTaskExecutorImpl: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-01 11:24:52.890  4085  4140 E BgTaskExecutorImpl: 	at com.google.android.libraries.i.i.run(PG:2)
+12-01 11:24:52.890  4085  4140 E BgTaskExecutorImpl: 	at com.google.android.libraries.i.p.run(PG:4)
+12-01 11:24:52.890  4085  4140 E BgTaskExecutorImpl: 	at java.lang.Thread.run(Thread.java:1012)
+12-01 11:24:52.901  1296  3796 I FontLog : Fetch {Google Sans, wdth 100.0, wght 400, ital 0.0, bestEffort false} end status Status{statusCode=SUCCESS, resolution=null} [CONTEXT service_id=132 ]
+12-01 11:24:52.946  4085  4115 W earchbox:search: Long monitor contention with owner BG Thread #1 (4113) at void java.lang.Runtime.loadLibrary0(java.lang.ClassLoader, java.lang.Class, java.lang.String)(Runtime.java:1084) waiters=0 in void java.lang.Runtime.loadLibrary0(java.lang.ClassLoader, java.lang.Class, java.lang.String) for 165ms
+12-01 11:24:52.961   156  4378 W keystore2: system/security/keystore2/src/watchdog.rs:114 - ### Keystore Watchdog report - BEGIN ###
+12-01 11:24:52.961   156  4378 W keystore2: system/security/keystore2/src/watchdog.rs:123 - When extracting from a bug report, please include this header
+12-01 11:24:52.961   156  4378 W keystore2: system/security/keystore2/src/watchdog.rs:124 - and all 2 records below.
+12-01 11:24:52.961   156  4378 W keystore2: system/security/keystore2/src/watchdog.rs:154 - ThreadId(1) IKeystoreSecurityLevel::generateKey Pending: 10.056654947s Overdue 5.056655735s: SecurityLevel r#TRUSTED_ENVIRONMENT
+12-01 11:24:52.961   156  4378 W keystore2: system/security/keystore2/src/watchdog.rs:164 - ThreadId(1) Calling get_rkpd_attestation_key() Pending: 10.053907008s Overdue 9.553907619s
+12-01 11:24:52.961   156  4378 W keystore2: system/security/keystore2/src/watchdog.rs:175 - ### Keystore Watchdog report - END ###
+12-01 11:24:53.010  4085  4146 E BgTaskExecutorImpl: NONEXCLUSIVE background task MDD_CELLULAR_CHARGING_TASK was cancelled.
+12-01 11:24:53.010  4085  4146 E BgTaskExecutorImpl: java.util.concurrent.CancellationException: Task was cancelled.
+12-01 11:24:53.010  4085  4146 E BgTaskExecutorImpl: 	at com.google.common.util.concurrent.d.s(PG:3)
+12-01 11:24:53.010  4085  4146 E BgTaskExecutorImpl: 	at com.google.common.util.concurrent.d.get(PG:4)
+12-01 11:24:53.010  4085  4146 E BgTaskExecutorImpl: 	at com.google.common.util.concurrent.eb.a(PG:1)
+12-01 11:24:53.010  4085  4146 E BgTaskExecutorImpl: 	at com.google.common.util.concurrent.ci.r(PG:2)
+12-01 11:24:53.010  4085  4146 E BgTaskExecutorImpl: 	at com.google.common.util.concurrent.cb.run(PG:4)
+12-01 11:24:53.010  4085  4146 E BgTaskExecutorImpl: 	at com.google.android.apps.gsa.shared.util.c.a.cf.b(PG:1)
+12-01 11:24:53.010  4085  4146 E BgTaskExecutorImpl: 	at com.google.android.apps.gsa.shared.util.c.a.ci.run(PG:1)
+12-01 11:24:53.010  4085  4146 E BgTaskExecutorImpl: 	at com.google.android.libraries.i.ae.run(PG:1)
+12-01 11:24:53.010  4085  4146 E BgTaskExecutorImpl: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-01 11:24:53.010  4085  4146 E BgTaskExecutorImpl: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-01 11:24:53.010  4085  4146 E BgTaskExecutorImpl: 	at com.google.android.libraries.i.i.run(PG:2)
+12-01 11:24:53.010  4085  4146 E BgTaskExecutorImpl: 	at com.google.android.libraries.i.p.run(PG:4)
+12-01 11:24:53.010  4085  4146 E BgTaskExecutorImpl: 	at java.lang.Thread.run(Thread.java:1012)
+12-01 11:24:53.019  1296  3796 I FontLog : Received query Google Sans:500, URI content://com.google.android.gms.fonts [CONTEXT service_id=132 ]
+12-01 11:24:53.025  1296  3796 I FontLog : Query [Google Sans:500] resolved to {Google Sans, wdth 100.0, wght 500, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+12-01 11:24:53.037  1296  3796 I FontLog : Font PFD returned from cache for {Google Sans, wdth 100.0, wght 500, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+12-01 11:24:53.040   156   156 W keystore2: system/security/keystore2/src/remote_provisioning.rs:102 - Error occurred: system/security/keystore2/src/rkpd_client.rs:214: Waiting for RKPD key timed out: Elapsed(())
+12-01 11:24:53.040   156   156 W keystore2: 
+12-01 11:24:53.040   156   156 W keystore2: Caused by:
+12-01 11:24:53.040   156   156 W keystore2:     Error::Rc(r#OUT_OF_KEYS_TRANSIENT_ERROR)
+12-01 11:24:53.043   550  1844 I RemoteProvisionSysSvc: Requesting cancellation for client 189379259
+12-01 11:24:53.043   550  1844 I RegistrationProxy: Attempting to cancel getKeyAsync for 175653848
+12-01 11:24:53.044  3652  4379 I RkpdRegistrationBinder: cancelGetKey(67461996)
+12-01 11:24:53.047  1296  1495 I FontLog : Pulling font file for id = 10, cache size = 7 [CONTEXT service_id=132 ]
+12-01 11:24:53.051  1296  3796 I FontLog : Fetch {Google Sans, wdth 100.0, wght 500, ital 0.0, bestEffort false} end status Status{statusCode=SUCCESS, resolution=null} [CONTEXT service_id=132 ]
+12-01 11:24:53.053   156  4378 W keystore2: system/security/keystore2/src/watchdog.rs:114 - ### Keystore Watchdog report - BEGIN ###
+12-01 11:24:53.053   156  4378 W keystore2: system/security/keystore2/src/watchdog.rs:123 - When extracting from a bug report, please include this header
+12-01 11:24:53.053   156  4378 W keystore2: system/security/keystore2/src/watchdog.rs:124 - and all 1 records below.
+12-01 11:24:53.053   156  4378 W keystore2: system/security/keystore2/src/watchdog.rs:154 - ThreadId(1) IKeystoreSecurityLevel::generateKey Pending: 10.148042458s Overdue 5.148043289s: SecurityLevel r#TRUSTED_ENVIRONMENT
+12-01 11:24:53.053   156  4378 W keystore2: system/security/keystore2/src/watchdog.rs:175 - ### Keystore Watchdog report - END ###
+12-01 11:24:53.070  4085  4085 I ContentCaptureHelper: Setting logging level to DEBUG
+12-01 11:24:53.071  4085  4085 D ContentCaptureManager: setFlushViewTreeAppearingEventDisabled(): setting to false
+12-01 11:24:53.072   550  1844 W ServiceManagerCppClient: Permission failure: android.permission.ROTATE_SURFACE_FLINGER from uid=10132 pid=0
+12-01 11:24:53.072   550  1844 D PermissionCache: checking android.permission.ROTATE_SURFACE_FLINGER for uid=10132 => denied (155 us)
+12-01 11:24:53.072   550  1844 W ServiceManagerCppClient: Permission failure: android.permission.INTERNAL_SYSTEM_WINDOW from uid=10132 pid=0
+12-01 11:24:53.072   550  1844 D PermissionCache: checking android.permission.INTERNAL_SYSTEM_WINDOW for uid=10132 => denied (18 us)
+12-01 11:24:53.072   550  1844 W ServiceManagerCppClient: Permission failure: android.permission.ACCESS_SURFACE_FLINGER from uid=10132 pid=0
+12-01 11:24:53.072   550  1844 D PermissionCache: checking android.permission.ACCESS_SURFACE_FLINGER for uid=10132 => denied (12 us)
+12-01 11:24:53.081  1296  1495 I FontLog : Pulling font file for id = 11, cache size = 6 [CONTEXT service_id=132 ]
+12-01 11:24:53.082  4085  4085 I BgTaskExecutorImpl: Starting EXCLUSIVE background task INTERNAL_PERIODIC_TASK_SYNC.
+12-01 11:24:53.085   550   643 D ActivityManager: freezing 3652 com.google.android.rkpdapp
+12-01 11:24:53.095  4085  4427 I OpenGLRenderer: Davey! duration=1564ms; Flags=1, FrameTimelineVsyncId=17165, IntendedVsync=197513927150, Vsync=198447260446, InputEventId=0, HandleInputStart=198479109983, AnimationStart=198479110520, PerformTraversalsStart=198479110904, DrawStart=198924577219, FrameDeadline=197530593816, FrameInterval=198455857331, FrameStartTime=16666666, SyncQueued=198944369664, SyncStart=198947680192, IssueDrawCommandsStart=198964991482, SwapBuffers=198966558200, FrameCompleted=199081525080, DequeueBufferDuration=8564, QueueBufferDuration=4585097, GpuCompleted=199081525080, SwapBuffersCompleted=199069422046, DisplayPresentTime=0, CommandSubmissionCompleted=198966558200, 
+12-01 11:24:53.096  4085  4085 I Choreographer: Skipped 35 frames!  The application may be doing too much work on its main thread.
+12-01 11:24:53.100  4085  4085 E A       : Task 255 failed or timed out. Client 17967816093290179 disconnecting from SearchService!
+12-01 11:24:53.100  4085  4085 E A       : java.util.concurrent.CancellationException: Task was cancelled.
+12-01 11:24:53.100  4085  4085 E A       : 	at com.google.common.util.concurrent.d.s(PG:3)
+12-01 11:24:53.100  4085  4085 E A       : 	at com.google.common.util.concurrent.d.get(PG:4)
+12-01 11:24:53.100  4085  4085 E A       : 	at com.google.common.util.concurrent.eb.a(PG:1)
+12-01 11:24:53.100  4085  4085 E A       : 	at com.google.common.util.concurrent.ci.r(PG:2)
+12-01 11:24:53.100  4085  4085 E A       : 	at com.google.common.util.concurrent.cb.run(PG:4)
+12-01 11:24:53.100  4085  4085 E A       : 	at com.google.android.apps.gsa.shared.util.c.a.ba.run(PG:1)
+12-01 11:24:53.100  4085  4085 E A       : 	at android.os.Handler.handleCallback(Handler.java:958)
+12-01 11:24:53.100  4085  4085 E A       : 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-01 11:24:53.100  4085  4085 E A       : 	at android.os.Looper.loopOnce(Looper.java:205)
+12-01 11:24:53.100  4085  4085 E A       : 	at android.os.Looper.loop(Looper.java:294)
+12-01 11:24:53.100  4085  4085 E A       : 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+12-01 11:24:53.100  4085  4085 E A       : 	at java.lang.reflect.Method.invoke(Native Method)
+12-01 11:24:53.100  4085  4085 E A       : 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+12-01 11:24:53.100  4085  4085 E A       : 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+12-01 11:24:53.101  4085  4085 E A       : Task 255 failed or timed out. Client 17967816093290181 disconnecting from SearchService!
+12-01 11:24:53.101  4085  4085 E A       : java.util.concurrent.CancellationException: Task was cancelled.
+12-01 11:24:53.101  4085  4085 E A       : 	at com.google.common.util.concurrent.d.s(PG:3)
+12-01 11:24:53.101  4085  4085 E A       : 	at com.google.common.util.concurrent.d.get(PG:4)
+12-01 11:24:53.101  4085  4085 E A       : 	at com.google.common.util.concurrent.eb.a(PG:1)
+12-01 11:24:53.101  4085  4085 E A       : 	at com.google.common.util.concurrent.ci.r(PG:2)
+12-01 11:24:53.101  4085  4085 E A       : 	at com.google.common.util.concurrent.cb.run(PG:4)
+12-01 11:24:53.101  4085  4085 E A       : 	at com.google.android.apps.gsa.shared.util.c.a.ba.run(PG:1)
+12-01 11:24:53.101  4085  4085 E A       : 	at android.os.Handler.handleCallback(Handler.java:958)
+12-01 11:24:53.101  4085  4085 E A       : 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-01 11:24:53.101  4085  4085 E A       : 	at android.os.Looper.loopOnce(Looper.java:205)
+12-01 11:24:53.101  4085  4085 E A       : 	at android.os.Looper.loop(Looper.java:294)
+12-01 11:24:53.101  4085  4085 E A       : 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+12-01 11:24:53.101  4085  4085 E A       : 	at java.lang.reflect.Method.invoke(Native Method)
+12-01 11:24:53.101  4085  4085 E A       : 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+12-01 11:24:53.101  4085  4085 E A       : 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+12-01 11:24:53.103   550   629 W JobScheduler: Job didn't exist in JobStore: 66064d8 #u0a132/-151 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+12-01 11:24:53.112  4085  4119 W SearchServiceCore: Abort, client detached.
+12-01 11:24:53.112  4085  4119 W SearchServiceCore: Abort, client detached.
+12-01 11:24:53.120  4085  4119 W SearchServiceCore: Abort, client detached.
+12-01 11:24:53.253   775   775 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-01 11:24:53.257  1296  1296 W SystemServiceRegistry: No service published for: persistent_data_block
+12-01 11:24:53.295   550  1569 I ImeTracker: com.google.android.apps.nexuslauncher:f195de9d: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_SAME_WINDOW_FOCUSED_WITHOUT_EDITOR
+12-01 11:24:53.296   550  1569 I ImeTracker: com.google.android.apps.nexuslauncher:f195de9d: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-01 11:24:53.328  4085  4113 E MDD     : GddFileGroupPopulator: GDD Sync failed for corpus: GDD_APA_BISTO, configuration: GddAgsaApaBisto
+12-01 11:24:53.328  4085  4113 E MDD     : com.google.android.libraries.mdi.download.bg: refresh failed [GDD_FAIL_IN_SYNC_RUNNER_PUBLIC]
+12-01 11:24:53.328  4085  4113 E MDD     : 	at com.google.android.libraries.mdi.download.be.a(PG:2)
+12-01 11:24:53.328  4085  4113 E MDD     : 	at com.google.android.libraries.mdi.download.h.b.ao.apply(PG:2)
+12-01 11:24:53.328  4085  4113 E MDD     : 	at com.google.apps.tiktok.tracing.eo.apply(PG:2)
+12-01 11:24:53.328  4085  4113 E MDD     : 	at com.google.common.util.concurrent.a.e(PG:2)
+12-01 11:24:53.328  4085  4113 E MDD     : 	at com.google.common.util.concurrent.c.run(PG:12)
+12-01 11:24:53.328  4085  4113 E MDD     : 	at com.google.android.libraries.i.ae.run(PG:1)
+12-01 11:24:53.328  4085  4113 E MDD     : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-01 11:24:53.328  4085  4113 E MDD     : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-01 11:24:53.328  4085  4113 E MDD     : 	at com.google.android.libraries.i.k.run(PG:2)
+12-01 11:24:53.328  4085  4113 E MDD     : 	at com.google.android.libraries.i.p.run(PG:4)
+12-01 11:24:53.328  4085  4113 E MDD     : 	at java.lang.Thread.run(Thread.java:1012)
+12-01 11:24:53.328  4085  4113 E MDD     : Caused by: io.grpc.ey: DEADLINE_EXCEEDED: deadline exceeded after 59.977663575s. [closed=[], open=[[buffered_nanos=59981898987, waiting_for_connection]]]
+12-01 11:24:53.328  4085  4113 E MDD     : 	at io.grpc.i.n.b(PG:6)
+12-01 11:24:53.328  4085  4113 E MDD     : 	at io.grpc.e.bt.run(PG:1)
+12-01 11:24:53.328  4085  4113 E MDD     : 	at io.grpc.e.bv.e(PG:4)
+12-01 11:24:53.328  4085  4113 E MDD     : 	at io.grpc.e.bv.b(PG:1)
+12-01 11:24:53.328  4085  4113 E MDD     : 	at io.grpc.e.ai.a(PG:3)
+12-01 11:24:53.328  4085  4113 E MDD     : 	at io.grpc.e.bf.run(PG:2)
+12-01 11:24:53.328  4085  4113 E MDD     : 	at io.grpc.e.kg.run(PG:2)
+12-01 11:24:53.328  4085  4113 E MDD     : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-01 11:24:53.328  4085  4113 E MDD     : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-01 11:24:53.328  4085  4113 E MDD     : 	... 1 more
+12-01 11:24:53.335     0     0 I logd    : logdr: UID=2000 GID=2000 PID=4438 n tail=600 logMask=99 pid=0 start=0ns deadline=0ns
