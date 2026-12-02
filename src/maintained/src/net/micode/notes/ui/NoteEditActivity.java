@@ -735,6 +735,9 @@ public class NoteEditActivity extends Activity implements OnClickListener,
             case R.id.menu_reading_mode:
                 openReadingMode();
                 break;
+            case R.id.menu_ai_summary:
+                openAiSummary();
+                break;
             case R.id.menu_share:
                 getWorkingText();
                 sendTo(this, mWorkingNote.getContent());
@@ -1100,6 +1103,24 @@ public class NoteEditActivity extends Activity implements OnClickListener,
         saveNote();
         Intent intent = new Intent(this, NoteReadingActivity.class);
         intent.putExtra(NoteReadingActivity.EXTRA_NOTE_ID, mWorkingNote.getNoteId());
+        startActivity(intent);
+    }
+
+    /**
+     * M03：进入 AI 摘要页。
+     *
+     * <p>与阅读模式一致：先 saveNote() 保证摘要页读到最新正文，只传 noteId 小参数，
+     * 正文由摘要页只读查询；是否发送内容由摘要页内的确认框决定，本方法不发起任何请求。
+     * 新建便签在空内容时不会入库，此时给出提示而不跳转。
+     */
+    private void openAiSummary() {
+        saveNote();
+        if (mWorkingNote.getNoteId() <= 0) {
+            Toast.makeText(this, R.string.summary_error_empty_content, Toast.LENGTH_SHORT).show();
+            return;
+        }
+        Intent intent = new Intent(this, NoteSummaryActivity.class);
+        intent.putExtra(NoteSummaryActivity.EXTRA_NOTE_ID, mWorkingNote.getNoteId());
         startActivity(intent);
     }
 
