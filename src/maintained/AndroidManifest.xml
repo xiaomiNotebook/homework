@@ -90,6 +90,14 @@
             android:theme="@android:style/Theme.Holo.Light.NoActionBar" >
         </activity>
 
+        <!-- M03 AI 智能摘要结果页：普通 Activity，沿用全局主题，不改动其他 Activity 属性 -->
+        <activity
+            android:name=".ui.NoteSummaryActivity"
+            android:configChanges="keyboardHidden|orientation|screenSize"
+            android:label="@string/summary_title"
+            android:theme="@android:style/Theme.Holo.Light" >
+        </activity>
+
         <provider
             android:name="net.micode.notes.data.NotesProvider"
             android:authorities="micode_notes"
