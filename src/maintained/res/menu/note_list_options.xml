@@ -28,4 +28,8 @@
         android:title="@string/menu_delete"
         android:icon="@drawable/menu_delete"
         android:showAsAction="always|withText" />
+
+    <item
+        android:id="@+id/export_md_selected"
+        android:title="@string/menu_export_md" />
 </menu>

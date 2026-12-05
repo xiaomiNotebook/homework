@@ -43,6 +43,8 @@
     <string name="menu_create_folder">New Folder</string>
     <string name="menu_export_text">Export text</string>
     <string name="menu_import_text">Import text</string>
+    <string name="menu_template">Template center</string>
+    <string name="menu_export_md">Export as Markdown</string>
     <string name="menu_sync">Sync</string>
     <string name="menu_sync_cancel">Cancel syncing</string>
     <string name="menu_setting">Settings</string>
@@ -91,6 +93,17 @@
     <string name="error_import_invalid_utf8">The selected file is not a valid UTF-8 text file</string>
     <string name="error_import_too_large">The selected file is too large to import</string>
     <string name="error_import_io">Import failed, please try again</string>
+    <!-- M07/M08: templates and markdown export -->
+    <string name="template_title_choose">Choose a template</string>
+    <string name="template_new_custom">+ New custom template</string>
+    <string name="template_name_hint">Template name</string>
+    <string name="template_body_hint">Template body (supports Markdown)</string>
+    <string name="template_save">Save</string>
+    <string name="template_delete">Delete</string>
+    <string name="template_builtin_readonly">Built-in templates cannot be deleted</string>
+    <string name="success_export_md">Exported as Markdown</string>
+    <string name="format_exported_md_location">Exported Markdown file: %1$s</string>
+    <string name="error_export_md">Export failed, please check SD card</string>
     <!-- Sync -->
     <string name="ticker_syncing">Syncing notes...</string>
     <string name="ticker_success">Sync is successful</string>
