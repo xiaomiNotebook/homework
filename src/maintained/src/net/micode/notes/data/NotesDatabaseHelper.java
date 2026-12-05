@@ -18,6 +18,7 @@ package net.micode.notes.data;
 
 import android.content.ContentValues;
 import android.content.Context;
+import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
 import android.util.Log;
@@ -53,7 +54,8 @@ public class NotesDatabaseHelper extends SQLiteOpenHelper {
     private static final String DB_NAME = "note.db";
 
     // 当前数据库版本；提升版本时必须同步补充 onUpgrade 的升级分支
-    private static final int DB_VERSION = 5;
+    // v5：M01/M02 的 pinned、priority、deleted_date 三列；v6：M05 的 note_history 表
+    private static final int DB_VERSION = 6;
 
     // 表名常量：note 存"便签/文件夹"，data 存便签的数据体
     public interface TABLE {
@@ -87,7 +89,10 @@ public class NotesDatabaseHelper extends SQLiteOpenHelper {
             NoteColumns.LOCAL_MODIFIED + " INTEGER NOT NULL DEFAULT 0," +
             NoteColumns.ORIGIN_PARENT_ID + " INTEGER NOT NULL DEFAULT 0," +
             NoteColumns.GTASK_ID + " TEXT NOT NULL DEFAULT ''," +
-            NoteColumns.VERSION + " INTEGER NOT NULL DEFAULT 0" +
+            NoteColumns.VERSION + " INTEGER NOT NULL DEFAULT 0," +
+            NoteColumns.PINNED + " INTEGER NOT NULL DEFAULT 0," +
+            NoteColumns.PRIORITY + " INTEGER NOT NULL DEFAULT 1," +
+            NoteColumns.DELETED_DATE + " INTEGER NOT NULL DEFAULT 0" +
         ")";
 
     private static final String CREATE_DATA_TABLE_SQL =
@@ -409,9 +414,14 @@ public class NotesDatabaseHelper extends SQLiteOpenHelper {
             oldVersion++;
         }
 
-        // 新增 V4 到 V5 的升级逻辑
+        // 合并后依次升级：v4->v5 补三列，v5->v6 建历史版本表
         if (oldVersion == 4) {
             upgradeToV5(db);
+            oldVersion++;
+        }
+
+        if (oldVersion == 5) {
+            upgradeToV6(db);
             oldVersion++;
         }
 
@@ -463,13 +473,43 @@ public class NotesDatabaseHelper extends SQLiteOpenHelper {
     }
 
     /**
-     * v4->v5：新增便签历史版本表
+     * v4->v5：为 note 增加 pinned(置顶)、priority(优先级)、deleted_date(删除时间) 三列，
+     * 分别用于 M02 置顶与优先级管理、M01 回收站保留期限计算。
+     * 默认值：pinned=0(未置顶)、priority=1(中)、deleted_date=0(未删除)。
+     * 合并前 v5 曾被 M05 分支占用建历史表，故此处按列存在性判断，重复升级不会失败。
      */
     private void upgradeToV5(SQLiteDatabase db) {
+        addColumnIfMissing(db, NoteColumns.PINNED, "INTEGER NOT NULL DEFAULT 0");
+        addColumnIfMissing(db, NoteColumns.PRIORITY, "INTEGER NOT NULL DEFAULT 1");
+        addColumnIfMissing(db, NoteColumns.DELETED_DATE, "INTEGER NOT NULL DEFAULT 0");
+    }
+
+    /**
+     * v5->v6：新增便签历史版本表，供 M05 历史版本查看与恢复使用。
+     */
+    private void upgradeToV6(SQLiteDatabase db) {
         db.execSQL("CREATE TABLE IF NOT EXISTS " + TABLE.NOTE_HISTORY + " ("
                 + "_id INTEGER PRIMARY KEY AUTOINCREMENT, "
                 + "note_id INTEGER, "
                 + "content TEXT, "
                 + "modified_date INTEGER)");
+    }
+
+    /**
+     * 为 note 表按需添加列：合并前 v5 被两条分支分别占用，已升级到 v5 的旧库可能缺列，
+     * 直接 ALTER 会因列重复而失败，因此先查 PRAGMA table_info 再决定是否添加。
+     */
+    private void addColumnIfMissing(SQLiteDatabase db, String column, String definition) {
+        Cursor cursor = db.rawQuery("PRAGMA table_info(" + TABLE.NOTE + ")", null);
+        try {
+            while (cursor.moveToNext()) {
+                if (column.equals(cursor.getString(1))) {
+                    return;
+                }
+            }
+        } finally {
+            cursor.close();
+        }
+        db.execSQL("ALTER TABLE " + TABLE.NOTE + " ADD COLUMN " + column + " " + definition);
     }
 }

@@ -18,6 +18,12 @@
 <menu
     xmlns:android="http://schemas.android.com/apk/res/android">
     <item
+        android:id="@+id/restore"
+        android:title="@string/menu_restore"
+        android:icon="@android:drawable/ic_menu_revert"
+        android:showAsAction="always|withText" />
+
+    <item
         android:id="@+id/move"
         android:title="@string/menu_move"
         android:icon="@drawable/menu_move"
@@ -28,4 +34,9 @@
         android:title="@string/menu_delete"
         android:icon="@drawable/menu_delete"
         android:showAsAction="always|withText" />
+
+    <item
+        android:id="@+id/empty_trash"
+        android:title="@string/menu_empty_trash"
+        android:showAsAction="never" />
 </menu>

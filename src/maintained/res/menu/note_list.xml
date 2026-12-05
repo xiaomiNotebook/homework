@@ -22,6 +22,10 @@
         android:title="@string/menu_create_folder"/>
 
     <item
+        android:id="@+id/menu_trash"
+        android:title="@string/menu_trash"/>
+
+    <item
         android:id="@+id/menu_export_text"
         android:title="@string/menu_export_text"/>
 
