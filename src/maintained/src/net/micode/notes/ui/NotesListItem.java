@@ -27,12 +27,15 @@ import android.widget.TextView;
 import net.micode.notes.R;
 import net.micode.notes.data.Notes;
 import net.micode.notes.tool.DataUtils;
+import net.micode.notes.tool.NotePriority;
 import net.micode.notes.tool.ResourceParser.NoteItemBgResources;
+import net.micode.notes.tool.TrashPolicy;
 
 
 public class NotesListItem extends LinearLayout {
     private ImageView mAlert;
     private TextView mTitle;
+    private TextView mPriority;
     private TextView mTime;
     private TextView mCallName;
     private NoteItemData mItemData;
@@ -43,6 +46,7 @@ public class NotesListItem extends LinearLayout {
         inflate(context, R.layout.note_item, this);
         mAlert = (ImageView) findViewById(R.id.iv_alert_icon);
         mTitle = (TextView) findViewById(R.id.tv_title);
+        mPriority = (TextView) findViewById(R.id.tv_priority);
         mTime = (TextView) findViewById(R.id.tv_time);
         mCallName = (TextView) findViewById(R.id.tv_name);
         mCheckBox = (CheckBox) findViewById(android.R.id.checkbox);
@@ -57,6 +61,7 @@ public class NotesListItem extends LinearLayout {
         }
 
         mItemData = data;
+        mPriority.setVisibility(View.GONE);
         if (data.getId() == Notes.ID_CALL_RECORD_FOLDER) {
             mCallName.setVisibility(View.GONE);
             mAlert.setVisibility(View.VISIBLE);
@@ -86,6 +91,7 @@ public class NotesListItem extends LinearLayout {
                 mAlert.setVisibility(View.GONE);
             } else {
                 mTitle.setText(DataUtils.getFormattedSnippet(data.getSnippet()));
+                bindPriority(context, data);
                 if (data.hasAlert()) {
                     mAlert.setImageResource(R.drawable.clock);
                     mAlert.setVisibility(View.VISIBLE);
@@ -94,9 +100,45 @@ public class NotesListItem extends LinearLayout {
                 }
             }
         }
-        mTime.setText(DateUtils.getRelativeTimeSpanString(data.getModifiedDate()));
+
+        if (data.getParentId() == Notes.ID_TRASH_FOLER && data.getDeletedDate() > 0) {
+            String deletedDate = DateUtils.formatDateTime(context, data.getDeletedDate(),
+                    DateUtils.FORMAT_SHOW_DATE | DateUtils.FORMAT_SHOW_YEAR
+                            | DateUtils.FORMAT_NUMERIC_DATE);
+            int remainingDays = TrashPolicy.getRemainingDays(data.getDeletedDate(),
+                    System.currentTimeMillis(), DataUtils.getTrashRetentionDays(context));
+            mTime.setText(context.getString(R.string.format_deleted_date, deletedDate)
+                    + " · " + context.getString(R.string.format_remaining_days, remainingDays));
+        } else {
+            mTime.setText(DateUtils.getRelativeTimeSpanString(data.getModifiedDate()));
+        }
 
         setBackground(data);
+    }
+
+    private void bindPriority(Context context, NoteItemData data) {
+        int priority = NotePriority.normalize(data.getPriority());
+        int labelRes;
+        int colorRes;
+        if (priority == NotePriority.HIGH) {
+            labelRes = R.string.menu_priority_high;
+            colorRes = R.color.note_priority_high;
+        } else if (priority == NotePriority.LOW) {
+            labelRes = R.string.menu_priority_low;
+            colorRes = R.color.note_priority_low;
+        } else {
+            labelRes = R.string.menu_priority_medium;
+            colorRes = R.color.note_priority_medium;
+        }
+        String label = context.getString(labelRes);
+        if (data.isPinned()) {
+            mPriority.setText(context.getString(R.string.format_pinned_priority,
+                    context.getString(R.string.priority_pinned), label));
+        } else {
+            mPriority.setText(label);
+        }
+        mPriority.setTextColor(context.getResources().getColor(colorRes));
+        mPriority.setVisibility(View.VISIBLE);
     }
 
     private void setBackground(NoteItemData data) {

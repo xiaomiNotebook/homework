@@ -53,7 +53,7 @@ public class NotesDatabaseHelper extends SQLiteOpenHelper {
     private static final String DB_NAME = "note.db";
 
     // 当前数据库版本；提升版本时必须同步补充 onUpgrade 的升级分支
-    private static final int DB_VERSION = 4;
+    private static final int DB_VERSION = 5;
 
     // 表名常量：note 存"便签/文件夹"，data 存便签的数据体
     public interface TABLE {
@@ -86,7 +86,10 @@ public class NotesDatabaseHelper extends SQLiteOpenHelper {
             NoteColumns.LOCAL_MODIFIED + " INTEGER NOT NULL DEFAULT 0," +
             NoteColumns.ORIGIN_PARENT_ID + " INTEGER NOT NULL DEFAULT 0," +
             NoteColumns.GTASK_ID + " TEXT NOT NULL DEFAULT ''," +
-            NoteColumns.VERSION + " INTEGER NOT NULL DEFAULT 0" +
+            NoteColumns.VERSION + " INTEGER NOT NULL DEFAULT 0," +
+            NoteColumns.PINNED + " INTEGER NOT NULL DEFAULT 0," +
+            NoteColumns.PRIORITY + " INTEGER NOT NULL DEFAULT 1," +
+            NoteColumns.DELETED_DATE + " INTEGER NOT NULL DEFAULT 0" +
         ")";
 
     private static final String CREATE_DATA_TABLE_SQL =
@@ -402,6 +405,11 @@ public class NotesDatabaseHelper extends SQLiteOpenHelper {
             oldVersion++;
         }
 
+        if (oldVersion == 4) {
+            upgradeToV5(db);
+            oldVersion++;
+        }
+
         if (reCreateTriggers) {
             reCreateNoteTableTriggers(db);
             reCreateDataTableTriggers(db);
@@ -447,6 +455,20 @@ public class NotesDatabaseHelper extends SQLiteOpenHelper {
      */
     private void upgradeToV4(SQLiteDatabase db) {
         db.execSQL("ALTER TABLE " + TABLE.NOTE + " ADD COLUMN " + NoteColumns.VERSION
+                + " INTEGER NOT NULL DEFAULT 0");
+    }
+
+    /**
+     * v4->v5：为 note 增加 pinned(置顶)、priority(优先级)、deleted_date(删除时间) 三列，
+     * 分别用于 M02 置顶与优先级管理、M01 回收站保留期限计算。
+     * 默认值：pinned=0(未置顶)、priority=1(中)、deleted_date=0(未删除)。
+     */
+    private void upgradeToV5(SQLiteDatabase db) {
+        db.execSQL("ALTER TABLE " + TABLE.NOTE + " ADD COLUMN " + NoteColumns.PINNED
+                + " INTEGER NOT NULL DEFAULT 0");
+        db.execSQL("ALTER TABLE " + TABLE.NOTE + " ADD COLUMN " + NoteColumns.PRIORITY
+                + " INTEGER NOT NULL DEFAULT 1");
+        db.execSQL("ALTER TABLE " + TABLE.NOTE + " ADD COLUMN " + NoteColumns.DELETED_DATE
                 + " INTEGER NOT NULL DEFAULT 0");
     }
 }

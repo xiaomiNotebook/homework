@@ -20,4 +20,11 @@
         <item>短信</item>
         <item>邮件</item>
     </string-array>
+
+    <string-array name="trash_retention_entries">
+        <item>7 天</item>
+        <item>30 天</item>
+        <item>60 天</item>
+        <item>90 天</item>
+    </string-array>
 </resources>

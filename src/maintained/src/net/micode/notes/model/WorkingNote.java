@@ -29,6 +29,7 @@ import net.micode.notes.data.Notes.DataColumns;
 import net.micode.notes.data.Notes.DataConstants;
 import net.micode.notes.data.Notes.NoteColumns;
 import net.micode.notes.data.Notes.TextNote;
+import net.micode.notes.tool.NotePriority;
 import net.micode.notes.tool.ResourceParser.NoteBgResources;
 
 
@@ -80,6 +81,16 @@ public class WorkingNote {
     // 便签所在文件夹的 id。
     private long mFolderId;
 
+    // 置顶标记：true 表示已置顶，列表中置顶便签优先展示。
+    private boolean mPinned;
+
+    // 优先级：0=低 / 1=中(默认) / 2=高。同级内按优先级从高到低排序。
+    private int mPriority;
+
+    public static final int PRIORITY_LOW = NotePriority.LOW;
+    public static final int PRIORITY_MEDIUM = NotePriority.MEDIUM;
+    public static final int PRIORITY_HIGH = NotePriority.HIGH;
+
     private Context mContext;
 
     private static final String TAG = "WorkingNote";
@@ -110,7 +121,9 @@ public class WorkingNote {
             NoteColumns.BG_COLOR_ID,
             NoteColumns.WIDGET_ID,
             NoteColumns.WIDGET_TYPE,
-            NoteColumns.MODIFIED_DATE
+            NoteColumns.MODIFIED_DATE,
+            NoteColumns.PINNED,
+            NoteColumns.PRIORITY
     };
 
     // 以下是游标列下标，分别对应上面两个 PROJECTION 数组中的顺序。
@@ -135,6 +148,10 @@ public class WorkingNote {
 
     private static final int NOTE_MODIFIED_DATE_COLUMN = 5;
 
+    private static final int NOTE_PINNED_COLUMN = 6;
+
+    private static final int NOTE_PRIORITY_COLUMN = 7;
+
     // New note construct
     /**
      * 新建便签用的构造方法。此时数据库里还没有对应记录：id 为 0，修改时间取当前时间，小部件
@@ -149,6 +166,8 @@ public class WorkingNote {
         mNoteId = 0;
         mIsDeleted = false;
         mMode = 0;
+        mPinned = false;
+        mPriority = PRIORITY_MEDIUM;
         mWidgetType = Notes.TYPE_WIDGET_INVALIDE;
     }
 
@@ -163,6 +182,8 @@ public class WorkingNote {
         mNoteId = noteId;
         mFolderId = folderId;
         mIsDeleted = false;
+        mPinned = false;
+        mPriority = PRIORITY_MEDIUM;
         mNote = new Note();
         loadNote();
     }
@@ -187,6 +208,8 @@ public class WorkingNote {
                 mWidgetType = cursor.getInt(NOTE_WIDGET_TYPE_COLUMN);
                 mAlertDate = cursor.getLong(NOTE_ALERTED_DATE_COLUMN);
                 mModifiedDate = cursor.getLong(NOTE_MODIFIED_DATE_COLUMN);
+                mPinned = cursor.getInt(NOTE_PINNED_COLUMN) == 1;
+                mPriority = NotePriority.normalize(cursor.getInt(NOTE_PRIORITY_COLUMN));
             }
             cursor.close();
         } else {
@@ -379,6 +402,23 @@ public class WorkingNote {
         }
     }
 
+    // 切换置顶状态。变化时写入数据库(通过 Note 缓冲)。
+    public void setPinned(boolean pinned) {
+        if (pinned != mPinned) {
+            mPinned = pinned;
+            mNote.setNoteValue(NoteColumns.PINNED, String.valueOf(pinned ? 1 : 0));
+        }
+    }
+
+    // 设置优先级(0低/1中/2高)。非法值归一化为中优先级，变化通过 Note 缓冲持久化。
+    public void setPriority(int priority) {
+        priority = NotePriority.normalize(priority);
+        if (priority != mPriority) {
+            mPriority = priority;
+            mNote.setNoteValue(NoteColumns.PRIORITY, String.valueOf(mPriority));
+        }
+    }
+
     // 更新正文。内容相同则忽略，这样没有真正修改时不会被判定为“有改动”，也就不会触发保存（
     // 参见 isWorthSaving）。
     public void setWorkingText(String text) {
@@ -443,6 +483,14 @@ public class WorkingNote {
 
     public int getWidgetType() {
         return mWidgetType;
+    }
+
+    public boolean isPinned() {
+        return mPinned;
+    }
+
+    public int getPriority() {
+        return mPriority;
     }
 
     /**
