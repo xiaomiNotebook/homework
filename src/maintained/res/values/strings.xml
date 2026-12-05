@@ -51,6 +51,25 @@
     <string name="menu_search">Search</string>
     <string name="menu_delete">Delete</string>
     <string name="menu_move">Move to folder</string>
+    <string name="menu_trash">Recycle Bin</string>
+    <string name="menu_restore">Restore</string>
+    <string name="menu_empty_trash">Empty Recycle Bin</string>
+    <string name="menu_delete_permanent">Delete forever</string>
+    <string name="menu_pin">Pin to top</string>
+    <string name="menu_unpin">Unpin</string>
+    <string name="menu_priority">Set priority</string>
+    <string name="menu_priority_high">High</string>
+    <string name="menu_priority_medium">Medium</string>
+    <string name="menu_priority_low">Low</string>
+    <string name="priority_pinned">Pinned</string>
+    <string name="format_pinned_priority">%1$s · %2$s</string>
+    <string name="alert_message_permanent_delete">This will permanently delete the selected notes. This action cannot be undone. Continue?</string>
+    <string name="alert_message_empty_trash">This will permanently delete all notes in the Recycle Bin. This action cannot be undone. Continue?</string>
+    <string name="format_deleted_date">Deleted on %1$s</string>
+    <string name="format_remaining_days">%1$d days remaining</string>
+    <string name="preferences_trash_category">Recycle Bin</string>
+    <string name="preferences_trash_retention_title">Keep deleted notes</string>
+    <string name="preferences_trash_retention_summary">Retention period: %s</string>
     <string name="menu_select_title">%d selected</string>
     <string name="menu_select_none">Nothing selected, the operation is invalid</string>
     <string name="menu_select_all">Select all</string>
@@ -72,6 +91,8 @@
     <string name="menu_remove_remind">Delete reminder</string>
     <string name="menu_title_select_folder">Select folder</string>
     <string name="menu_move_parent_folder">Parent folder</string>
+    <string name="menu_undo">撤销</string>
+    <string name="menu_redo">重做</string>
     <string name="info_note_enter_desktop">Note added to home</string>
     <string name="alert_message_delete_folder">Confirm to delete folder and its notes?</string>
     <string name="alert_title_delete">Delete selected notes</string>
@@ -152,4 +173,71 @@
         <item quantity="other"><xliff:g id="number" example="15">%1$s</xliff:g> results for \"<xliff:g id="search" example="???">%2$s</xliff:g>\"</item>
     </plurals>
 
+    <!-- M09 usage statistics -->
+    <string name="menu_stats">Usage statistics</string>
+    <string name="stats_title">Note usage statistics</string>
+    <string name="stats_range_7">Last 7 days</string>
+    <string name="stats_range_30">Last 30 days</string>
+    <string name="stats_loading">Calculating...</string>
+    <string name="stats_empty">No notes to count yet</string>
+    <string name="stats_total_notes">Notes</string>
+    <string name="stats_total_characters">Characters</string>
+    <string name="stats_recent_notes">Added in %1$d days</string>
+    <string name="stats_folders">Folders</string>
+    <string name="stats_trend_title">New notes trend</string>
+    <string name="stats_folder_title">Notes by folder</string>
+    <string name="stats_others">Others</string>
+    <string name="stats_unclassified">Unfiled</string>
+    <string name="stats_root_folder">Root</string>
+    <string name="stats_call_record_folder">Call notes</string>
+
+    <!-- M10 immersive reading mode -->
+    <string name="menu_reading_mode">Reading mode</string>
+    <!-- Visible overflow entry: same as pressing the physical menu key -->
+    <string name="menu_overflow">More options</string>
+    <string name="reading_title">Reading mode</string>
+    <string name="reading_back">Back</string>
+    <string name="reading_time_cost">About %1$d min read</string>
+    <string name="reading_empty_note">This note has no content</string>
+    <string name="reading_theme_light">Theme: Light</string>
+    <string name="reading_theme_eye_care">Theme: Eye care</string>
+    <string name="reading_theme_dark">Theme: Dark</string>
+    <string name="reading_font_small">Font: Small</string>
+    <string name="reading_font_normal">Font: Normal</string>
+    <string name="reading_font_large">Font: Large</string>
+    <string name="reading_spacing_tight">Spacing: Tight</string>
+    <string name="reading_spacing_normal">Spacing: Normal</string>
+    <string name="reading_spacing_loose">Spacing: Loose</string>
+
+    <!-- M03 AI smart summary -->
+    <string name="menu_ai_summary">AI summary</string>
+    <string name="summary_title">AI summary</string>
+    <string name="summary_back">Back</string>
+    <string name="summary_empty_note">This note has no content</string>
+    <string name="summary_loading">Generating summary…</string>
+    <string name="summary_mock_hint">Demo mode: no data was sent</string>
+    <string name="summary_confirm_title">Send note to AI service?</string>
+    <string name="summary_confirm_message">The note text will be sent to the configured model service for summarization. It will not overwrite the original note.</string>
+    <string name="summary_continue">Continue</string>
+    <string name="summary_cancel">Cancel</string>
+    <string name="summary_cancelled">Summary cancelled</string>
+    <string name="summary_label_summary">Summary</string>
+    <string name="summary_label_points">Key points</string>
+    <string name="summary_label_keywords">Keywords</string>
+    <string name="summary_no_points">No key points</string>
+    <string name="summary_no_keywords">No keywords</string>
+    <string name="summary_copy">Copy</string>
+    <string name="summary_save_as_note">Save as note</string>
+    <string name="summary_regenerate">Regenerate</string>
+    <string name="summary_copied">Copied to clipboard</string>
+    <string name="summary_saved">Saved as a new note</string>
+    <string name="summary_save_failed">Failed to save note</string>
+    <string name="summary_error_empty_content">This note has no content to summarize</string>
+    <string name="summary_error_not_configured">AI service is not configured; running in demo mode</string>
+    <string name="summary_error_timeout">Request timed out</string>
+    <string name="summary_error_network">Network error</string>
+    <string name="summary_error_http">AI service error</string>
+    <string name="summary_error_invalid_json">Invalid model response</string>
+    <string name="summary_error_empty_response">Empty model response</string>
+    <string name="summary_error_unknown">Summary failed</string>
 </resources>

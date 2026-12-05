@@ -17,4 +17,23 @@
 
 <resources>
     <color name="user_query_highlight">#335b5b5b</color>
+
+    <!-- M02：优先级在列表中使用文字颜色区分，兼顾不同便签背景色。 -->
+    <color name="note_priority_high">#C62828</color>
+    <color name="note_priority_medium">#EF6C00</color>
+    <color name="note_priority_low">#546E7A</color>
+
+    <!-- M03 AI 摘要页配色（浅色主题，与全局 Holo.Light 协调） -->
+    <color name="summary_brand">#5B6EE1</color>
+    <color name="summary_brand_dark">#3F51B5</color>
+    <color name="summary_brand_light">#EEF1FF</color>
+    <color name="summary_page_bg">#F4F6FB</color>
+    <color name="summary_card_bg">#FFFFFF</color>
+    <color name="summary_text_primary">#263238</color>
+    <color name="summary_text_secondary">#5C6A79</color>
+    <color name="summary_divider">#E6EAF3</color>
+    <color name="summary_accent_summary">#5B6EE1</color>
+    <color name="summary_accent_points">#F0A030</color>
+    <color name="summary_accent_keywords">#2EAD6B</color>
+    <color name="summary_button_disabled">#D5DAE5</color>
 </resources>

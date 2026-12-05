@@ -44,6 +44,25 @@
     <string name="menu_search">搜索</string>
     <string name="menu_delete">删除</string>
     <string name="menu_move">移动到文件夹</string>
+    <string name="menu_trash">回收站</string>
+    <string name="menu_restore">恢复</string>
+    <string name="menu_empty_trash">清空回收站</string>
+    <string name="menu_delete_permanent">彻底删除</string>
+    <string name="menu_pin">置顶</string>
+    <string name="menu_unpin">取消置顶</string>
+    <string name="menu_priority">设置优先级</string>
+    <string name="menu_priority_high">高</string>
+    <string name="menu_priority_medium">中</string>
+    <string name="menu_priority_low">低</string>
+    <string name="priority_pinned">置顶</string>
+    <string name="format_pinned_priority">%1$s · %2$s</string>
+    <string name="alert_message_permanent_delete">将彻底删除所选便签，且无法恢复。是否继续？</string>
+    <string name="alert_message_empty_trash">将彻底删除回收站中的全部便签，且无法恢复。是否继续？</string>
+    <string name="format_deleted_date">删除于 %1$s</string>
+    <string name="format_remaining_days">剩余 %1$d 天</string>
+    <string name="preferences_trash_category">回收站</string>
+    <string name="preferences_trash_retention_title">已删除便签保留期限</string>
+    <string name="preferences_trash_retention_summary">保留期限：%s</string>
     <string name="menu_select_title">选中了 %d 项</string>
     <string name="menu_select_none">没有选中项，操作无效</string>
     <string name="menu_select_all">全选</string>
@@ -123,4 +142,71 @@
         <item quantity="other"><xliff:g id="NUMBER">%1$s</xliff:g> 条符合“<xliff:g id="SEARCH">%2$s</xliff:g>”的搜索结果</item>
     </plurals>
 
+    <!-- M09 便签使用统计 -->
+    <string name="menu_stats">使用统计</string>
+    <string name="stats_title">便签使用统计</string>
+    <string name="stats_range_7">近 7 天</string>
+    <string name="stats_range_30">近 30 天</string>
+    <string name="stats_loading">统计中…</string>
+    <string name="stats_empty">暂无便签数据</string>
+    <string name="stats_total_notes">便签总数</string>
+    <string name="stats_total_characters">累计字符</string>
+    <string name="stats_recent_notes">近期新增（%1$d 天）</string>
+    <string name="stats_folders">文件夹数量</string>
+    <string name="stats_trend_title">新增便签趋势</string>
+    <string name="stats_folder_title">便签文件夹分布</string>
+    <string name="stats_others">其他</string>
+    <string name="stats_unclassified">未分类</string>
+    <string name="stats_root_folder">根目录</string>
+    <string name="stats_call_record_folder">通话记录</string>
+
+    <!-- M10 沉浸式阅读模式 -->
+    <string name="menu_reading_mode">阅读模式</string>
+    <!-- 顶部“更多”入口：等价于按物理菜单键 -->
+    <string name="menu_overflow">更多选项</string>
+    <string name="reading_title">阅读模式</string>
+    <string name="reading_back">返回</string>
+    <string name="reading_time_cost">约 %1$d 分钟读完</string>
+    <string name="reading_empty_note">该便签暂无内容</string>
+    <string name="reading_theme_light">主题：浅色</string>
+    <string name="reading_theme_eye_care">主题：护眼</string>
+    <string name="reading_theme_dark">主题：深色</string>
+    <string name="reading_font_small">字号：小</string>
+    <string name="reading_font_normal">字号：中</string>
+    <string name="reading_font_large">字号：大</string>
+    <string name="reading_spacing_tight">行距：紧凑</string>
+    <string name="reading_spacing_normal">行距：标准</string>
+    <string name="reading_spacing_loose">行距：宽松</string>
+
+    <!-- M03 AI 智能摘要 -->
+    <string name="menu_ai_summary">AI 摘要</string>
+    <string name="summary_title">AI 摘要</string>
+    <string name="summary_back">返回</string>
+    <string name="summary_empty_note">该便签暂无内容</string>
+    <string name="summary_loading">正在生成摘要…</string>
+    <string name="summary_mock_hint">演示模式：未发送任何数据</string>
+    <string name="summary_confirm_title">将便签发送至 AI 服务？</string>
+    <string name="summary_confirm_message">便签正文将发送至已配置的模型服务进行摘要，不会覆盖原文。</string>
+    <string name="summary_continue">继续</string>
+    <string name="summary_cancel">取消</string>
+    <string name="summary_cancelled">已取消摘要</string>
+    <string name="summary_label_summary">摘要</string>
+    <string name="summary_label_points">重点</string>
+    <string name="summary_label_keywords">关键词</string>
+    <string name="summary_no_points">无重点信息</string>
+    <string name="summary_no_keywords">无关键词</string>
+    <string name="summary_copy">复制结果</string>
+    <string name="summary_save_as_note">另存为新便签</string>
+    <string name="summary_regenerate">重新生成</string>
+    <string name="summary_copied">已复制到剪贴板</string>
+    <string name="summary_saved">已另存为新便签</string>
+    <string name="summary_save_failed">另存便签失败</string>
+    <string name="summary_error_empty_content">该便签没有可摘要的内容</string>
+    <string name="summary_error_not_configured">未配置 AI 服务，当前为演示模式</string>
+    <string name="summary_error_timeout">请求超时</string>
+    <string name="summary_error_network">网络异常</string>
+    <string name="summary_error_http">AI 服务返回错误</string>
+    <string name="summary_error_invalid_json">模型返回格式无效</string>
+    <string name="summary_error_empty_response">模型返回为空</string>
+    <string name="summary_error_unknown">摘要生成失败</string>
 </resources>

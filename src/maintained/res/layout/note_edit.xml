@@ -55,12 +55,63 @@
                 android:layout_marginLeft="2dip"
                 android:layout_marginRight="8dip"
                 android:textAppearance="@style/TextAppearanceSecondaryItem" />
+            <!-- 撤销按钮 -->
+            <ImageButton
+                android:id="@+id/btn_undo"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_gravity="center"
+                android:background="?android:attr/selectableItemBackground"
+                android:contentDescription="撤销"
+                android:src="@android:drawable/ic_menu_revert"
+                android:visibility="visible" />
+
+            <!-- 重做按钮 -->
+            <ImageButton
+                android:id="@+id/btn_redo"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_gravity="center"
+                android:layout_marginRight="50dp"
+                android:background="?android:attr/selectableItemBackground"
+                android:contentDescription="重做"
+                android:src="@android:drawable/ic_menu_rotate"
+                android:visibility="visible" />
+
+            <!-- 历史版本按钮 -->
+            <ImageButton
+                android:id="@+id/btn_history"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_gravity="center"
+                android:background="?android:attr/selectableItemBackground"
+                android:src="@android:drawable/ic_menu_recent_history"
+                android:contentDescription="历史版本" />
 
             <ImageButton
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+                android:id="@+id/btn_set_bg_color"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
                 android:layout_gravity="center"
-                android:background="@drawable/bg_btn_set_color" />
+                android:background="@drawable/bg_btn_set_color"
+                android:contentDescription="背景色" />
+
+        </LinearLayout>
+
+        <!-- 顶部“更多”入口：点击等价于按物理菜单键，供没有菜单键的设备打开原有菜单。 -->
+        <LinearLayout
+            android:layout_width="fill_parent"
+            android:layout_height="wrap_content"
+            android:gravity="right|center_vertical"
+            android:paddingRight="8dip">
+
+            <ImageButton
+                android:id="@+id/btn_overflow_menu"
+                android:layout_width="36dip"
+                android:layout_height="36dip"
+                android:background="@android:color/transparent"
+                android:contentDescription="@string/menu_overflow"
+                android:src="@drawable/ic_overflow_menu" />
         </LinearLayout>
 
         <LinearLayout
@@ -116,12 +167,7 @@
         </LinearLayout>
     </LinearLayout>
 
-    <ImageView
-        android:id="@+id/btn_set_bg_color"
-        android:layout_height="43dip"
-        android:layout_width="wrap_content"
-        android:background="@drawable/bg_color_btn_mask"
-        android:layout_gravity="top|right" />
+
 
     <LinearLayout
         android:id="@+id/note_bg_color_selector"

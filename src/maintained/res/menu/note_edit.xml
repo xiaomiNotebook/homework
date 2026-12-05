@@ -23,6 +23,14 @@
         android:title="@string/notelist_menu_new"/>
 
     <item
+        android:id="@+id/menu_pin"
+        android:title="@string/menu_pin"/>
+
+    <item
+        android:id="@+id/menu_priority"
+        android:title="@string/menu_priority"/>
+
+    <item
         android:id="@+id/menu_delete"
         android:title="@string/menu_delete"/>
 
@@ -33,6 +41,14 @@
     <item
         android:id="@+id/menu_list_mode"
         android:title="@string/menu_list_mode" />
+
+    <item
+        android:id="@+id/menu_reading_mode"
+        android:title="@string/menu_reading_mode"/>
+
+    <item
+        android:id="@+id/menu_ai_summary"
+        android:title="@string/menu_ai_summary"/>
 
     <item
         android:id="@+id/menu_share"
@@ -49,4 +65,12 @@
     <item
         android:id="@+id/menu_delete_remind"
         android:title="@string/menu_remove_remind" />
+
+    <item
+        android:id="@+id/menu_undo"
+        android:title="@string/menu_undo" />
+
+    <item
+        android:id="@+id/menu_redo"
+        android:title="@string/menu_redo" />
 </menu>
