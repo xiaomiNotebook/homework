@@ -27,7 +27,8 @@ android {
             assets.srcDirs = ['assets']
         }
         test {
-            java.srcDirs = ['test']
+            // 同时保留成员5的 test/ 目录与 develop 上既有的 src/test/java，避免合并后漏跑他人单元测试
+            java.srcDirs = ['test', 'src/test/java']
         }
     }
 
