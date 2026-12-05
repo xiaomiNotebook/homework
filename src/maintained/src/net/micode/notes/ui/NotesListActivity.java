@@ -27,6 +27,7 @@ import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.net.Uri;
 import android.database.Cursor;
 import android.os.AsyncTask;
 import android.os.Bundle;
@@ -55,6 +56,7 @@ import android.widget.AdapterView.OnItemClickListener;
 import android.widget.AdapterView.OnItemLongClickListener;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.LinearLayout;
 import android.widget.ListView;
 import android.widget.PopupMenu;
 import android.widget.TextView;
@@ -67,7 +69,11 @@ import net.micode.notes.gtask.remote.GTaskSyncService;
 import net.micode.notes.model.WorkingNote;
 import net.micode.notes.tool.BackupUtils;
 import net.micode.notes.tool.DataUtils;
+import net.micode.notes.tool.MarkdownExporter;
+import net.micode.notes.tool.NoteTemplate;
+import net.micode.notes.tool.NoteTextImporter;
 import net.micode.notes.tool.ResourceParser;
+import net.micode.notes.tool.TemplateStore;
 import net.micode.notes.ui.NotesListAdapter.AppWidgetAttribute;
 import net.micode.notes.widget.NoteWidgetProvider_2x;
 import net.micode.notes.widget.NoteWidgetProvider_4x;
@@ -139,6 +145,8 @@ public class NotesListActivity extends Activity implements OnClickListener, OnIt
 
     private final static int REQUEST_CODE_OPEN_NODE = 102;
     private final static int REQUEST_CODE_NEW_NODE  = 103;
+    /** M5：选择要导入的 UTF-8 纯文本文件。 */
+    private final static int REQUEST_CODE_IMPORT_TEXT = 104;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -165,6 +173,11 @@ public class NotesListActivity extends Activity implements OnClickListener, OnIt
         if (resultCode == RESULT_OK
                 && (requestCode == REQUEST_CODE_OPEN_NODE || requestCode == REQUEST_CODE_NEW_NODE)) {
             mNotesListAdapter.changeCursor(null);
+        } else if (requestCode == REQUEST_CODE_IMPORT_TEXT) {
+            // M5：文件选择器返回。RESULT_CANCELED 表示用户取消，无需任何副作用。
+            if (resultCode == RESULT_OK && data != null && data.getData() != null) {
+                importTextFromUri(data.getData());
+            }
         } else {
             super.onActivityResult(requestCode, resultCode, data);
         }
@@ -401,6 +414,9 @@ public class NotesListActivity extends Activity implements OnClickListener, OnIt
                     break;
                 case R.id.move:
                     startQueryDestinationFolders();
+                    break;
+                case R.id.export_md_selected:
+                    exportSelectedToMarkdown(mNotesListAdapter.getSelectedItemIds());
                     break;
                 case R.id.restore:
                     batchRestore();
@@ -955,6 +971,18 @@ public class NotesListActivity extends Activity implements OnClickListener, OnIt
                 exportNoteToText();
                 break;
             }
+            case R.id.menu_import_text: {
+                startImportTextPicker();
+                break;
+            }
+            case R.id.menu_template: {
+                showTemplateCenter();
+                break;
+            }
+            case R.id.menu_export_md: {
+                exportAllToMarkdown();
+                break;
+            }
             case R.id.menu_sync: {
                 if (isSyncMode()) {
                     if (TextUtils.equals(item.getTitle(), getString(R.string.menu_sync))) {
@@ -1034,6 +1062,356 @@ public class NotesListActivity extends Activity implements OnClickListener, OnIt
                 }
             }
 
+        }.execute();
+    }
+
+    /**
+     * M5：弹出系统文件选择器，只接受文本类型。选中后在 {@link #onActivityResult} 处理。
+     */
+    private void startImportTextPicker() {
+        Intent intent = new Intent(Intent.ACTION_GET_CONTENT);
+        intent.setType("text/*");
+        intent.addCategory(Intent.CATEGORY_OPENABLE);
+        if (intent.resolveActivity(getPackageManager()) != null) {
+            startActivityForResult(intent, REQUEST_CODE_IMPORT_TEXT);
+        } else {
+            Toast.makeText(this, getString(R.string.error_import_io), Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    /**
+     * M5：在后台线程读取所选文件、按 UTF-8 解码并落库为当前文件夹下的新便签。
+     * UI 提示在主线程回调中弹出。
+     */
+    private void importTextFromUri(final Uri uri) {
+        new AsyncTask<Uri, Void, NoteTextImporter.Result>() {
+            @Override
+            protected NoteTextImporter.Result doInBackground(Uri... params) {
+                InputStream in = null;
+                try {
+                    in = getContentResolver().openInputStream(params[0]);
+                    return NoteTextImporter.readUtf8Text(in);
+                } catch (IOException e) {
+                    Log.e(TAG, "Open selected text file error", e);
+                    return new NoteTextImporter.Result(NoteTextImporter.RESULT_IO_ERROR, null);
+                } finally {
+                    if (in != null) {
+                        try {
+                            in.close();
+                        } catch (IOException e) {
+                            // ignore
+                        }
+                    }
+                }
+            }
+
+            @Override
+            protected void onPostExecute(NoteTextImporter.Result result) {
+                switch (result.result) {
+                    case NoteTextImporter.RESULT_SUCCESS: {
+                        // 复用与"首次启动导入介绍文本"相同的落库路径
+                        WorkingNote note = WorkingNote.createEmptyNote(NotesListActivity.this,
+                                mCurrentFolderId, AppWidgetManager.INVALID_APPWIDGET_ID,
+                                Notes.TYPE_WIDGET_INVALIDE, ResourceParser.RED);
+                        note.setWorkingText(result.text);
+                        if (note.saveNote()) {
+                            Toast.makeText(NotesListActivity.this,
+                                    getString(R.string.success_import_text),
+                                    Toast.LENGTH_SHORT).show();
+                            // 新建成功后刷新列表，让导入的便签立即出现
+                            mNotesListAdapter.changeCursor(null);
+                            startAsyncNotesListQuery();
+                        } else {
+                            Toast.makeText(NotesListActivity.this,
+                                    getString(R.string.error_import_io),
+                                    Toast.LENGTH_SHORT).show();
+                        }
+                        break;
+                    }
+                    case NoteTextImporter.RESULT_EMPTY:
+                        Toast.makeText(NotesListActivity.this,
+                                getString(R.string.error_import_empty), Toast.LENGTH_SHORT).show();
+                        break;
+                    case NoteTextImporter.RESULT_INVALID_UTF8:
+                        Toast.makeText(NotesListActivity.this,
+                                getString(R.string.error_import_invalid_utf8), Toast.LENGTH_SHORT)
+                                .show();
+                        break;
+                    case NoteTextImporter.RESULT_TOO_LARGE:
+                        Toast.makeText(NotesListActivity.this,
+                                getString(R.string.error_import_too_large), Toast.LENGTH_SHORT)
+                                .show();
+                        break;
+                    default:
+                        Toast.makeText(NotesListActivity.this,
+                                getString(R.string.error_import_io), Toast.LENGTH_SHORT).show();
+                        break;
+                }
+            }
+        }.execute(uri);
+    }
+
+    /**
+     * M07：模板中心。弹出模板列表，点击即用模板生成新便签；
+     * 列表末尾提供"+ 新建自定义模板"入口；长按可删除自定义模板。
+     */
+    private void showTemplateCenter() {
+        final TemplateStore store = getTemplateStore();
+        java.util.List<NoteTemplate> templates = store.getAll();
+        final java.util.List<String> names = new java.util.ArrayList<String>();
+        for (NoteTemplate t : templates) {
+            names.add(t.name + (t.builtIn ? "" : "  (自定义)"));
+        }
+        names.add(getString(R.string.template_new_custom));
+
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.template_title_choose)
+                .setItems(names.toArray(new String[0]), new DialogInterface.OnClickListener() {
+                    public void onClick(DialogInterface dialog, int which) {
+                        if (which == names.size() - 1) {
+                            // 最后一项：新建自定义模板
+                            showCustomTemplateEditor(null);
+                        } else {
+                            // 选中某个内置/已有自定义模板，生成新便签
+                            NoteTemplate t = store.getAll().get(which);
+                            createNoteFromTemplate(t);
+                        }
+                    }
+                })
+                .show();
+    }
+
+    /** 从 SharedPreferences 恢复自定义模板（内置模板由 TemplateStore 自带）。 */
+    private TemplateStore getTemplateStore() {
+        TemplateStore store = new TemplateStore();
+        android.content.SharedPreferences sp =
+                android.preference.PreferenceManager.getDefaultSharedPreferences(this);
+        store.loadCustom(sp.getString("m07_custom_templates", ""));
+        return store;
+    }
+
+    private void saveCustomTemplates(TemplateStore store) {
+        android.content.SharedPreferences sp =
+                android.preference.PreferenceManager.getDefaultSharedPreferences(this);
+        sp.edit().putString("m07_custom_templates", store.serializeCustom()).commit();
+    }
+
+    /** 用模板内容在当前文件夹下创建一条新便签（与导入文本同一落库路径）。 */
+    private void createNoteFromTemplate(NoteTemplate t) {
+        WorkingNote note = WorkingNote.createEmptyNote(this, mCurrentFolderId,
+                AppWidgetManager.INVALID_APPWIDGET_ID, Notes.TYPE_WIDGET_INVALIDE,
+                ResourceParser.RED);
+        note.setWorkingText(t.body);
+        if (note.saveNote()) {
+            Toast.makeText(this, getString(R.string.success_import_text), Toast.LENGTH_SHORT)
+                    .show();
+            mNotesListAdapter.changeCursor(null);
+            startAsyncNotesListQuery();
+        }
+    }
+
+    /**
+     * M07：自定义模板编辑器（新建或编辑）。
+     *
+     * @param existing 为 null 表示新建；否则编辑该自定义模板
+     */
+    private void showCustomTemplateEditor(final NoteTemplate existing) {
+        LinearLayout container = new LinearLayout(this);
+        container.setOrientation(LinearLayout.VERTICAL);
+        int pad = (int) (16 * getResources().getDisplayMetrics().density);
+        container.setPadding(pad, pad, pad, pad);
+
+        final EditText nameInput = new EditText(this);
+        nameInput.setHint(R.string.template_name_hint);
+        if (existing != null) {
+            nameInput.setText(existing.name);
+        }
+        final EditText bodyInput = new EditText(this);
+        bodyInput.setHint(R.string.template_body_hint);
+        bodyInput.setGravity(android.view.Gravity.TOP);
+        bodyInput.setMinLines(5);
+        if (existing != null) {
+            bodyInput.setText(existing.body);
+        }
+        container.addView(nameInput);
+        container.addView(bodyInput);
+
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        if (existing == null) {
+            builder.setTitle(R.string.template_new_custom);
+        } else {
+            builder.setTitle(existing.name);
+        }
+        builder.setView(container);
+        builder.setPositiveButton(R.string.template_save, new DialogInterface.OnClickListener() {
+            public void onClick(DialogInterface dialog, int which) {
+                String name = nameInput.getText().toString().trim();
+                String body = bodyInput.getText().toString();
+                if (name.length() == 0) {
+                    return;
+                }
+                TemplateStore store = getTemplateStore();
+                if (!store.saveCustom(name, body)) {
+                    // 内置模板同名，只读，不允许覆盖
+                    Toast.makeText(NotesListActivity.this, R.string.template_builtin_readonly,
+                            Toast.LENGTH_SHORT).show();
+                    return;
+                }
+                saveCustomTemplates(store);
+            }
+        });
+        builder.setNegativeButton(android.R.string.cancel, null);
+        if (existing != null && !existing.builtIn) {
+            builder.setNeutralButton(R.string.template_delete, new DialogInterface.OnClickListener() {
+                public void onClick(DialogInterface dialog, int which) {
+                    TemplateStore store = getTemplateStore();
+                    store.delete(existing.name);
+                    saveCustomTemplates(store);
+                }
+            });
+        }
+        builder.show();
+    }
+
+    /**
+     * M08：把当前便签库批量导出为单个 Markdown 文件（写到外部存储）。
+     * 读取所有普通便签正文，用 {@link MarkdownExporter} 格式化后写文件。
+     */
+    private void exportAllToMarkdown() {
+        new AsyncTask<Void, Void, String>() {
+            @Override
+            protected String doInBackground(Void... unused) {
+                if (!android.os.Environment.MEDIA_MOUNTED.equals(
+                        android.os.Environment.getExternalStorageState())) {
+                    return null;
+                }
+                java.util.List<String[]> entries = new java.util.ArrayList<String[]>();
+                Cursor c = getContentResolver().query(Notes.CONTENT_NOTE_URI,
+                        new String[] {
+                                NoteColumns.ID, NoteColumns.SNIPPET, NoteColumns.TYPE
+                        }, NoteColumns.TYPE + "=?",
+                        new String[] {
+                                String.valueOf(Notes.TYPE_NOTE)
+                        }, null);
+                if (c != null) {
+                    while (c.moveToNext()) {
+                        long id = c.getLong(0);
+                        String snippet = c.getString(1);
+                        try {
+                            WorkingNote wn = WorkingNote.load(NotesListActivity.this, id);
+                            String content = wn.getContent();
+                            entries.add(new String[] {
+                                    snippet, content
+                            });
+                        } catch (Exception e) {
+                            // 单条读取失败跳过，不影响其它便签
+                        }
+                    }
+                    c.close();
+                }
+                String md = MarkdownExporter.toBatchMarkdown(entries);
+                // 写到 SD 卡
+                try {
+                    java.io.File dir = new java.io.File(
+                            android.os.Environment.getExternalStorageDirectory(),
+                            getString(R.string.file_path));
+                    if (!dir.exists()) {
+                        dir.mkdir();
+                    }
+                    String fname = "notes_" + android.text.format.DateFormat.format(
+                            "yyyyMMdd_HHmmss", System.currentTimeMillis()) + ".md";
+                    java.io.File out = new java.io.File(dir, fname);
+                    java.io.FileOutputStream fos = new java.io.FileOutputStream(out);
+                    fos.write(md.getBytes("UTF-8"));
+                    fos.close();
+                    return out.getAbsolutePath();
+                } catch (java.io.IOException e) {
+                    return null;
+                }
+            }
+
+            @Override
+            protected void onPostExecute(String path) {
+                if (path != null) {
+                    Toast.makeText(NotesListActivity.this,
+                            getString(R.string.format_exported_md_location, path),
+                            Toast.LENGTH_LONG).show();
+                } else {
+                    Toast.makeText(NotesListActivity.this, R.string.error_export_md,
+                            Toast.LENGTH_SHORT).show();
+                }
+            }
+        }.execute();
+    }
+
+    /**
+     * M08：导出选中的便签为 Markdown。选中 1 条即单条导出，多条即批量导出。
+     * 文件名带精确到秒的时间戳，天然避免重名覆盖。
+     */
+    private void exportSelectedToMarkdown(final java.util.HashSet<Long> noteIds) {
+        new AsyncTask<Void, Void, String>() {
+            @Override
+            protected String doInBackground(Void... unused) {
+                if (!android.os.Environment.MEDIA_MOUNTED.equals(
+                        android.os.Environment.getExternalStorageState())) {
+                    return null;
+                }
+                java.util.List<String[]> entries = new java.util.ArrayList<String[]>();
+                for (long id : noteIds) {
+                    try {
+                        WorkingNote wn = WorkingNote.load(NotesListActivity.this, id);
+                        // 标题取正文第一行，避免无 snippet
+                        String content = wn.getContent();
+                        String title = "";
+                        if (content != null) {
+                            int nl = content.indexOf('\n');
+                            title = nl > 0 ? content.substring(0, nl).trim() : content.trim();
+                        }
+                        entries.add(new String[] {
+                                title, content
+                        });
+                    } catch (Exception e) {
+                        // 单条失败跳过
+                    }
+                }
+                String md = MarkdownExporter.toBatchMarkdown(entries);
+                if (md.trim().length() == 0) {
+                    return null;
+                }
+                try {
+                    java.io.File dir = new java.io.File(
+                            android.os.Environment.getExternalStorageDirectory(),
+                            getString(R.string.file_path));
+                    if (!dir.exists()) {
+                        dir.mkdir();
+                    }
+                    // 精确到秒的时间戳 + 选中数量，避免重名
+                    String fname = "notes_"
+                            + android.text.format.DateFormat.format("yyyyMMdd_HHmmss",
+                                    System.currentTimeMillis())
+                            + "_" + noteIds.size() + "条.md";
+                    java.io.File out = new java.io.File(dir, fname);
+                    java.io.FileOutputStream fos = new java.io.FileOutputStream(out);
+                    fos.write(md.getBytes("UTF-8"));
+                    fos.close();
+                    return out.getAbsolutePath();
+                } catch (java.io.IOException e) {
+                    return null;
+                }
+            }
+
+            @Override
+            protected void onPostExecute(String path) {
+                mModeCallBack.finishActionMode();
+                if (path != null) {
+                    Toast.makeText(NotesListActivity.this,
+                            getString(R.string.format_exported_md_location, path),
+                            Toast.LENGTH_LONG).show();
+                } else {
+                    Toast.makeText(NotesListActivity.this, R.string.error_export_md,
+                            Toast.LENGTH_SHORT).show();
+                }
+            }
         }.execute();
     }
 

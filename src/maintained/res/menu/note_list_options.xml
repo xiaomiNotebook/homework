@@ -36,6 +36,10 @@
         android:showAsAction="always|withText" />
 
     <item
+        android:id="@+id/export_md_selected"
+        android:title="@string/menu_export_md" />
+
+    <item
         android:id="@+id/empty_trash"
         android:title="@string/menu_empty_trash"
         android:showAsAction="never" />
