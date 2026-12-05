@@ -21,6 +21,9 @@ android {
             java.srcDirs = ['src']
             res.srcDirs = ['res']
         }
+        test {
+            java.srcDirs = ['test']
+        }
     }
 
     compileOptions {
@@ -33,5 +36,9 @@ android {
     lint {
         abortOnError false
         checkReleaseBuilds false
+    }
+
+    dependencies {
+        testImplementation 'junit:junit:4.13.2'
     }
 }

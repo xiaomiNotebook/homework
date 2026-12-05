@@ -42,6 +42,7 @@
     <string name="format_folder_files_count">(%d)</string>
     <string name="menu_create_folder">New Folder</string>
     <string name="menu_export_text">Export text</string>
+    <string name="menu_import_text">Import text</string>
     <string name="menu_sync">Sync</string>
     <string name="menu_sync_cancel">Cancel syncing</string>
     <string name="menu_setting">Settings</string>
@@ -84,6 +85,12 @@
     <string name="success_sdcard_export">Export successful</string>
     <string name="failed_sdcard_export">Export fail</string>
     <string name="format_exported_file_location">Export text file (%1$s) to SD (%2$s) directory</string>
+    <!-- M5: import UTF-8 plain text as new note -->
+    <string name="success_import_text">Imported as a new note</string>
+    <string name="error_import_empty">The selected file is empty, nothing imported</string>
+    <string name="error_import_invalid_utf8">The selected file is not a valid UTF-8 text file</string>
+    <string name="error_import_too_large">The selected file is too large to import</string>
+    <string name="error_import_io">Import failed, please try again</string>
     <!-- Sync -->
     <string name="ticker_syncing">Syncing notes...</string>
     <string name="ticker_success">Sync is successful</string>

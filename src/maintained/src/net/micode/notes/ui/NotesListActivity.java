@@ -27,6 +27,7 @@ import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.net.Uri;
 import android.database.Cursor;
 import android.os.AsyncTask;
 import android.os.Bundle;
@@ -67,6 +68,7 @@ import net.micode.notes.gtask.remote.GTaskSyncService;
 import net.micode.notes.model.WorkingNote;
 import net.micode.notes.tool.BackupUtils;
 import net.micode.notes.tool.DataUtils;
+import net.micode.notes.tool.NoteTextImporter;
 import net.micode.notes.tool.ResourceParser;
 import net.micode.notes.ui.NotesListAdapter.AppWidgetAttribute;
 import net.micode.notes.widget.NoteWidgetProvider_2x;
@@ -134,6 +136,8 @@ public class NotesListActivity extends Activity implements OnClickListener, OnIt
 
     private final static int REQUEST_CODE_OPEN_NODE = 102;
     private final static int REQUEST_CODE_NEW_NODE  = 103;
+    /** M5：选择要导入的 UTF-8 纯文本文件。 */
+    private final static int REQUEST_CODE_IMPORT_TEXT = 104;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -152,6 +156,11 @@ public class NotesListActivity extends Activity implements OnClickListener, OnIt
         if (resultCode == RESULT_OK
                 && (requestCode == REQUEST_CODE_OPEN_NODE || requestCode == REQUEST_CODE_NEW_NODE)) {
             mNotesListAdapter.changeCursor(null);
+        } else if (requestCode == REQUEST_CODE_IMPORT_TEXT) {
+            // M5：文件选择器返回。RESULT_CANCELED 表示用户取消，无需任何副作用。
+            if (resultCode == RESULT_OK && data != null && data.getData() != null) {
+                importTextFromUri(data.getData());
+            }
         } else {
             super.onActivityResult(requestCode, resultCode, data);
         }
@@ -789,6 +798,10 @@ public class NotesListActivity extends Activity implements OnClickListener, OnIt
                 exportNoteToText();
                 break;
             }
+            case R.id.menu_import_text: {
+                startImportTextPicker();
+                break;
+            }
             case R.id.menu_sync: {
                 if (isSyncMode()) {
                     if (TextUtils.equals(item.getTitle(), getString(R.string.menu_sync))) {
@@ -864,6 +877,92 @@ public class NotesListActivity extends Activity implements OnClickListener, OnIt
             }
 
         }.execute();
+    }
+
+    /**
+     * M5：弹出系统文件选择器，只接受文本类型。选中后在 {@link #onActivityResult} 处理。
+     */
+    private void startImportTextPicker() {
+        Intent intent = new Intent(Intent.ACTION_GET_CONTENT);
+        intent.setType("text/*");
+        intent.addCategory(Intent.CATEGORY_OPENABLE);
+        if (intent.resolveActivity(getPackageManager()) != null) {
+            startActivityForResult(intent, REQUEST_CODE_IMPORT_TEXT);
+        } else {
+            Toast.makeText(this, getString(R.string.error_import_io), Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    /**
+     * M5：在后台线程读取所选文件、按 UTF-8 解码并落库为当前文件夹下的新便签。
+     * UI 提示在主线程回调中弹出。
+     */
+    private void importTextFromUri(final Uri uri) {
+        new AsyncTask<Uri, Void, NoteTextImporter.Result>() {
+            @Override
+            protected NoteTextImporter.Result doInBackground(Uri... params) {
+                InputStream in = null;
+                try {
+                    in = getContentResolver().openInputStream(params[0]);
+                    return NoteTextImporter.readUtf8Text(in);
+                } catch (IOException e) {
+                    Log.e(TAG, "Open selected text file error", e);
+                    return new NoteTextImporter.Result(NoteTextImporter.RESULT_IO_ERROR, null);
+                } finally {
+                    if (in != null) {
+                        try {
+                            in.close();
+                        } catch (IOException e) {
+                            // ignore
+                        }
+                    }
+                }
+            }
+
+            @Override
+            protected void onPostExecute(NoteTextImporter.Result result) {
+                switch (result.result) {
+                    case NoteTextImporter.RESULT_SUCCESS: {
+                        // 复用与"首次启动导入介绍文本"相同的落库路径
+                        WorkingNote note = WorkingNote.createEmptyNote(NotesListActivity.this,
+                                mCurrentFolderId, AppWidgetManager.INVALID_APPWIDGET_ID,
+                                Notes.TYPE_WIDGET_INVALIDE, ResourceParser.RED);
+                        note.setWorkingText(result.text);
+                        if (note.saveNote()) {
+                            Toast.makeText(NotesListActivity.this,
+                                    getString(R.string.success_import_text),
+                                    Toast.LENGTH_SHORT).show();
+                            // 新建成功后刷新列表，让导入的便签立即出现
+                            mNotesListAdapter.changeCursor(null);
+                            startAsyncNotesListQuery();
+                        } else {
+                            Toast.makeText(NotesListActivity.this,
+                                    getString(R.string.error_import_io),
+                                    Toast.LENGTH_SHORT).show();
+                        }
+                        break;
+                    }
+                    case NoteTextImporter.RESULT_EMPTY:
+                        Toast.makeText(NotesListActivity.this,
+                                getString(R.string.error_import_empty), Toast.LENGTH_SHORT).show();
+                        break;
+                    case NoteTextImporter.RESULT_INVALID_UTF8:
+                        Toast.makeText(NotesListActivity.this,
+                                getString(R.string.error_import_invalid_utf8), Toast.LENGTH_SHORT)
+                                .show();
+                        break;
+                    case NoteTextImporter.RESULT_TOO_LARGE:
+                        Toast.makeText(NotesListActivity.this,
+                                getString(R.string.error_import_too_large), Toast.LENGTH_SHORT)
+                                .show();
+                        break;
+                    default:
+                        Toast.makeText(NotesListActivity.this,
+                                getString(R.string.error_import_io), Toast.LENGTH_SHORT).show();
+                        break;
+                }
+            }
+        }.execute(uri);
     }
 
     private boolean isSyncMode() {
