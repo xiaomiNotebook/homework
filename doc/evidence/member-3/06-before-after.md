@@ -21,6 +21,10 @@
 | 修改后 | `after/4-长按删除功能.png` | 长按待办事项后的删除确认框 |
 | 修改后 | `after/5-清单生成.png` | 生成清单并回写原便签 |
 | 修改后 | `after/6-reopen-checklist.png` | 强制结束应用后重新打开，清单仍保留 |
+| 修改后 | `after/7-B1-empty-note.png` | 空便签进入提取时的提示 |
+| 修改后 | `after/8-B2-no-todo-found.png` | 没有待办事项时的空结果状态 |
+| 修改后 | `after/9-B3-delete-all-disabled.png` | 删除全部待办后“生成清单”按钮不可用 |
+| 修改后 | `after/10-B4-title-empty.png` | 编辑时标题为空的校验提示 |
 
 ## 3. 对比说明
 
