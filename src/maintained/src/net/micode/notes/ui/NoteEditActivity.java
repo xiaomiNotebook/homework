@@ -65,15 +65,18 @@ import net.micode.notes.ui.NoteEditText.OnTextViewChangeListener;
 import net.micode.notes.widget.NoteWidgetProvider_2x;
 import net.micode.notes.widget.NoteWidgetProvider_4x;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import android.text.Editable;
 import android.text.TextWatcher;
 import java.util.Stack;
-
+import android.database.Cursor;
+import net.micode.notes.tool.HistoryUtils;
 /**
  * 便签编辑页，应用中最核心的界面。主要职责：
  * 1) 根据 Intent 的 action 决定是打开已有便签（ACTION_VIEW）还是新建 / 编辑便签（
@@ -518,7 +521,13 @@ public class NoteEditActivity extends Activity implements OnClickListener,
                 }
             }
         });
-
+        // --- 绑定 M05 历史版本按钮 ---
+        findViewById(R.id.btn_history).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                showHistoryDialog();
+            }
+        });
         findViewById(R.id.btn_redo).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -1071,23 +1080,104 @@ public class NoteEditActivity extends Activity implements OnClickListener,
         return hasChecked;
     }
 
-    // 保存便签：先把界面内容同步到 WorkingNote，再交给它写库。只有保存成功才设置 RESULT_OK。
+    // 保存便签：先读数据库中的旧正文，再把界面内容同步到 WorkingNote，最后写库。
+    // 关键顺序不能反：必须先读旧正文，否则 WorkingNote.saveNote() 会把旧内容覆盖掉。
     private boolean saveNote() {
+        final boolean exists = mWorkingNote.existInDatabase();
+        final long noteId = mWorkingNote.getNoteId();
+
+        Log.d("M05_DEBUG", "saveNote enter: noteId=" + noteId + ", exists=" + exists);
+
+        // 必须在 getWorkingText() 之前查询；此时数据库里仍然是上一次保存的内容。
+        String oldContent = exists ? HistoryUtils.getDbContent(this, noteId) : "";
+        Log.d("M05_DEBUG", "old content length=" + oldContent.length());
+
         getWorkingText();
+        String newContent = mWorkingNote.getContent();
+        if (newContent == null) {
+            newContent = "";
+        }
+        Log.d("M05_DEBUG", "new content length=" + newContent.length()
+                + ", same=" + TextUtils.equals(oldContent, newContent));
+
+        final boolean shouldSaveHistory = exists && !TextUtils.isEmpty(oldContent)
+                && !TextUtils.equals(oldContent, newContent);
+
         boolean saved = mWorkingNote.saveNote();
+        if (saved && shouldSaveHistory) {
+            HistoryUtils.saveHistory(this, noteId, oldContent);
+            Log.d("M05_DEBUG", "history saved for noteId=" + noteId);
+        }
         if (saved) {
-            /**
-             * There are two modes from List view to edit view, open one note,
-             * create/edit a node. Opening node requires to the original
-             * position in the list when back from edit view, while creating a
-             * new node requires to the top of the list. This code
-             * {@link #RESULT_OK} is used to identify the create/edit state
-             */
             setResult(RESULT_OK);
         }
+        Log.d("M05_DEBUG", "saveNote result=" + saved);
         return saved;
     }
 
+    private void showHistoryDialog() {
+        if (!mWorkingNote.existInDatabase()) {
+            Toast.makeText(this, "请先保存便签内容", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        final List<String> items = new ArrayList<String>();
+        final List<String> contents = new ArrayList<String>();
+        Cursor cursor = null;
+        try {
+            cursor = HistoryUtils.getHistoryCursor(this, mWorkingNote.getNoteId());
+            while (cursor != null && cursor.moveToNext()) {
+                long time = cursor.getLong(cursor.getColumnIndexOrThrow("modified_date"));
+                String content = cursor.getString(cursor.getColumnIndexOrThrow("content"));
+                if (content == null) {
+                    content = "";
+                }
+
+                String dateStr = android.text.format.DateFormat.format("MM-dd HH:mm", time).toString();
+                String preview = content.replace('\n', ' ').trim();
+                if (preview.length() > 24) {
+                    preview = preview.substring(0, 24) + "…";
+                }
+                items.add("版本时间: " + dateStr + (preview.isEmpty() ? "" : "\n" + preview));
+                contents.add(content);
+            }
+        } finally {
+            if (cursor != null) {
+                cursor.close();
+            }
+        }
+
+        if (items.isEmpty()) {
+            Toast.makeText(this, "暂无历史版本", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        new AlertDialog.Builder(this)
+                .setTitle("历史版本")
+                .setItems(items.toArray(new String[items.size()]),
+                        new DialogInterface.OnClickListener() {
+                            @Override
+                            public void onClick(DialogInterface dialog, int which) {
+                                String restored = contents.get(which);
+
+                                // 清单模式和普通模式的渲染入口不同，恢复时要分别处理。
+                                if (mWorkingNote.getCheckListMode() == TextNote.MODE_CHECK_LIST) {
+                                    mWorkingNote.setWorkingText(restored);
+                                    switchToListMode(restored);
+                                } else {
+                                    mNoteEditor.setText(restored);
+                                    mNoteEditor.setSelection(restored.length());
+                                    mNoteEditor.requestFocus();
+                                }
+
+                                saveNote();
+                                Toast.makeText(NoteEditActivity.this,
+                                        "已恢复该版本并保存", Toast.LENGTH_SHORT).show();
+                            }
+                        })
+                .setNegativeButton("取消", null)
+                .show();
+    }
     /**
      * 把当前便签以快捷方式的形式发送到桌面：构造一个指向本页的 ACTION_VIEW Intent（携带便签
      * id）作为快捷方式的目标，名称取正文的前 10 个字，再通过 INSTALL_SHORTCUT 广播通知桌面
