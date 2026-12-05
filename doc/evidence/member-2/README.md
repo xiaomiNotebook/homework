@@ -13,4 +13,4 @@
 | `05-quality-check.md` | 构建测试记录、静态检查、剩余风险 |
 | `06-before-after.md` | 截图索引、流程说明与验收点对应 |
 | `ai.properties.example` | 服务端配置模板，不含真实密钥 |
-| `picture/` | 4 张真机截图：原笔记、确认框、摘要结果、另存新便签（已在 GitHub 提交） |
+| `after/` | 4 张真机截图：原笔记、确认框、摘要结果、另存新便签（已在 GitHub 提交） |

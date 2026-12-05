@@ -14,16 +14,26 @@
 
 ## 2. 截图清单（已上传）
 
-所有截图位于 `doc/evidence/member-2/picture/`，与 GitHub 提交保持一致。
+所有截图位于 `doc/evidence/member-2/after/`，与 GitHub 提交保持一致。
 
 | 编号 | 阶段 | 文件名 | 画面内容 | 状态 |
 |---|---|---|---|---|
-| S1 | before | `picture/ai总结原笔记 (1).png` | 修改前/输入的原始便签「引言」：上帝类的特征、产生原因、缺乏设计规划等长文本正文 | 已上传 |
-| S2 | after | `picture/ai总结运行中 (2).png` | 点击「AI 摘要」后的确认框：「Send note to AI service?」，说明正文将发送至模型服务且不会覆盖原文；底部 Copy / Save as note / Regenerate 三按钮动态禁用 | 已上传 |
-| S3 | after | `picture/ai总结结果(3).png` | 摘要结果页：蓝色渐变头 + 三张卡片（Summary / Key points / Keywords），真实模型返回的上帝类摘要、5 条重点、关键词标签，底部三个操作按钮 | 已上传 |
-| S4 | after | `picture/ai总结结果保存新笔记 (4).png` | 点击「另存为新便签」后的新便签「AI summary」：三段结构化结果已存为独立便签，原始「引言」便签不受影响 | 已上传 |
+| S1 | before | `after/ai-summary-original-note-1.png` | 修改前/输入的原始便签「引言」：上帝类的特征、产生原因、缺乏设计规划等长文本正文 | 已上传 |
+| S2 | after | `after/ai-summary-running-2.png` | 点击「AI 摘要」后的确认框：「Send note to AI service?」，说明正文将发送至模型服务且不会覆盖原文；底部 Copy / Save as note / Regenerate 三按钮动态禁用 | 已上传 |
+| S3 | after | `after/ai-summary-result-3.png` | 摘要结果页：蓝色渐变头 + 三张卡片（Summary / Key points / Keywords），真实模型返回的上帝类摘要、5 条重点、关键词标签，底部三个操作按钮 | 已上传 |
+| S4 | after | `after/ai-summary-saved-note-4.png` | 点击「另存为新便签」后的新便签「AI summary」：三段结构化结果已存为独立便签，原始「引言」便签不受影响 | 已上传 |
 
-> 截图命名沿用提交时的中文文件名，本索引按实际文件名登记，便于在 GitHub 上按图索骥。
+> 截图文件名使用 ASCII 英文命名，避免中文、空格与括号在 GitHub Markdown 渲染时造成路径解析失败。
+
+### 截图预览
+
+![S1 原始便签](after/ai-summary-original-note-1.png)
+
+![S2 摘要确认框](after/ai-summary-running-2.png)
+
+![S3 摘要结果](after/ai-summary-result-3.png)
+
+![S4 另存新便签](after/ai-summary-saved-note-4.png)
 
 ## 3. 流程与差异说明
 
