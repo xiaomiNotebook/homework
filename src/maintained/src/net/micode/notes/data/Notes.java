@@ -194,6 +194,25 @@ public class Notes {
          * <P> Type : INTEGER (long) </P>
          */
         public static final String VERSION = "version";
+
+        /**
+         * 置顶标记：1 表示该便签已置顶，0 表示未置顶
+         * <P> Type : INTEGER </P>
+         */
+        public static final String PINNED = "pinned";
+
+        /**
+         * 优先级：2=高 / 1=中(默认) / 0=低
+         * <P> Type : INTEGER </P>
+         */
+        public static final String PRIORITY = "priority";
+
+        /**
+         * 删除时间戳(毫秒)：0 表示未删除(不在回收站)，非 0 表示移入回收站的时间，
+         * 用于计算剩余保留期限(默认 30 天)与过期清理。
+         * <P> Type : INTEGER (long) </P>
+         */
+        public static final String DELETED_DATE = "deleted_date";
     }
 
     /**

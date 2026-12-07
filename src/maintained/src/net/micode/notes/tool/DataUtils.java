@@ -21,9 +21,11 @@ import android.content.ContentProviderResult;
 import android.content.ContentResolver;
 import android.content.ContentUris;
 import android.content.ContentValues;
+import android.content.Context;
 import android.content.OperationApplicationException;
 import android.database.Cursor;
 import android.os.RemoteException;
+import android.preference.PreferenceManager;
 import android.util.Log;
 
 import net.micode.notes.data.Notes;
@@ -140,6 +142,182 @@ public class DataUtils {
     }
 
     /**
+     * M01：把普通便签软删除到回收站，并记录原父文件夹和本次删除时间。
+     * 只修改位置与删除元数据，正文、背景、提醒、小部件、置顶和优先级均保持原值。
+     */
+    public static boolean moveToTrash(ContentResolver resolver, HashSet<Long> ids) {
+        if (ids == null || ids.size() == 0) {
+            return true;
+        }
+        long now = System.currentTimeMillis();
+        ArrayList<ContentProviderOperation> operationList = new ArrayList<ContentProviderOperation>();
+        for (long id : ids) {
+            if (id <= 0) {
+                continue;
+            }
+            long originParent = Notes.ID_ROOT_FOLDER;
+            boolean canMove = false;
+            Cursor cursor = resolver.query(
+                    ContentUris.withAppendedId(Notes.CONTENT_NOTE_URI, id),
+                    new String[] { NoteColumns.PARENT_ID, NoteColumns.TYPE },
+                    null, null, null);
+            if (cursor != null) {
+                if (cursor.moveToFirst()) {
+                    originParent = cursor.getLong(0);
+                    canMove = cursor.getInt(1) == Notes.TYPE_NOTE
+                            && originParent != Notes.ID_TRASH_FOLER;
+                }
+                cursor.close();
+            }
+            if (!canMove) {
+                continue;
+            }
+            ContentProviderOperation.Builder builder = ContentProviderOperation
+                    .newUpdate(ContentUris.withAppendedId(Notes.CONTENT_NOTE_URI, id));
+            builder.withValue(NoteColumns.PARENT_ID, Notes.ID_TRASH_FOLER);
+            builder.withValue(NoteColumns.ORIGIN_PARENT_ID, originParent);
+            builder.withValue(NoteColumns.DELETED_DATE, now);
+            builder.withValue(NoteColumns.LOCAL_MODIFIED, 1);
+            operationList.add(builder.build());
+        }
+        if (operationList.isEmpty()) {
+            return true;
+        }
+        try {
+            ContentProviderResult[] results = resolver.applyBatch(Notes.AUTHORITY, operationList);
+            return !(results == null || results.length == 0 || results[0] == null);
+        } catch (RemoteException e) {
+            Log.e(TAG, String.format("%s: %s", e.toString(), e.getMessage()));
+        } catch (OperationApplicationException e) {
+            Log.e(TAG, String.format("%s: %s", e.toString(), e.getMessage()));
+        }
+        return false;
+    }
+
+    /**
+     * M01：恢复普通便签到原父文件夹并清空删除时间；原文件夹已不存在或仍在回收站时回到根目录。
+     */
+    public static boolean restoreFromTrash(ContentResolver resolver, HashSet<Long> ids) {
+        if (ids == null || ids.size() == 0) {
+            return true;
+        }
+        ArrayList<ContentProviderOperation> operationList = new ArrayList<ContentProviderOperation>();
+        for (long id : ids) {
+            Cursor cursor = resolver.query(
+                    ContentUris.withAppendedId(Notes.CONTENT_NOTE_URI, id),
+                    new String[] { NoteColumns.ORIGIN_PARENT_ID, NoteColumns.PARENT_ID,
+                            NoteColumns.TYPE },
+                    null, null, null);
+            long originParent = Notes.ID_ROOT_FOLDER;
+            boolean canRestore = false;
+            if (cursor != null) {
+                if (cursor.moveToFirst()) {
+                    originParent = cursor.getLong(0);
+                    canRestore = cursor.getLong(1) == Notes.ID_TRASH_FOLER
+                            && cursor.getInt(2) == Notes.TYPE_NOTE;
+                }
+                cursor.close();
+            }
+            if (!canRestore) {
+                continue;
+            }
+            if (originParent == Notes.ID_TRASH_FOLER
+                    || originParent == Notes.ID_TEMPARAY_FOLDER
+                    || originParent < Notes.ID_CALL_RECORD_FOLDER
+                    || (originParent > Notes.ID_ROOT_FOLDER
+                            && !visibleInNoteDatabase(resolver, originParent, Notes.TYPE_FOLDER))) {
+                originParent = Notes.ID_ROOT_FOLDER;
+            }
+            ContentProviderOperation.Builder builder = ContentProviderOperation
+                    .newUpdate(ContentUris.withAppendedId(Notes.CONTENT_NOTE_URI, id));
+            builder.withValue(NoteColumns.PARENT_ID, originParent);
+            builder.withValue(NoteColumns.DELETED_DATE, 0);
+            builder.withValue(NoteColumns.LOCAL_MODIFIED, 1);
+            operationList.add(builder.build());
+        }
+        if (operationList.isEmpty()) {
+            return true;
+        }
+        try {
+            ContentProviderResult[] results = resolver.applyBatch(Notes.AUTHORITY, operationList);
+            return !(results == null || results.length == 0 || results[0] == null);
+        } catch (RemoteException e) {
+            Log.e(TAG, String.format("%s: %s", e.toString(), e.getMessage()));
+        } catch (OperationApplicationException e) {
+            Log.e(TAG, String.format("%s: %s", e.toString(), e.getMessage()));
+        }
+        return false;
+    }
+
+    /**
+     * 永久删除一批便签(物理删除，不可恢复)。直接复用批量删除逻辑。
+     */
+    public static boolean permanentDelete(ContentResolver resolver, HashSet<Long> ids) {
+        return batchDeleteNotes(resolver, ids);
+    }
+
+    /**
+     * 清空回收站：物理删除其中的全部普通便签，data 表内容由数据库触发器级联删除。
+     */
+    public static boolean emptyTrash(ContentResolver resolver) {
+        resolver.delete(Notes.CONTENT_NOTE_URI,
+                NoteColumns.PARENT_ID + "=? AND " + NoteColumns.TYPE + "=?",
+                new String[] { String.valueOf(Notes.ID_TRASH_FOLER),
+                        String.valueOf(Notes.TYPE_NOTE) });
+        return true;
+    }
+
+    /** 读取设置页持久化的保留天数，缺失或非法值使用默认 30 天。 */
+    public static int getTrashRetentionDays(Context context) {
+        String value = PreferenceManager.getDefaultSharedPreferences(context).getString(
+                TrashPolicy.PREFERENCE_RETENTION_DAYS,
+                String.valueOf(TrashPolicy.DEFAULT_RETENTION_DAYS));
+        return TrashPolicy.parseRetentionDays(value);
+    }
+
+    /**
+     * 启动时清理过期便签。旧版回收站数据没有删除时间，先补记当前时间，再按完整期限保留。
+     * 返回本次物理删除的便签数量。
+     */
+    public static int deleteExpiredNotes(ContentResolver resolver, long now, int retentionDays) {
+        ContentValues legacyDeletedDate = new ContentValues();
+        legacyDeletedDate.put(NoteColumns.DELETED_DATE, now);
+        resolver.update(Notes.CONTENT_NOTE_URI, legacyDeletedDate,
+                NoteColumns.PARENT_ID + "=" + Notes.ID_TRASH_FOLER
+                        + " AND " + NoteColumns.TYPE + "=" + Notes.TYPE_NOTE
+                        + " AND " + NoteColumns.DELETED_DATE + "=0",
+                new String[0]);
+
+        long cutoff = now - TrashPolicy.normalizeRetentionDays(retentionDays)
+                * TrashPolicy.DAY_IN_MILLIS;
+        return resolver.delete(Notes.CONTENT_NOTE_URI,
+                NoteColumns.PARENT_ID + "=? AND " + NoteColumns.TYPE + "=? AND "
+                        + NoteColumns.DELETED_DATE + ">0 AND "
+                        + NoteColumns.DELETED_DATE + "<=?",
+                new String[] { String.valueOf(Notes.ID_TRASH_FOLER),
+                        String.valueOf(Notes.TYPE_NOTE), String.valueOf(cutoff) });
+    }
+
+    /**
+     * 统计回收站中便签的数量(仅计 TYPE_NOTE，不计系统文件夹行)。
+     */
+    public static int getTrashCount(ContentResolver resolver) {
+        Cursor cursor = resolver.query(Notes.CONTENT_NOTE_URI,
+                new String[] { "COUNT(*)" },
+                NoteColumns.PARENT_ID + "=? AND " + NoteColumns.TYPE + "=?",
+                new String[] { String.valueOf(Notes.ID_TRASH_FOLER), String.valueOf(Notes.TYPE_NOTE) },
+                null);
+        int count = 0;
+        if (cursor != null) {
+            if (cursor.moveToFirst()) {
+                count = cursor.getInt(0);
+            }
+            cursor.close();
+        }
+        return count;
+    }
+
+    /**
      * Get the all folder count except system folders {@link Notes#TYPE_SYSTEM}}
      *
      * 统计用户创建的文件夹数量：仅计 TYPE_FOLDER 且不在回收站中的行(排除系统文件夹)。
@@ -175,6 +353,24 @@ public class DataUtils {
         Cursor cursor = resolver.query(ContentUris.withAppendedId(Notes.CONTENT_NOTE_URI, noteId),
                 null,
                 NoteColumns.TYPE + "=? AND " + NoteColumns.PARENT_ID + "<>" + Notes.ID_TRASH_FOLER,
+                new String [] {String.valueOf(type)},
+                null);
+
+        boolean exist = false;
+        if (cursor != null) {
+            if (cursor.getCount() > 0) {
+                exist = true;
+            }
+            cursor.close();
+        }
+        return exist;
+    }
+
+    /** 判断 note 表中是否存在指定 id 且类型匹配的行(允许位于回收站，用于只读查看已删除便签)。 */
+    public static boolean noteExistsInDatabase(ContentResolver resolver, long noteId, int type) {
+        Cursor cursor = resolver.query(ContentUris.withAppendedId(Notes.CONTENT_NOTE_URI, noteId),
+                null,
+                NoteColumns.TYPE + "=?",
                 new String [] {String.valueOf(type)},
                 null);
 

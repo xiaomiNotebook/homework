@@ -42,6 +42,7 @@ import android.view.MenuItem;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.View.OnClickListener;
+import android.view.ViewGroup;
 import android.view.WindowManager;
 import android.widget.CheckBox;
 import android.widget.CompoundButton;
@@ -65,15 +66,18 @@ import net.micode.notes.ui.NoteEditText.OnTextViewChangeListener;
 import net.micode.notes.widget.NoteWidgetProvider_2x;
 import net.micode.notes.widget.NoteWidgetProvider_4x;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import android.text.Editable;
 import android.text.TextWatcher;
 import java.util.Stack;
-
+import android.database.Cursor;
+import net.micode.notes.tool.HistoryUtils;
 /**
  * 便签编辑页，应用中最核心的界面。主要职责：
  * 1) 根据 Intent 的 action 决定是打开已有便签（ACTION_VIEW）还是新建 / 编辑便签（
@@ -187,6 +191,7 @@ public class NoteEditActivity extends Activity implements OnClickListener,
     private Stack<String> mRedoStack = new Stack<>();
     private boolean mIsUndoRedoAction = false;
     private String mLastText = "";
+    private boolean mIsViewingTrashNote = false;
     /**
      * 创建界面。savedInstanceState 为空说明是全新启动，需要根据 Intent 初始化数据（
      * initActivityState），失败就直接关闭页面；不为空说明是被系统回收后重建，数据恢复交给
@@ -269,6 +274,7 @@ public class NoteEditActivity extends Activity implements OnClickListener,
          * then jump to the NotesListActivity
          */
         mWorkingNote = null;
+        mIsViewingTrashNote = false;
         if (TextUtils.equals(Intent.ACTION_VIEW, intent.getAction())) {
             long noteId = intent.getLongExtra(Intent.EXTRA_UID, 0);
             mUserQuery = "";
@@ -281,8 +287,16 @@ public class NoteEditActivity extends Activity implements OnClickListener,
                 mUserQuery = intent.getStringExtra(SearchManager.USER_QUERY);
             }
 
-            // 便签不存在或不可见（例如已经被删除）：跳回列表页并给出提示。
-            if (!DataUtils.visibleInNoteDatabase(getContentResolver(), noteId, Notes.TYPE_NOTE)) {
+            // 普通可见便签直接打开；已进入回收站但尚未物理删除的便签也允许只读查看。
+            boolean visibleNote = DataUtils.visibleInNoteDatabase(getContentResolver(), noteId,
+                    Notes.TYPE_NOTE);
+            if (!visibleNote
+                    && DataUtils.noteExistsInDatabase(getContentResolver(), noteId,
+                            Notes.TYPE_NOTE)) {
+                mIsViewingTrashNote = true;
+            }
+            // 便签不存在或已被永久删除：跳回列表页并给出提示。
+            if (!visibleNote && !mIsViewingTrashNote) {
                 Intent jump = new Intent(this, NotesListActivity.class);
                 startActivity(jump);
                 showToast(R.string.error_note_not_exist);
@@ -373,6 +387,7 @@ public class NoteEditActivity extends Activity implements OnClickListener,
             mNoteEditor.setText(getHighlightQueryResult(mWorkingNote.getContent(), mUserQuery));
             mNoteEditor.setSelection(mNoteEditor.getText().length());
         }
+        applyTrashReadOnlyState();
         for (Integer id : sBgSelectorSelectionMap.keySet()) {
             findViewById(sBgSelectorSelectionMap.get(id)).setVisibility(View.GONE);
         }
@@ -389,6 +404,39 @@ public class NoteEditActivity extends Activity implements OnClickListener,
          * is not ready
          */
         showAlertHeader();
+    }
+
+    /**
+     * 回收站中的便签只允许查看：禁用正文和清单条目输入，同时禁用会触发修改的标题栏按钮。
+     * 普通便签重新打开时恢复可编辑状态，兼容 Activity 复用(onNewIntent)的场景。
+     */
+    private void applyTrashReadOnlyState() {
+        boolean editable = !mIsViewingTrashNote;
+        mNoteEditor.setEnabled(editable);
+        mNoteEditor.setFocusable(editable);
+        mNoteEditor.setFocusableInTouchMode(editable);
+        mNoteEditor.setCursorVisible(editable);
+        disableEditableChildren(mEditTextList);
+        View bgButton = findViewById(R.id.btn_set_bg_color);
+        if (bgButton != null) {
+            bgButton.setEnabled(editable);
+        }
+    }
+
+    private void disableEditableChildren(ViewGroup group) {
+        if (group == null) {
+            return;
+        }
+        for (int i = 0; i < group.getChildCount(); i++) {
+            View child = group.getChildAt(i);
+            if (child instanceof EditText) {
+                child.setEnabled(!mIsViewingTrashNote);
+                child.setFocusable(!mIsViewingTrashNote);
+                child.setFocusableInTouchMode(!mIsViewingTrashNote);
+            } else if (child instanceof ViewGroup) {
+                disableEditableChildren((ViewGroup) child);
+            }
+        }
     }
 
     /**
@@ -550,7 +598,13 @@ public class NoteEditActivity extends Activity implements OnClickListener,
                 }
             }
         });
-
+        // --- 绑定 M05 历史版本按钮 ---
+        findViewById(R.id.btn_history).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                showHistoryDialog();
+            }
+        });
         findViewById(R.id.btn_redo).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -573,6 +627,10 @@ public class NoteEditActivity extends Activity implements OnClickListener,
     @Override
     protected void onPause() {
         super.onPause();
+        if (mIsViewingTrashNote) {
+            clearSettingState();
+            return;
+        }
         if(saveNote()) {
             Log.d(TAG, "Note data was saved with length:" + mWorkingNote.getContent().length());
         }
@@ -650,7 +708,9 @@ public class NoteEditActivity extends Activity implements OnClickListener,
             return;
         }
 
-        saveNote();
+        if (!mIsViewingTrashNote) {
+            saveNote();
+        }
         super.onBackPressed();
     }
 
@@ -688,6 +748,10 @@ public class NoteEditActivity extends Activity implements OnClickListener,
         }
         clearSettingState();
         menu.clear();
+        if (mIsViewingTrashNote) {
+            getMenuInflater().inflate(R.menu.note_edit_trash, menu);
+            return true;
+        }
         if (mWorkingNote.getFolderId() == Notes.ID_CALL_RECORD_FOLDER) {
             getMenuInflater().inflate(R.menu.call_note_edit, menu);
         } else {
@@ -702,6 +766,11 @@ public class NoteEditActivity extends Activity implements OnClickListener,
             menu.findItem(R.id.menu_alert).setVisible(false);
         } else {
             menu.findItem(R.id.menu_delete_remind).setVisible(false);
+        }
+        // 置顶菜单项标题随状态切换：已置顶显示"取消置顶"，未置顶显示"置顶"
+        if (menu.findItem(R.id.menu_pin) != null) {
+            menu.findItem(R.id.menu_pin).setTitle(mWorkingNote.isPinned()
+                    ? R.string.menu_unpin : R.string.menu_pin);
         }
         return true;
     }
@@ -736,8 +805,21 @@ public class NoteEditActivity extends Activity implements OnClickListener,
                     Toast.makeText(this, "没有可重做的操作", Toast.LENGTH_SHORT).show();
                 }
                 break;
+            case R.id.menu_restore:
+                restoreCurrentNoteFromTrash();
+                break;
+            case R.id.menu_permanent_delete:
+                showPermanentDeleteConfirm();
+                break;
             case R.id.menu_new_note:
                 createNewNote();
+                break;
+            case R.id.menu_pin:
+                // 切换置顶状态：置顶则取消，未置顶则置顶
+                mWorkingNote.setPinned(!mWorkingNote.isPinned());
+                break;
+            case R.id.menu_priority:
+                showPrioritySelector();
                 break;
             case R.id.menu_delete:
                 AlertDialog.Builder builder = new AlertDialog.Builder(this);
@@ -803,6 +885,38 @@ public class NoteEditActivity extends Activity implements OnClickListener,
         d.show();
     }
 
+    // 弹出优先级选择对话框(高/中/低)，用户选择后写入 WorkingNote。
+    private void showPrioritySelector() {
+        final int current = mWorkingNote.getPriority();
+        final String[] items = new String[] {
+                getString(R.string.menu_priority_high),
+                getString(R.string.menu_priority_medium),
+                getString(R.string.menu_priority_low)
+        };
+        final int[] values = new int[] {
+                WorkingNote.PRIORITY_HIGH,
+                WorkingNote.PRIORITY_MEDIUM,
+                WorkingNote.PRIORITY_LOW
+        };
+        int checked = 0;
+        for (int i = 0; i < values.length; i++) {
+            if (values[i] == current) {
+                checked = i;
+                break;
+            }
+        }
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        builder.setTitle(R.string.menu_priority);
+        builder.setSingleChoiceItems(items, checked,
+                new DialogInterface.OnClickListener() {
+                    public void onClick(DialogInterface dialog, int which) {
+                        mWorkingNote.setPriority(values[which]);
+                        dialog.dismiss();
+                    }
+                });
+        builder.show();
+    }
+
     /**
      * Share note to apps that support {@link Intent#ACTION_SEND} action
      * and {@text/plain} type
@@ -829,10 +943,8 @@ public class NoteEditActivity extends Activity implements OnClickListener,
     }
 
     /**
-     * 删除当前便签，只有便签已入库时才需要处理数据库：
-     * 1) 没有开启同步：直接批量删除；
-     * 2) 开启了同步：不直接删除，而是移动到回收站文件夹，这样同步模块才能感知并处理这次
-     *    删除。
+     * 删除当前便签，只有便签已入库时才需要处理数据库。
+     * M01：无论是否同步模式，删除均进入回收站(软删除)，便于误删恢复。
      * 最后把 WorkingNote 标记为已删除，防止页面退出时又被重新保存。
      */
     private void deleteCurrentNote() {
@@ -844,15 +956,49 @@ public class NoteEditActivity extends Activity implements OnClickListener,
             } else {
                 Log.d(TAG, "Wrong note id, should not happen");
             }
-            if (!isSyncMode()) {
-                if (!DataUtils.batchDeleteNotes(getContentResolver(), ids)) {
-                    Log.e(TAG, "Delete Note error");
-                }
-            } else {
-                if (!DataUtils.batchMoveToFolder(getContentResolver(), ids, Notes.ID_TRASH_FOLER)) {
-                    Log.e(TAG, "Move notes to trash folder error, should not happens");
-                }
+            if (!DataUtils.moveToTrash(getContentResolver(), ids)) {
+                Log.e(TAG, "Move note to trash error, should not happens");
             }
+        }
+        mWorkingNote.markDeleted(true);
+    }
+
+    /**
+     * 从回收站详情页恢复当前便签。恢复成功后关闭详情页，列表页回到前台时会重新查询并显示
+     * 恢复后的便签。
+     */
+    private void restoreCurrentNoteFromTrash() {
+        HashSet<Long> ids = new HashSet<Long>();
+        ids.add(mWorkingNote.getNoteId());
+        if (!DataUtils.restoreFromTrash(getContentResolver(), ids)) {
+            Log.e(TAG, "Restore note from trash error");
+        }
+        mWorkingNote.markDeleted(true);
+        setResult(RESULT_OK);
+        finish();
+    }
+
+    private void showPermanentDeleteConfirm() {
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        builder.setTitle(getString(R.string.alert_title_delete));
+        builder.setIcon(android.R.drawable.ic_dialog_alert);
+        builder.setMessage(getString(R.string.alert_message_permanent_delete));
+        builder.setPositiveButton(android.R.string.ok,
+                new DialogInterface.OnClickListener() {
+                    public void onClick(DialogInterface dialog, int which) {
+                        permanentDeleteCurrentNote();
+                        finish();
+                    }
+                });
+        builder.setNegativeButton(android.R.string.cancel, null);
+        builder.show();
+    }
+
+    private void permanentDeleteCurrentNote() {
+        HashSet<Long> ids = new HashSet<Long>();
+        ids.add(mWorkingNote.getNoteId());
+        if (!DataUtils.permanentDelete(getContentResolver(), ids)) {
+            Log.e(TAG, "Permanent delete note error");
         }
         mWorkingNote.markDeleted(true);
     }
@@ -1106,23 +1252,108 @@ public class NoteEditActivity extends Activity implements OnClickListener,
         return hasChecked;
     }
 
-    // 保存便签：先把界面内容同步到 WorkingNote，再交给它写库。只有保存成功才设置 RESULT_OK。
+    // 保存便签：先读数据库中的旧正文，再把界面内容同步到 WorkingNote，最后写库。
+    // 关键顺序不能反：必须先读旧正文，否则 WorkingNote.saveNote() 会把旧内容覆盖掉。
     private boolean saveNote() {
+        // 回收站便签为只读查看，禁止写回正文，也不应产生历史版本
+        if (mIsViewingTrashNote) {
+            return false;
+        }
+        final boolean exists = mWorkingNote.existInDatabase();
+        final long noteId = mWorkingNote.getNoteId();
+
+        Log.d("M05_DEBUG", "saveNote enter: noteId=" + noteId + ", exists=" + exists);
+
+        // 必须在 getWorkingText() 之前查询；此时数据库里仍然是上一次保存的内容。
+        String oldContent = exists ? HistoryUtils.getDbContent(this, noteId) : "";
+        Log.d("M05_DEBUG", "old content length=" + oldContent.length());
+
         getWorkingText();
+        String newContent = mWorkingNote.getContent();
+        if (newContent == null) {
+            newContent = "";
+        }
+        Log.d("M05_DEBUG", "new content length=" + newContent.length()
+                + ", same=" + TextUtils.equals(oldContent, newContent));
+
+        final boolean shouldSaveHistory = exists && !TextUtils.isEmpty(oldContent)
+                && !TextUtils.equals(oldContent, newContent);
+
         boolean saved = mWorkingNote.saveNote();
+        if (saved && shouldSaveHistory) {
+            HistoryUtils.saveHistory(this, noteId, oldContent);
+            Log.d("M05_DEBUG", "history saved for noteId=" + noteId);
+        }
         if (saved) {
-            /**
-             * There are two modes from List view to edit view, open one note,
-             * create/edit a node. Opening node requires to the original
-             * position in the list when back from edit view, while creating a
-             * new node requires to the top of the list. This code
-             * {@link #RESULT_OK} is used to identify the create/edit state
-             */
             setResult(RESULT_OK);
         }
+        Log.d("M05_DEBUG", "saveNote result=" + saved);
         return saved;
     }
 
+    private void showHistoryDialog() {
+        if (!mWorkingNote.existInDatabase()) {
+            Toast.makeText(this, "请先保存便签内容", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        final List<String> items = new ArrayList<String>();
+        final List<String> contents = new ArrayList<String>();
+        Cursor cursor = null;
+        try {
+            cursor = HistoryUtils.getHistoryCursor(this, mWorkingNote.getNoteId());
+            while (cursor != null && cursor.moveToNext()) {
+                long time = cursor.getLong(cursor.getColumnIndexOrThrow("modified_date"));
+                String content = cursor.getString(cursor.getColumnIndexOrThrow("content"));
+                if (content == null) {
+                    content = "";
+                }
+
+                String dateStr = android.text.format.DateFormat.format("MM-dd HH:mm", time).toString();
+                String preview = content.replace('\n', ' ').trim();
+                if (preview.length() > 24) {
+                    preview = preview.substring(0, 24) + "…";
+                }
+                items.add("版本时间: " + dateStr + (preview.isEmpty() ? "" : "\n" + preview));
+                contents.add(content);
+            }
+        } finally {
+            if (cursor != null) {
+                cursor.close();
+            }
+        }
+
+        if (items.isEmpty()) {
+            Toast.makeText(this, "暂无历史版本", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        new AlertDialog.Builder(this)
+                .setTitle("历史版本")
+                .setItems(items.toArray(new String[items.size()]),
+                        new DialogInterface.OnClickListener() {
+                            @Override
+                            public void onClick(DialogInterface dialog, int which) {
+                                String restored = contents.get(which);
+
+                                // 清单模式和普通模式的渲染入口不同，恢复时要分别处理。
+                                if (mWorkingNote.getCheckListMode() == TextNote.MODE_CHECK_LIST) {
+                                    mWorkingNote.setWorkingText(restored);
+                                    switchToListMode(restored);
+                                } else {
+                                    mNoteEditor.setText(restored);
+                                    mNoteEditor.setSelection(restored.length());
+                                    mNoteEditor.requestFocus();
+                                }
+
+                                saveNote();
+                                Toast.makeText(NoteEditActivity.this,
+                                        "已恢复该版本并保存", Toast.LENGTH_SHORT).show();
+                            }
+                        })
+                .setNegativeButton("取消", null)
+                .show();
+    }
     /**
      * 把当前便签以快捷方式的形式发送到桌面：构造一个指向本页的 ACTION_VIEW Intent（携带便签
      * id）作为快捷方式的目标，名称取正文的前 10 个字，再通过 INSTALL_SHORTCUT 广播通知桌面

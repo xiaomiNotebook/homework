@@ -27,6 +27,7 @@ import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.net.Uri;
 import android.database.Cursor;
 import android.os.AsyncTask;
 import android.os.Bundle;
@@ -55,6 +56,7 @@ import android.widget.AdapterView.OnItemClickListener;
 import android.widget.AdapterView.OnItemLongClickListener;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.LinearLayout;
 import android.widget.ListView;
 import android.widget.PopupMenu;
 import android.widget.TextView;
@@ -67,7 +69,11 @@ import net.micode.notes.gtask.remote.GTaskSyncService;
 import net.micode.notes.model.WorkingNote;
 import net.micode.notes.tool.BackupUtils;
 import net.micode.notes.tool.DataUtils;
+import net.micode.notes.tool.MarkdownExporter;
+import net.micode.notes.tool.NoteTemplate;
+import net.micode.notes.tool.NoteTextImporter;
 import net.micode.notes.tool.ResourceParser;
+import net.micode.notes.tool.TemplateStore;
 import net.micode.notes.ui.NotesListAdapter.AppWidgetAttribute;
 import net.micode.notes.widget.NoteWidgetProvider_2x;
 import net.micode.notes.widget.NoteWidgetProvider_4x;
@@ -92,7 +98,7 @@ public class NotesListActivity extends Activity implements OnClickListener, OnIt
     private static final String PREFERENCE_ADD_INTRODUCTION = "net.micode.notes.introduction";
 
     private enum ListEditState {
-        NOTE_LIST, SUB_FOLDER, CALL_RECORD_FOLDER
+        NOTE_LIST, SUB_FOLDER, CALL_RECORD_FOLDER, TRASH_FOLDER
     };
 
     private ListEditState mState;
@@ -111,6 +117,8 @@ public class NotesListActivity extends Activity implements OnClickListener, OnIt
 
     private int mDispatchY;
 
+    private boolean mFinishActionModeAfterQuery;
+
     private TextView mTitleBar;
 
     private long mCurrentFolderId;
@@ -127,6 +135,9 @@ public class NotesListActivity extends Activity implements OnClickListener, OnIt
 
     private static final String NORMAL_SELECTION = NoteColumns.PARENT_ID + "=?";
 
+    private static final String TRASH_SELECTION = NORMAL_SELECTION + " AND "
+            + NoteColumns.TYPE + "=" + Notes.TYPE_NOTE;
+
     private static final String ROOT_FOLDER_SELECTION = "(" + NoteColumns.TYPE + "<>"
             + Notes.TYPE_SYSTEM + " AND " + NoteColumns.PARENT_ID + "=?)" + " OR ("
             + NoteColumns.ID + "=" + Notes.ID_CALL_RECORD_FOLDER + " AND "
@@ -134,6 +145,8 @@ public class NotesListActivity extends Activity implements OnClickListener, OnIt
 
     private final static int REQUEST_CODE_OPEN_NODE = 102;
     private final static int REQUEST_CODE_NEW_NODE  = 103;
+    /** M5：选择要导入的 UTF-8 纯文本文件。 */
+    private final static int REQUEST_CODE_IMPORT_TEXT = 104;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -160,6 +173,11 @@ public class NotesListActivity extends Activity implements OnClickListener, OnIt
         if (resultCode == RESULT_OK
                 && (requestCode == REQUEST_CODE_OPEN_NODE || requestCode == REQUEST_CODE_NEW_NODE)) {
             mNotesListAdapter.changeCursor(null);
+        } else if (requestCode == REQUEST_CODE_IMPORT_TEXT) {
+            // M5：文件选择器返回。RESULT_CANCELED 表示用户取消，无需任何副作用。
+            if (resultCode == RESULT_OK && data != null && data.getData() != null) {
+                importTextFromUri(data.getData());
+            }
         } else {
             super.onActivityResult(requestCode, resultCode, data);
         }
@@ -214,7 +232,25 @@ public class NotesListActivity extends Activity implements OnClickListener, OnIt
     @Override
     protected void onStart() {
         super.onStart();
-        startAsyncNotesListQuery();
+        // 在后台补记旧版回收站时间并物理清理到期便签，完成后再查询，避免过期项闪现。
+        new AsyncTask<Void, Void, HashSet<AppWidgetAttribute>>() {
+            @Override
+            protected HashSet<AppWidgetAttribute> doInBackground(Void... unused) {
+                HashSet<AppWidgetAttribute> widgets = DataUtils.getFolderNoteWidget(
+                        mContentResolver, Notes.ID_TRASH_FOLER);
+                DataUtils.deleteExpiredNotes(mContentResolver, System.currentTimeMillis(),
+                        DataUtils.getTrashRetentionDays(NotesListActivity.this));
+                return widgets;
+            }
+
+            @Override
+            protected void onPostExecute(HashSet<AppWidgetAttribute> widgets) {
+                updateWidgets(widgets);
+                if (!isFinishing()) {
+                    startAsyncNotesListQuery();
+                }
+            }
+        }.execute();
     }
 
     private void initResources() {
@@ -248,14 +284,31 @@ public class NotesListActivity extends Activity implements OnClickListener, OnIt
             getMenuInflater().inflate(R.menu.note_list_options, menu);
             menu.findItem(R.id.delete).setOnMenuItemClickListener(this);
             mMoveMenu = menu.findItem(R.id.move);
-            if (mFocusNoteDataItem.getParentId() == Notes.ID_CALL_RECORD_FOLDER
-                    || DataUtils.getUserFolderCount(mContentResolver) == 0) {
+            MenuItem restoreMenu = menu.findItem(R.id.restore);
+            MenuItem emptyTrashMenu = menu.findItem(R.id.empty_trash);
+
+            if (mState == ListEditState.TRASH_FOLDER) {
+                // 回收站：隐藏"移动到文件夹"，显示"恢复"与"清空回收站"
                 mMoveMenu.setVisible(false);
+                restoreMenu.setVisible(true);
+                restoreMenu.setOnMenuItemClickListener(this);
+                emptyTrashMenu.setVisible(true);
+                emptyTrashMenu.setOnMenuItemClickListener(this);
+                menu.findItem(R.id.delete).setTitle(R.string.menu_delete_permanent);
             } else {
-                mMoveMenu.setVisible(true);
-                mMoveMenu.setOnMenuItemClickListener(this);
+                // 普通列表：隐藏"恢复"与"清空回收站"，"移动到文件夹"按原逻辑显示
+                restoreMenu.setVisible(false);
+                emptyTrashMenu.setVisible(false);
+                if (mFocusNoteDataItem.getParentId() == Notes.ID_CALL_RECORD_FOLDER
+                        || DataUtils.getUserFolderCount(mContentResolver) == 0) {
+                    mMoveMenu.setVisible(false);
+                } else {
+                    mMoveMenu.setVisible(true);
+                    mMoveMenu.setOnMenuItemClickListener(this);
+                }
             }
             mActionMode = mode;
+            setSplitActionBarVisibility(View.VISIBLE);
             mNotesListAdapter.setChoiceMode(true);
             mNotesListView.setLongClickable(false);
             mAddNewNote.setVisibility(View.GONE);
@@ -300,18 +353,24 @@ public class NotesListActivity extends Activity implements OnClickListener, OnIt
         }
 
         public boolean onActionItemClicked(ActionMode mode, MenuItem item) {
-            // TODO Auto-generated method stub
-            return false;
+            return handleActionItemClicked(item);
         }
 
         public void onDestroyActionMode(ActionMode mode) {
             mNotesListAdapter.setChoiceMode(false);
             mNotesListView.setLongClickable(true);
-            mAddNewNote.setVisibility(View.VISIBLE);
+            mAddNewNote.setVisibility(mState == ListEditState.TRASH_FOLDER
+                    || mState == ListEditState.CALL_RECORD_FOLDER ? View.GONE : View.VISIBLE);
+            mActionMode = null;
+            setSplitActionBarVisibility(View.GONE);
+            invalidateOptionsMenu();
+            mNotesListView.requestLayout();
         }
 
         public void finishActionMode() {
-            mActionMode.finish();
+            if (mActionMode != null) {
+                mActionMode.finish();
+            }
         }
 
         public void onItemCheckedStateChanged(ActionMode mode, int position, long id,
@@ -321,7 +380,12 @@ public class NotesListActivity extends Activity implements OnClickListener, OnIt
         }
 
         public boolean onMenuItemClick(MenuItem item) {
-            if (mNotesListAdapter.getSelectedCount() == 0) {
+            return handleActionItemClicked(item);
+        }
+
+        private boolean handleActionItemClicked(MenuItem item) {
+            if (mNotesListAdapter.getSelectedCount() == 0
+                    && item.getItemId() != R.id.empty_trash) {
                 Toast.makeText(NotesListActivity.this, getString(R.string.menu_select_none),
                         Toast.LENGTH_SHORT).show();
                 return true;
@@ -332,8 +396,12 @@ public class NotesListActivity extends Activity implements OnClickListener, OnIt
                     AlertDialog.Builder builder = new AlertDialog.Builder(NotesListActivity.this);
                     builder.setTitle(getString(R.string.alert_title_delete));
                     builder.setIcon(android.R.drawable.ic_dialog_alert);
-                    builder.setMessage(getString(R.string.alert_message_delete_notes,
-                                             mNotesListAdapter.getSelectedCount()));
+                    if (mState == ListEditState.TRASH_FOLDER) {
+                        builder.setMessage(getString(R.string.alert_message_permanent_delete));
+                    } else {
+                        builder.setMessage(getString(R.string.alert_message_delete_notes,
+                                                 mNotesListAdapter.getSelectedCount()));
+                    }
                     builder.setPositiveButton(android.R.string.ok,
                                              new DialogInterface.OnClickListener() {
                                                  public void onClick(DialogInterface dialog,
@@ -346,6 +414,15 @@ public class NotesListActivity extends Activity implements OnClickListener, OnIt
                     break;
                 case R.id.move:
                     startQueryDestinationFolders();
+                    break;
+                case R.id.export_md_selected:
+                    exportSelectedToMarkdown(mNotesListAdapter.getSelectedItemIds());
+                    break;
+                case R.id.restore:
+                    batchRestore();
+                    break;
+                case R.id.empty_trash:
+                    showEmptyTrashConfirm();
                     break;
                 default:
                     return false;
@@ -416,13 +493,26 @@ public class NotesListActivity extends Activity implements OnClickListener, OnIt
 
     };
 
+    private void setSplitActionBarVisibility(int visibility) {
+        int splitActionBarId = android.content.res.Resources.getSystem()
+                .getIdentifier("split_action_bar", "id", "android");
+        if (splitActionBarId != 0) {
+            View splitActionBar = findViewById(splitActionBarId);
+            if (splitActionBar != null) {
+                splitActionBar.setVisibility(visibility);
+            }
+        }
+    }
+
     private void startAsyncNotesListQuery() {
-        String selection = (mCurrentFolderId == Notes.ID_ROOT_FOLDER) ? ROOT_FOLDER_SELECTION
-                : NORMAL_SELECTION;
+        String selection = mCurrentFolderId == Notes.ID_TRASH_FOLER ? TRASH_SELECTION
+                : (mCurrentFolderId == Notes.ID_ROOT_FOLDER ? ROOT_FOLDER_SELECTION
+                        : NORMAL_SELECTION);
         mBackgroundQueryHandler.startQuery(FOLDER_NOTE_LIST_QUERY_TOKEN, null,
                 Notes.CONTENT_NOTE_URI, NoteItemData.PROJECTION, selection, new String[] {
                     String.valueOf(mCurrentFolderId)
-                }, NoteColumns.TYPE + " DESC," + NoteColumns.MODIFIED_DATE + " DESC");
+                }, NoteColumns.TYPE + " DESC," + NoteColumns.PINNED + " DESC,"
+                        + NoteColumns.PRIORITY + " DESC," + NoteColumns.MODIFIED_DATE + " DESC");
     }
 
     private final class BackgroundQueryHandler extends AsyncQueryHandler {
@@ -435,6 +525,10 @@ public class NotesListActivity extends Activity implements OnClickListener, OnIt
             switch (token) {
                 case FOLDER_NOTE_LIST_QUERY_TOKEN:
                     mNotesListAdapter.changeCursor(cursor);
+                    if (mFinishActionModeAfterQuery) {
+                        mFinishActionModeAfterQuery = false;
+                        mModeCallBack.finishActionMode();
+                    }
                     break;
                 case FOLDER_LIST_QUERY_TOKEN:
                     if (cursor != null && cursor.getCount() > 0) {
@@ -481,19 +575,17 @@ public class NotesListActivity extends Activity implements OnClickListener, OnIt
         new AsyncTask<Void, Void, HashSet<AppWidgetAttribute>>() {
             protected HashSet<AppWidgetAttribute> doInBackground(Void... unused) {
                 HashSet<AppWidgetAttribute> widgets = mNotesListAdapter.getSelectedWidget();
-                if (!isSyncMode()) {
-                    // if not synced, delete notes directly
-                    if (DataUtils.batchDeleteNotes(mContentResolver, mNotesListAdapter
+                if (mState == ListEditState.TRASH_FOLDER) {
+                    // 回收站中执行"删除"即永久删除(不可恢复)
+                    if (!DataUtils.permanentDelete(mContentResolver, mNotesListAdapter
                             .getSelectedItemIds())) {
-                    } else {
-                        Log.e(TAG, "Delete notes error, should not happens");
+                        Log.e(TAG, "Permanent delete notes error, should not happens");
                     }
                 } else {
-                    // in sync mode, we'll move the deleted note into the trash
-                    // folder
-                    if (!DataUtils.batchMoveToFolder(mContentResolver, mNotesListAdapter
-                            .getSelectedItemIds(), Notes.ID_TRASH_FOLER)) {
-                        Log.e(TAG, "Move notes to trash folder error, should not happens");
+                    // M01：无论是否同步模式，删除均进入回收站(软删除)
+                    if (!DataUtils.moveToTrash(mContentResolver, mNotesListAdapter
+                            .getSelectedItemIds())) {
+                        Log.e(TAG, "Move notes to trash error, should not happens");
                     }
                 }
                 return widgets;
@@ -501,17 +593,66 @@ public class NotesListActivity extends Activity implements OnClickListener, OnIt
 
             @Override
             protected void onPostExecute(HashSet<AppWidgetAttribute> widgets) {
-                if (widgets != null) {
-                    for (AppWidgetAttribute widget : widgets) {
-                        if (widget.widgetId != AppWidgetManager.INVALID_APPWIDGET_ID
-                                && widget.widgetType != Notes.TYPE_WIDGET_INVALIDE) {
-                            updateWidget(widget.widgetId, widget.widgetType);
-                        }
-                    }
-                }
-                mModeCallBack.finishActionMode();
+                updateWidgets(widgets);
+                mFinishActionModeAfterQuery = true;
+                startAsyncNotesListQuery();
             }
         }.execute();
+    }
+
+    // 从回收站批量恢复选中的便签
+    private void batchRestore() {
+        new AsyncTask<Void, Void, HashSet<AppWidgetAttribute>>() {
+            @Override
+            protected HashSet<AppWidgetAttribute> doInBackground(Void... unused) {
+                HashSet<AppWidgetAttribute> widgets = mNotesListAdapter.getSelectedWidget();
+                if (!DataUtils.restoreFromTrash(mContentResolver,
+                        mNotesListAdapter.getSelectedItemIds())) {
+                    Log.e(TAG, "Restore notes error");
+                }
+                return widgets;
+            }
+
+            @Override
+            protected void onPostExecute(HashSet<AppWidgetAttribute> widgets) {
+                updateWidgets(widgets);
+                mFinishActionModeAfterQuery = true;
+                startAsyncNotesListQuery();
+            }
+        }.execute();
+    }
+
+    // 清空回收站：弹出二次确认后物理删除回收站中全部便签
+    private void showEmptyTrashConfirm() {
+        AlertDialog.Builder builder = new AlertDialog.Builder(NotesListActivity.this);
+        builder.setTitle(getString(R.string.menu_empty_trash));
+        builder.setIcon(android.R.drawable.ic_dialog_alert);
+        builder.setMessage(getString(R.string.alert_message_empty_trash));
+        builder.setPositiveButton(android.R.string.ok,
+                new DialogInterface.OnClickListener() {
+                    public void onClick(DialogInterface dialog, int which) {
+                        new AsyncTask<Void, Void, HashSet<AppWidgetAttribute>>() {
+                            @Override
+                            protected HashSet<AppWidgetAttribute> doInBackground(Void... unused) {
+                                HashSet<AppWidgetAttribute> widgets = DataUtils.getFolderNoteWidget(
+                                        mContentResolver, Notes.ID_TRASH_FOLER);
+                                if (!DataUtils.emptyTrash(mContentResolver)) {
+                                    Log.e(TAG, "Empty trash error");
+                                }
+                                return widgets;
+                            }
+
+                            @Override
+                            protected void onPostExecute(HashSet<AppWidgetAttribute> widgets) {
+                                updateWidgets(widgets);
+                                mModeCallBack.finishActionMode();
+                                startAsyncNotesListQuery();
+                            }
+                        }.execute();
+                    }
+                });
+        builder.setNegativeButton(android.R.string.cancel, null);
+        builder.show();
     }
 
     private void deleteFolder(long folderId) {
@@ -525,18 +666,33 @@ public class NotesListActivity extends Activity implements OnClickListener, OnIt
         HashSet<AppWidgetAttribute> widgets = DataUtils.getFolderNoteWidget(mContentResolver,
                 folderId);
         if (!isSyncMode()) {
-            // if not synced, delete folder directly
+            // 文件夹删除不属于 M01 的可恢复范围，保留原项目行为。
             DataUtils.batchDeleteNotes(mContentResolver, ids);
         } else {
-            // in sync mode, we'll move the deleted folder into the trash folder
             DataUtils.batchMoveToFolder(mContentResolver, ids, Notes.ID_TRASH_FOLER);
         }
-        if (widgets != null) {
-            for (AppWidgetAttribute widget : widgets) {
-                if (widget.widgetId != AppWidgetManager.INVALID_APPWIDGET_ID
-                        && widget.widgetType != Notes.TYPE_WIDGET_INVALIDE) {
-                    updateWidget(widget.widgetId, widget.widgetType);
-                }
+        updateWidgets(widgets);
+        startAsyncNotesListQuery();
+    }
+
+    private void openTrash() {
+        mCurrentFolderId = Notes.ID_TRASH_FOLER;
+        mState = ListEditState.TRASH_FOLDER;
+        mAddNewNote.setVisibility(View.GONE);
+        mTitleBar.setText(R.string.menu_trash);
+        mTitleBar.setVisibility(View.VISIBLE);
+        startAsyncNotesListQuery();
+    }
+
+    private void updateWidgets(HashSet<AppWidgetAttribute> widgets) {
+        if (widgets == null) {
+            return;
+        }
+        for (AppWidgetAttribute widget : widgets) {
+            if (widget.widgetId != AppWidgetManager.INVALID_APPWIDGET_ID
+                    && (widget.widgetType == Notes.TYPE_WIDGET_2X
+                            || widget.widgetType == Notes.TYPE_WIDGET_4X)) {
+                updateWidget(widget.widgetId, widget.widgetType);
             }
         }
     }
@@ -554,12 +710,13 @@ public class NotesListActivity extends Activity implements OnClickListener, OnIt
         if (data.getId() == Notes.ID_CALL_RECORD_FOLDER) {
             mState = ListEditState.CALL_RECORD_FOLDER;
             mAddNewNote.setVisibility(View.GONE);
+            mTitleBar.setText(R.string.call_record_folder_name);
+        } else if (data.getId() == Notes.ID_TRASH_FOLER) {
+            mState = ListEditState.TRASH_FOLDER;
+            mAddNewNote.setVisibility(View.GONE);
+            mTitleBar.setText(R.string.menu_trash);
         } else {
             mState = ListEditState.SUB_FOLDER;
-        }
-        if (data.getId() == Notes.ID_CALL_RECORD_FOLDER) {
-            mTitleBar.setText(R.string.call_record_folder_name);
-        } else {
             mTitleBar.setText(data.getSnippet());
         }
         mTitleBar.setVisibility(View.VISIBLE);
@@ -688,6 +845,13 @@ public class NotesListActivity extends Activity implements OnClickListener, OnIt
                 mTitleBar.setVisibility(View.GONE);
                 startAsyncNotesListQuery();
                 break;
+            case TRASH_FOLDER:
+                mCurrentFolderId = Notes.ID_ROOT_FOLDER;
+                mState = ListEditState.NOTE_LIST;
+                mAddNewNote.setVisibility(View.VISIBLE);
+                mTitleBar.setVisibility(View.GONE);
+                startAsyncNotesListQuery();
+                break;
             case NOTE_LIST:
                 super.onBackPressed();
                 break;
@@ -780,6 +944,8 @@ public class NotesListActivity extends Activity implements OnClickListener, OnIt
             getMenuInflater().inflate(R.menu.sub_folder, menu);
         } else if (mState == ListEditState.CALL_RECORD_FOLDER) {
             getMenuInflater().inflate(R.menu.call_record_folder, menu);
+        } else if (mState == ListEditState.TRASH_FOLDER) {
+            getMenuInflater().inflate(R.menu.trash_folder, menu);
         } else {
             Log.e(TAG, "Wrong state:" + mState);
         }
@@ -793,8 +959,28 @@ public class NotesListActivity extends Activity implements OnClickListener, OnIt
                 showCreateOrModifyFolderDialog(true);
                 break;
             }
+            case R.id.empty_trash: {
+                showEmptyTrashConfirm();
+                break;
+            }
+            case R.id.menu_trash: {
+                openTrash();
+                break;
+            }
             case R.id.menu_export_text: {
                 exportNoteToText();
+                break;
+            }
+            case R.id.menu_import_text: {
+                startImportTextPicker();
+                break;
+            }
+            case R.id.menu_template: {
+                showTemplateCenter();
+                break;
+            }
+            case R.id.menu_export_md: {
+                exportAllToMarkdown();
                 break;
             }
             case R.id.menu_sync: {
@@ -879,6 +1065,356 @@ public class NotesListActivity extends Activity implements OnClickListener, OnIt
         }.execute();
     }
 
+    /**
+     * M5：弹出系统文件选择器，只接受文本类型。选中后在 {@link #onActivityResult} 处理。
+     */
+    private void startImportTextPicker() {
+        Intent intent = new Intent(Intent.ACTION_GET_CONTENT);
+        intent.setType("text/*");
+        intent.addCategory(Intent.CATEGORY_OPENABLE);
+        if (intent.resolveActivity(getPackageManager()) != null) {
+            startActivityForResult(intent, REQUEST_CODE_IMPORT_TEXT);
+        } else {
+            Toast.makeText(this, getString(R.string.error_import_io), Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    /**
+     * M5：在后台线程读取所选文件、按 UTF-8 解码并落库为当前文件夹下的新便签。
+     * UI 提示在主线程回调中弹出。
+     */
+    private void importTextFromUri(final Uri uri) {
+        new AsyncTask<Uri, Void, NoteTextImporter.Result>() {
+            @Override
+            protected NoteTextImporter.Result doInBackground(Uri... params) {
+                InputStream in = null;
+                try {
+                    in = getContentResolver().openInputStream(params[0]);
+                    return NoteTextImporter.readUtf8Text(in);
+                } catch (IOException e) {
+                    Log.e(TAG, "Open selected text file error", e);
+                    return new NoteTextImporter.Result(NoteTextImporter.RESULT_IO_ERROR, null);
+                } finally {
+                    if (in != null) {
+                        try {
+                            in.close();
+                        } catch (IOException e) {
+                            // ignore
+                        }
+                    }
+                }
+            }
+
+            @Override
+            protected void onPostExecute(NoteTextImporter.Result result) {
+                switch (result.result) {
+                    case NoteTextImporter.RESULT_SUCCESS: {
+                        // 复用与"首次启动导入介绍文本"相同的落库路径
+                        WorkingNote note = WorkingNote.createEmptyNote(NotesListActivity.this,
+                                mCurrentFolderId, AppWidgetManager.INVALID_APPWIDGET_ID,
+                                Notes.TYPE_WIDGET_INVALIDE, ResourceParser.RED);
+                        note.setWorkingText(result.text);
+                        if (note.saveNote()) {
+                            Toast.makeText(NotesListActivity.this,
+                                    getString(R.string.success_import_text),
+                                    Toast.LENGTH_SHORT).show();
+                            // 新建成功后刷新列表，让导入的便签立即出现
+                            mNotesListAdapter.changeCursor(null);
+                            startAsyncNotesListQuery();
+                        } else {
+                            Toast.makeText(NotesListActivity.this,
+                                    getString(R.string.error_import_io),
+                                    Toast.LENGTH_SHORT).show();
+                        }
+                        break;
+                    }
+                    case NoteTextImporter.RESULT_EMPTY:
+                        Toast.makeText(NotesListActivity.this,
+                                getString(R.string.error_import_empty), Toast.LENGTH_SHORT).show();
+                        break;
+                    case NoteTextImporter.RESULT_INVALID_UTF8:
+                        Toast.makeText(NotesListActivity.this,
+                                getString(R.string.error_import_invalid_utf8), Toast.LENGTH_SHORT)
+                                .show();
+                        break;
+                    case NoteTextImporter.RESULT_TOO_LARGE:
+                        Toast.makeText(NotesListActivity.this,
+                                getString(R.string.error_import_too_large), Toast.LENGTH_SHORT)
+                                .show();
+                        break;
+                    default:
+                        Toast.makeText(NotesListActivity.this,
+                                getString(R.string.error_import_io), Toast.LENGTH_SHORT).show();
+                        break;
+                }
+            }
+        }.execute(uri);
+    }
+
+    /**
+     * M07：模板中心。弹出模板列表，点击即用模板生成新便签；
+     * 列表末尾提供"+ 新建自定义模板"入口；长按可删除自定义模板。
+     */
+    private void showTemplateCenter() {
+        final TemplateStore store = getTemplateStore();
+        java.util.List<NoteTemplate> templates = store.getAll();
+        final java.util.List<String> names = new java.util.ArrayList<String>();
+        for (NoteTemplate t : templates) {
+            names.add(t.name + (t.builtIn ? "" : "  (自定义)"));
+        }
+        names.add(getString(R.string.template_new_custom));
+
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.template_title_choose)
+                .setItems(names.toArray(new String[0]), new DialogInterface.OnClickListener() {
+                    public void onClick(DialogInterface dialog, int which) {
+                        if (which == names.size() - 1) {
+                            // 最后一项：新建自定义模板
+                            showCustomTemplateEditor(null);
+                        } else {
+                            // 选中某个内置/已有自定义模板，生成新便签
+                            NoteTemplate t = store.getAll().get(which);
+                            createNoteFromTemplate(t);
+                        }
+                    }
+                })
+                .show();
+    }
+
+    /** 从 SharedPreferences 恢复自定义模板（内置模板由 TemplateStore 自带）。 */
+    private TemplateStore getTemplateStore() {
+        TemplateStore store = new TemplateStore();
+        android.content.SharedPreferences sp =
+                android.preference.PreferenceManager.getDefaultSharedPreferences(this);
+        store.loadCustom(sp.getString("m07_custom_templates", ""));
+        return store;
+    }
+
+    private void saveCustomTemplates(TemplateStore store) {
+        android.content.SharedPreferences sp =
+                android.preference.PreferenceManager.getDefaultSharedPreferences(this);
+        sp.edit().putString("m07_custom_templates", store.serializeCustom()).commit();
+    }
+
+    /** 用模板内容在当前文件夹下创建一条新便签（与导入文本同一落库路径）。 */
+    private void createNoteFromTemplate(NoteTemplate t) {
+        WorkingNote note = WorkingNote.createEmptyNote(this, mCurrentFolderId,
+                AppWidgetManager.INVALID_APPWIDGET_ID, Notes.TYPE_WIDGET_INVALIDE,
+                ResourceParser.RED);
+        note.setWorkingText(t.body);
+        if (note.saveNote()) {
+            Toast.makeText(this, getString(R.string.success_import_text), Toast.LENGTH_SHORT)
+                    .show();
+            mNotesListAdapter.changeCursor(null);
+            startAsyncNotesListQuery();
+        }
+    }
+
+    /**
+     * M07：自定义模板编辑器（新建或编辑）。
+     *
+     * @param existing 为 null 表示新建；否则编辑该自定义模板
+     */
+    private void showCustomTemplateEditor(final NoteTemplate existing) {
+        LinearLayout container = new LinearLayout(this);
+        container.setOrientation(LinearLayout.VERTICAL);
+        int pad = (int) (16 * getResources().getDisplayMetrics().density);
+        container.setPadding(pad, pad, pad, pad);
+
+        final EditText nameInput = new EditText(this);
+        nameInput.setHint(R.string.template_name_hint);
+        if (existing != null) {
+            nameInput.setText(existing.name);
+        }
+        final EditText bodyInput = new EditText(this);
+        bodyInput.setHint(R.string.template_body_hint);
+        bodyInput.setGravity(android.view.Gravity.TOP);
+        bodyInput.setMinLines(5);
+        if (existing != null) {
+            bodyInput.setText(existing.body);
+        }
+        container.addView(nameInput);
+        container.addView(bodyInput);
+
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        if (existing == null) {
+            builder.setTitle(R.string.template_new_custom);
+        } else {
+            builder.setTitle(existing.name);
+        }
+        builder.setView(container);
+        builder.setPositiveButton(R.string.template_save, new DialogInterface.OnClickListener() {
+            public void onClick(DialogInterface dialog, int which) {
+                String name = nameInput.getText().toString().trim();
+                String body = bodyInput.getText().toString();
+                if (name.length() == 0) {
+                    return;
+                }
+                TemplateStore store = getTemplateStore();
+                if (!store.saveCustom(name, body)) {
+                    // 内置模板同名，只读，不允许覆盖
+                    Toast.makeText(NotesListActivity.this, R.string.template_builtin_readonly,
+                            Toast.LENGTH_SHORT).show();
+                    return;
+                }
+                saveCustomTemplates(store);
+            }
+        });
+        builder.setNegativeButton(android.R.string.cancel, null);
+        if (existing != null && !existing.builtIn) {
+            builder.setNeutralButton(R.string.template_delete, new DialogInterface.OnClickListener() {
+                public void onClick(DialogInterface dialog, int which) {
+                    TemplateStore store = getTemplateStore();
+                    store.delete(existing.name);
+                    saveCustomTemplates(store);
+                }
+            });
+        }
+        builder.show();
+    }
+
+    /**
+     * M08：把当前便签库批量导出为单个 Markdown 文件（写到外部存储）。
+     * 读取所有普通便签正文，用 {@link MarkdownExporter} 格式化后写文件。
+     */
+    private void exportAllToMarkdown() {
+        new AsyncTask<Void, Void, String>() {
+            @Override
+            protected String doInBackground(Void... unused) {
+                if (!android.os.Environment.MEDIA_MOUNTED.equals(
+                        android.os.Environment.getExternalStorageState())) {
+                    return null;
+                }
+                java.util.List<String[]> entries = new java.util.ArrayList<String[]>();
+                Cursor c = getContentResolver().query(Notes.CONTENT_NOTE_URI,
+                        new String[] {
+                                NoteColumns.ID, NoteColumns.SNIPPET, NoteColumns.TYPE
+                        }, NoteColumns.TYPE + "=?",
+                        new String[] {
+                                String.valueOf(Notes.TYPE_NOTE)
+                        }, null);
+                if (c != null) {
+                    while (c.moveToNext()) {
+                        long id = c.getLong(0);
+                        String snippet = c.getString(1);
+                        try {
+                            WorkingNote wn = WorkingNote.load(NotesListActivity.this, id);
+                            String content = wn.getContent();
+                            entries.add(new String[] {
+                                    snippet, content
+                            });
+                        } catch (Exception e) {
+                            // 单条读取失败跳过，不影响其它便签
+                        }
+                    }
+                    c.close();
+                }
+                String md = MarkdownExporter.toBatchMarkdown(entries);
+                // 写到 SD 卡
+                try {
+                    java.io.File dir = new java.io.File(
+                            android.os.Environment.getExternalStorageDirectory(),
+                            getString(R.string.file_path));
+                    if (!dir.exists()) {
+                        dir.mkdir();
+                    }
+                    String fname = "notes_" + android.text.format.DateFormat.format(
+                            "yyyyMMdd_HHmmss", System.currentTimeMillis()) + ".md";
+                    java.io.File out = new java.io.File(dir, fname);
+                    java.io.FileOutputStream fos = new java.io.FileOutputStream(out);
+                    fos.write(md.getBytes("UTF-8"));
+                    fos.close();
+                    return out.getAbsolutePath();
+                } catch (java.io.IOException e) {
+                    return null;
+                }
+            }
+
+            @Override
+            protected void onPostExecute(String path) {
+                if (path != null) {
+                    Toast.makeText(NotesListActivity.this,
+                            getString(R.string.format_exported_md_location, path),
+                            Toast.LENGTH_LONG).show();
+                } else {
+                    Toast.makeText(NotesListActivity.this, R.string.error_export_md,
+                            Toast.LENGTH_SHORT).show();
+                }
+            }
+        }.execute();
+    }
+
+    /**
+     * M08：导出选中的便签为 Markdown。选中 1 条即单条导出，多条即批量导出。
+     * 文件名带精确到秒的时间戳，天然避免重名覆盖。
+     */
+    private void exportSelectedToMarkdown(final java.util.HashSet<Long> noteIds) {
+        new AsyncTask<Void, Void, String>() {
+            @Override
+            protected String doInBackground(Void... unused) {
+                if (!android.os.Environment.MEDIA_MOUNTED.equals(
+                        android.os.Environment.getExternalStorageState())) {
+                    return null;
+                }
+                java.util.List<String[]> entries = new java.util.ArrayList<String[]>();
+                for (long id : noteIds) {
+                    try {
+                        WorkingNote wn = WorkingNote.load(NotesListActivity.this, id);
+                        // 标题取正文第一行，避免无 snippet
+                        String content = wn.getContent();
+                        String title = "";
+                        if (content != null) {
+                            int nl = content.indexOf('\n');
+                            title = nl > 0 ? content.substring(0, nl).trim() : content.trim();
+                        }
+                        entries.add(new String[] {
+                                title, content
+                        });
+                    } catch (Exception e) {
+                        // 单条失败跳过
+                    }
+                }
+                String md = MarkdownExporter.toBatchMarkdown(entries);
+                if (md.trim().length() == 0) {
+                    return null;
+                }
+                try {
+                    java.io.File dir = new java.io.File(
+                            android.os.Environment.getExternalStorageDirectory(),
+                            getString(R.string.file_path));
+                    if (!dir.exists()) {
+                        dir.mkdir();
+                    }
+                    // 精确到秒的时间戳 + 选中数量，避免重名
+                    String fname = "notes_"
+                            + android.text.format.DateFormat.format("yyyyMMdd_HHmmss",
+                                    System.currentTimeMillis())
+                            + "_" + noteIds.size() + "条.md";
+                    java.io.File out = new java.io.File(dir, fname);
+                    java.io.FileOutputStream fos = new java.io.FileOutputStream(out);
+                    fos.write(md.getBytes("UTF-8"));
+                    fos.close();
+                    return out.getAbsolutePath();
+                } catch (java.io.IOException e) {
+                    return null;
+                }
+            }
+
+            @Override
+            protected void onPostExecute(String path) {
+                mModeCallBack.finishActionMode();
+                if (path != null) {
+                    Toast.makeText(NotesListActivity.this,
+                            getString(R.string.format_exported_md_location, path),
+                            Toast.LENGTH_LONG).show();
+                } else {
+                    Toast.makeText(NotesListActivity.this, R.string.error_export_md,
+                            Toast.LENGTH_SHORT).show();
+                }
+            }
+        }.execute();
+    }
+
     private boolean isSyncMode() {
         return NotesPreferenceActivity.getSyncAccountName(this).trim().length() > 0;
     }
@@ -916,6 +1452,7 @@ public class NotesListActivity extends Activity implements OnClickListener, OnIt
                         break;
                     case SUB_FOLDER:
                     case CALL_RECORD_FOLDER:
+                    case TRASH_FOLDER:
                         if (item.getType() == Notes.TYPE_NOTE) {
                             openNode(item);
                         } else {
