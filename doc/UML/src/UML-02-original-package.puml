@@ -1,0 +1,70 @@
+@startuml
+!include _uml-style.puml
+title UML-02 原始系统包图\n小米便签 · 官方基线 81a6602
+left to right direction
+
+package "net.micode.notes.ui" as ui {
+  [NotesListActivity\nNoteEditActivity]
+  [NotesListAdapter\nNoteItemData]
+  [提醒 / 设置 / 日期时间组件]
+}
+package "net.micode.notes.model" as model {
+  [WorkingNote]
+  [Note]
+}
+package "net.micode.notes.data" as data {
+  [NotesProvider\nNotesDatabaseHelper]
+  [Notes\nContact]
+}
+package "net.micode.notes.tool" as tool {
+  [DataUtils\nResourceParser]
+  [BackupUtils\nGTaskStringUtils]
+}
+package "net.micode.notes.widget" as widget {
+  [NoteWidgetProvider]
+  [NoteWidgetProvider_2x\nNoteWidgetProvider_4x]
+}
+package "net.micode.notes.gtask.data" as gdata {
+  [Node / Task / TaskList]
+  [SqlNote / SqlData / MetaData]
+}
+package "net.micode.notes.gtask.remote" as gremote {
+  [GTaskSyncService\nGTaskASyncTask]
+  [GTaskManager\nGTaskClient]
+}
+package "net.micode.notes.gtask.exception" as gexception {
+  [NetworkFailureException\nActionFailureException]
+}
+package "Android SDK" as android <<external>> {
+  [Activity / ContentResolver]
+  [SQLite / AlarmManager]
+  [AppWidgetManager / RemoteViews]
+}
+cloud "Google Tasks" as google
+folder "外部存储" as storage
+
+ui --> model : 编辑工作模型
+ui --> data : URI / 数据契约
+ui --> tool : 列表与备份工具
+ui ..> widget : 刷新广播
+ui --> gremote : 启动同步服务
+model --> data : 便签与正文 URI
+model ..> android : ContentResolver
+data --> android : ContentProvider / SQLite
+tool --> data : 数据查询与更新
+tool ..> storage : 文本导出
+widget --> data : 查询绑定便签
+widget --> tool : 背景资源
+widget ..> ui : PendingIntent
+widget ..> android : 小部件 API
+gremote --> gdata : 同步对象转换
+gremote --> data : 本地数据读写
+gremote --> tool : JSON 字段常量
+gremote --> gexception : 失败分类
+gremote ..> ui : 通知与结果页
+gdata --> data : 本地表映射
+gdata --> gexception : 数据操作异常
+gremote --> google : HTTPS / 登录与同步
+
+caption 实线表示主要代码依赖，虚线表示 Android 组件跳转、广播或平台交互
+@enduml
