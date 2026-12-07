@@ -1,0 +1,93 @@
+@startuml
+!include _uml-style.puml
+title UML-14 维护后类图：M09 使用统计与 M10 沉浸阅读
+left to right direction
+
+package "M09 使用统计" {
+  class NoteStatsActivity <<new>> {
+    + onCreate(savedInstanceState)
+    + onResume()
+    + onClick(view)
+    - loadStats()
+    - render(snapshot, rangeDays)
+  }
+  class NoteStatsRepository <<new>> {
+    + load(context) : Snapshot
+  }
+  class "NoteStatsRepository.Snapshot" as Snapshot <<new>> {
+    + notes : List<NoteRecord>
+    + folderCount : int
+    + folderNames : Map<Long, String>
+  }
+  class NoteStatsCalculator <<new>> {
+    + RANGE_DAYS_7 = 7
+    + RANGE_DAYS_30 = 30
+    + {static} summarize(notes, folderCount, now, recentDays) : Summary
+    + {static} buildTrend(notes, days, now) : int[]
+    + {static} buildFolderDistribution(...) : List<FolderSlice>
+  }
+  class StatsBarChartView <<new>> {
+    + setBars(labels, values)
+    # onDraw(canvas)
+  }
+  class NotesProvider <<unchanged>>
+}
+
+package "M10 沉浸阅读" {
+  class NoteReadingActivity <<new>> {
+    + onCreate(savedInstanceState)
+    + onClick(view)
+    - applyPreferences()
+    - loadNoteContent(noteId) : String
+  }
+  class ReadingPreferenceStore <<new>> {
+    + PREFERENCE_NAME = "note_reading_preferences"
+    + getTheme() : int
+    + setTheme(theme)
+    + getFontLevel() : int
+    + setFontLevel(level)
+    + getLineSpacingLevel() : int
+    + setLineSpacingLevel(level)
+  }
+  class ReadingPrefs <<new>> {
+    + FONT_SIZES_SP = {16, 19, 22}
+    + LINE_SPACING_MULTIPLIERS = {1.3, 1.6, 1.9}
+    + CHARACTERS_PER_MINUTE = 300
+    + {static} estimateReadingMinutes(characters) : int
+    + {static} backgroundColor(theme) : int
+    + {static} textColor(theme) : int
+    + {static} fontSizeSp(level) : int
+    + {static} lineSpacingMultiplier(level) : float
+  }
+  class SharedPreferences <<unchanged>>
+}
+
+NoteStatsActivity --> NoteStatsRepository : 后台加载快照
+NoteStatsRepository ..> Snapshot : 组装
+NoteStatsRepository --> NotesProvider : 只读查询\n仅统计非回收站普通便签与文本正文
+NoteStatsActivity ..> NoteStatsCalculator : 汇总 / 趋势 / 文件夹分布
+NoteStatsActivity --> StatsBarChartView : setBars
+
+NoteReadingActivity --> ReadingPreferenceStore : 读取 / 循环切换偏好
+ReadingPreferenceStore --> SharedPreferences : apply() 持久化
+ReadingPreferenceStore ..> ReadingPrefs : 档位归一化
+NoteReadingActivity ..> ReadingPrefs : 颜色 / 字号 / 行距 / 阅读时长
+NoteReadingActivity --> NotesProvider : 按 noteId 只读正文
+
+note bottom of NoteStatsActivity
+  每次 onResume 刷新；支持近 7 天 / 近 30 天。
+  统计排除回收站，字符数只计文本正文。
+end note
+
+note bottom of ReadingPrefs
+  浅色 / 护眼 / 深色三种主题。
+  空文本为 0 分钟；非空文本至少 1 分钟。
+end note
+
+legend right
+  |= 颜色 |= 元素状态 |
+  | <back:#E8F5E9>绿色</back> | 新增类 |
+  | <back:#FFF3E0>橙色</back> | 修改类（本图无） |
+  | <back:#ECEFF1>蓝灰</back> | 未改动平台 / Provider |
+endlegend
+@enduml

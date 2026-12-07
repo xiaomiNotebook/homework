@@ -1,0 +1,83 @@
+@startuml
+!include _uml-style.puml
+title UML-16 维护后顺序图：M03 AI 智能摘要
+
+actor 用户 as user #ECEFF1
+participant "NoteEditActivity\n（修改）" as edit #FFF3E0
+participant "NoteSummaryActivity\n（新增）" as summaryUi #E8F5E9
+participant "AiSettings\n（新增）" as settings #E8F5E9
+participant "SummaryTask\n（新增内部类）" as task #E8F5E9
+participant "AiSummaryController\n（新增）" as controller #E8F5E9
+participant "AiClient\n（新增）" as client #E8F5E9
+participant "AiTransport\nHTTP / Mock（新增）" as transport #E8F5E9
+participant "AI 服务\n（外部）" as service #ECEFF1
+participant "WorkingNote\n（修改）" as working #FFF3E0
+participant "NotesProvider / SQLite\n（未改动）" as provider #ECEFF1
+
+user -> edit : 打开 AI 智能摘要
+edit -> edit : saveNote()；确保正文已保存
+edit -> summaryUi : 启动页面并传 noteId
+summaryUi -> settings : load(context)
+settings --> summaryUi : AiConfig\nassets / 私有目录配置；无有效配置回退 mock
+summaryUi -> provider : loadNoteContent(noteId)
+provider --> summaryUi : 当前正文
+alt 正文为空
+  summaryUi --> user : 显示“便签正文为空”，不发起请求
+else 正文非空
+  summaryUi --> user : 显示正文外发确认对话框
+  alt 用户取消
+    summaryUi --> user : 显示已取消，不发送正文
+  else 用户确认
+    user -> summaryUi : 点击继续
+    summaryUi -> summaryUi : mConfirmed=true；startSummary()
+    summaryUi -> task : new SummaryTask().execute()
+    task -> controller : doInBackground() → summarize(config, content)
+    controller -> controller : SummaryPrompts.buildUserPrompt(content)
+    controller -> client : call(config, AiRequest)
+    alt mock 模式
+      client -> transport : new MockAiTransport().request(config, request)
+      transport --> client : 本地模拟 JSON 响应（不外发）
+    else HTTP 模式
+      client -> transport : new HttpAiTransport().request(config, request)
+      transport -> service : HTTPS POST 提示词与正文
+      service --> transport : 原始 JSON 响应 / 传输错误
+      transport --> client : raw JSON / AiTransportException
+    end
+    client -> client : 归一化错误；extractContent(raw)
+    client --> controller : AiResponse
+    alt 请求失败或响应无效
+      controller --> task : Result.failure(error, detail)
+    else 响应成功
+      controller -> controller : SummaryParser.parse(response.text)
+      controller --> task : Result.success(summary)\n或空结果对应 Result.failure
+    end
+    task -> summaryUi : onPostExecute(result)
+    alt 成功
+      summaryUi -> summaryUi : renderSummary()；启用复制 / 保存 / 重生成
+      summaryUi --> user : 展示摘要、要点与关键词
+    else 失败
+      summaryUi --> user : 按 Error 类型显示错误；操作按钮保持禁用
+    end
+  end
+end
+
+opt 用户点击“另存为新便签”且已有摘要
+  user -> summaryUi : saveAsNewNote()
+  summaryUi -> summaryUi : loadFolderId(mNoteId)
+  summaryUi -> provider : query(noteId 对应的 PARENT_ID)
+  provider --> summaryUi : folderId
+  summaryUi -> working : createEmptyNote(context, folderId, ...)
+  summaryUi -> working : setWorkingText(buildNoteText(mSummary))
+  summaryUi -> working : saveNote()
+  working -> provider : 创建独立 note / data 记录
+  working --> summaryUi : boolean
+  summaryUi --> user : 显示保存成功 / 失败；不修改原便签
+end
+
+legend right
+  |= 颜色 |= 参与者状态 |
+  | <back:#E8F5E9>绿色</back> | 新增 |
+  | <back:#FFF3E0>橙色</back> | 修改 |
+  | <back:#ECEFF1>蓝灰</back> | 未改动 / 外部服务 |
+endlegend
+@enduml

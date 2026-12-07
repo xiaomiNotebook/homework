@@ -1,0 +1,88 @@
+@startuml
+!include _uml-style.puml
+title UML-18 维护后顺序图：M05 历史快照与版本恢复
+
+actor 用户 as user #ECEFF1
+participant "NoteEditActivity\n（修改）" as edit #FFF3E0
+participant "HistoryUtils\n（新增）" as history #E8F5E9
+participant "WorkingNote\n（修改）" as working #FFF3E0
+participant "ContentResolver\n（未改动）" as resolver #ECEFF1
+participant "NotesProvider\n（未改动）" as provider #ECEFF1
+participant "NotesDatabaseHelper\n（修改）" as helper #FFF3E0
+database "note_history\n（v6 新增）" as historyDb #E8F5E9
+
+== 正常编辑保存：先读旧正文，再保存当前正文 ==
+user -> edit : 修改已有便签并触发 saveNote()
+edit -> working : existInDatabase()；getNoteId()
+edit -> history : getDbContent(context, noteId)
+history -> resolver : query(CONTENT_DATA_URI, content,\nnote_id=? AND mime_type=text_note)
+resolver -> provider : 查询数据库中的旧正文
+provider --> history : Cursor（完整 data.content）
+history --> edit : oldContent
+note right of history : 必须在 getWorkingText() 前读取，\n否则旧正文会被当前编辑内容覆盖。
+
+edit -> edit : getWorkingText()
+edit -> working : setWorkingText(当前编辑内容)
+edit -> working : saveNote()
+working -> resolver : insert / update note 与 data
+resolver -> provider : 持久化当前正文
+provider --> working : 数据库写入结果
+working --> edit : saved : boolean
+opt saved && 已存在便签 && oldContent 非空 && 新旧正文不同
+  edit -> history : saveHistory(context, noteId, oldContent)
+  history -> helper : getWritableDatabase()（进程共享，不关闭 db）
+  history -> historyDb : INSERT note_id, oldContent, modified_date
+  history -> historyDb : DELETE 超出最新 10 条的历史记录
+end
+edit --> user : 当前正文保存结束
+
+== 查看并恢复历史版本 ==
+user -> edit : 点击“历史版本”
+edit -> edit : showHistoryDialog()
+alt 便签尚未保存到数据库
+  edit --> user : 提示“请先保存便签内容”
+else 便签已存在
+  edit -> history : getHistoryCursor(context, noteId)
+  history -> helper : 获取共享 SQLiteDatabase
+  history -> historyDb : SELECT content, modified_date\nORDER BY modified_date DESC, _id DESC
+  historyDb --> history : Cursor
+  history --> edit : 历史记录 Cursor
+  edit -> edit : 组装版本时间与正文预览；关闭 Cursor
+  alt 没有历史版本
+    edit --> user : 提示“暂无历史版本”
+  else 用户选择一个版本
+    user -> edit : 点击目标历史版本
+    alt 清单模式
+      edit -> working : setWorkingText(restored)
+      edit -> edit : switchToListMode(restored)
+    else 普通文本模式
+      edit -> edit : mNoteEditor.setText(restored)\n设置光标并请求焦点
+    end
+
+    edit -> edit : saveNote()（恢复后的正文）
+    edit -> history : getDbContent(context, noteId)
+    history -> resolver : 读取恢复前数据库中的当前正文
+    resolver -> provider : SELECT data.content
+    history --> edit : 恢复前当前正文
+    edit -> edit : getWorkingText()
+    edit -> working : saveNote()
+    working -> resolver : 写入恢复后的正文
+    resolver -> provider : UPDATE note / data
+    working --> edit : saved : boolean（调用方未检查）
+    opt saved && 恢复前正文非空且与恢复后不同
+      edit -> history : saveHistory(context, noteId, 恢复前当前正文)
+      history -> historyDb : 新增恢复快照并保留最新 10 条
+    end
+    edit --> user : Toast“已恢复该版本并保存”\n（源码未按 saveNote 返回值增加失败分支）
+  end
+end
+
+note over edit,historyDb : 恢复不是删除历史；恢复前的当前正文会在随后成功保存时成为新的历史快照。
+
+legend right
+  |= 颜色 |= 参与者状态 |
+  | <back:#E8F5E9>绿色</back> | 新增 |
+  | <back:#FFF3E0>橙色</back> | 修改 |
+  | <back:#ECEFF1>蓝灰</back> | 未改动 / 平台组件 |
+endlegend
+@enduml
