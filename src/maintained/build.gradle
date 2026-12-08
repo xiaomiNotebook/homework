@@ -26,6 +26,10 @@ android {
             // M03：ai.properties 放在项目根 assets 下，改完点 Run 即打包进 APK
             assets.srcDirs = ['assets']
         }
+        test {
+            // 同时保留成员5的 test/ 目录与 develop 上既有的 src/test/java，避免合并后漏跑他人单元测试
+            java.srcDirs = ['test', 'src/test/java']
+        }
     }
 
     compileOptions {
@@ -38,6 +42,10 @@ android {
     lint {
         abortOnError false
         checkReleaseBuilds false
+    }
+
+    dependencies {
+        testImplementation 'junit:junit:4.13.2'
     }
 }
 

@@ -23,6 +23,14 @@
         android:title="@string/notelist_menu_new"/>
 
     <item
+        android:id="@+id/menu_pin"
+        android:title="@string/menu_pin"/>
+
+    <item
+        android:id="@+id/menu_priority"
+        android:title="@string/menu_priority"/>
+
+    <item
         android:id="@+id/menu_delete"
         android:title="@string/menu_delete"/>
 

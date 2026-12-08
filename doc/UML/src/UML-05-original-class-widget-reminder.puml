@@ -1,0 +1,70 @@
+@startuml
+!include _uml-style.puml
+title UML-05 原始关键子系统类图：桌面小部件与提醒
+
+abstract class NoteWidgetProvider {
+  + onDeleted(context, appWidgetIds)
+  # update(context, manager, appWidgetIds)
+  - getNoteWidgetInfo(context, widgetId) : Cursor
+  + {abstract} getBgResourceId(bgId) : int
+  + {abstract} getLayoutId() : int
+  + {abstract} getWidgetType() : int
+}
+class NoteWidgetProvider_2x
+class NoteWidgetProvider_4x
+class NoteEditActivity {
+  - setReminder()
+  + onClockAlertChanged(date, set)
+  - saveNote() : boolean
+}
+class WorkingNote {
+  + setAlertDate(date, set)
+  + hasClockAlert() : boolean
+  + getAlertDate() : long
+}
+class DateTimePickerDialog {
+  + setOnDateTimeSetListener(listener)
+  + onClick(dialog, which)
+}
+class AlarmInitReceiver {
+  + onReceive(context, intent)
+}
+class AlarmReceiver {
+  + onReceive(context, intent)
+}
+class AlarmAlertActivity {
+  - mNoteId : long
+  - mSnippet : String
+  + onCreate(savedInstanceState)
+  - showActionDialog()
+  + onClick(dialog, which)
+  + onDismiss(dialog)
+}
+class DataUtils {
+  + {static} getSnippetById(resolver, noteId)
+  + {static} visibleInNoteDatabase(resolver, noteId, type)
+}
+class "android.app.AlarmManager" as AlarmManager <<external>> {
+  + set(type, triggerAtMillis, operation)
+  + cancel(operation)
+}
+class "android.appwidget.AppWidgetManager" as AppWidgetManager <<external>>
+class "android.widget.RemoteViews" as RemoteViews <<external>>
+
+NoteWidgetProvider <|-- NoteWidgetProvider_2x
+NoteWidgetProvider <|-- NoteWidgetProvider_4x
+NoteWidgetProvider ..> AppWidgetManager : updateAppWidget()
+NoteWidgetProvider ..> RemoteViews : 文本 / 背景 / 点击事件
+NoteWidgetProvider ..> NoteEditActivity : 查看或新建 PendingIntent
+NoteEditActivity ..> DateTimePickerDialog : 选择日期时间
+NoteEditActivity "1" --> "1" WorkingNote : 设置提醒
+WorkingNote ..> NoteEditActivity : onClockAlertChanged 回调
+NoteEditActivity ..> AlarmManager : 注册 / 取消 RTC_WAKEUP
+AlarmInitReceiver ..> AlarmManager : 开机后重设未来提醒
+AlarmManager ..> AlarmReceiver : 到期广播
+AlarmReceiver ..> AlarmAlertActivity : 显式启动
+AlarmAlertActivity ..> DataUtils : 校验便签并读取摘要
+AlarmAlertActivity ..> NoteEditActivity : 打开原便签
+
+note bottom of AlarmInitReceiver : 查询 ALERTED_DATE > 当前时间且 TYPE_NOTE 的记录，\n逐条恢复 PendingIntent 与 AlarmManager 闹钟。
+@enduml

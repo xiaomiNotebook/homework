@@ -1,0 +1,56 @@
+@startuml
+!include _uml-style.puml
+title UML-08 原始系统顺序图：设置、触发与开机恢复提醒
+
+actor 用户 as user
+participant NoteEditActivity as edit
+participant DateTimePickerDialog as picker
+participant WorkingNote as working
+participant "AlarmManager" as alarm
+participant AlarmReceiver as receiver
+participant AlarmAlertActivity as alert
+participant DataUtils as data
+participant AlarmInitReceiver as boot
+participant "ContentResolver" as resolver
+
+user -> edit : 菜单“提醒”
+edit -> picker : new DateTimePickerDialog(now); show()
+picker --> edit : OnDateTimeSet(dialog, date)
+edit -> working : setAlertDate(date, true)
+working -> working : 记录 ALERTED_DATE 变更
+working --> edit : onClockAlertChanged(date, true)
+opt 便签尚未入库
+  edit -> edit : saveNote()
+end
+alt noteId > 0
+  edit -> alarm : set(RTC_WAKEUP, date, PendingIntent)
+else 空便签无法保存
+  edit --> user : 提示不能为空白便签设置提醒
+end
+
+== 到达提醒时间 ==
+alarm -> receiver : onReceive(note Uri)
+receiver -> alert : 显式启动 AlarmAlertActivity
+alert -> data : visibleInNoteDatabase(noteId, TYPE_NOTE)
+alert -> data : getSnippetById(noteId)
+alt 便签仍可见
+  alert -> alert : showActionDialog(); playAlarmSound()
+  opt 用户选择进入便签
+    alert -> edit : ACTION_VIEW + noteId
+  end
+  alert -> alert : onDismiss() → stopAlarmSound(); finish()
+else 便签已删除或不可见
+  alert -> alert : finish()
+end
+
+== BOOT_COMPLETED ==
+participant "Android 系统" as android
+android -> boot : onReceive(BOOT_COMPLETED)
+boot -> resolver : query(ALERTED_DATE > now AND TYPE_NOTE)
+resolver --> boot : 未来提醒 Cursor
+loop 每条未来提醒
+  boot -> alarm : set(RTC_WAKEUP, alertDate, PendingIntent)
+end
+
+note over edit,working : 取消提醒沿用同一回调：setAlertDate(0, false)，\n在 noteId 有效时执行 AlarmManager.cancel(PendingIntent)。
+@enduml
