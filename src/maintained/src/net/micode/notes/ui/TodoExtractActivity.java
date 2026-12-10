@@ -152,7 +152,7 @@ public class TodoExtractActivity extends Activity implements OnClickListener,
                     TodoPrompt.SYSTEM_PROMPT, TodoPrompt.buildUserPrompt(params[0])));
             if (!response.isSuccess()) {
                 // 失败响应中的 text 恒为空，直接按错误码提示，不再尝试解析。
-                return ExtractionResult.aiFailure(response.error);
+                return ExtractionResult.aiFailure(response.error, response.detail);
             }
             return ExtractionResult.parsed(TodoParser.parse(response.text));
         }
@@ -164,7 +164,7 @@ public class TodoExtractActivity extends Activity implements OnClickListener,
                 return;
             }
             if (result.aiError != null) {
-                showError(result.aiError);
+                showError(result.aiError, result.detail);
                 updateConfirmState();
                 return;
             }
@@ -199,26 +199,30 @@ public class TodoExtractActivity extends Activity implements OnClickListener,
 
         final AiClient.Error aiError;
 
+        final String detail;
+
         final TodoParser.Result parseResult;
 
-        private ExtractionResult(AiClient.Error aiError, TodoParser.Result parseResult) {
+        private ExtractionResult(AiClient.Error aiError, String detail,
+                TodoParser.Result parseResult) {
             this.aiError = aiError;
+            this.detail = detail;
             this.parseResult = parseResult;
         }
 
-        static ExtractionResult aiFailure(AiClient.Error error) {
-            return new ExtractionResult(error, null);
+        static ExtractionResult aiFailure(AiClient.Error error, String detail) {
+            return new ExtractionResult(error, detail, null);
         }
 
         static ExtractionResult parsed(TodoParser.Result result) {
-            return new ExtractionResult(null, result);
+            return new ExtractionResult(null, "", result);
         }
     }
 
     /**
-     * 把公共 AI 服务的错误码映射成界面提示。
+     * 把公共 AI 服务的错误码映射成界面提示；detail 仅用于显示 HTTP 状态等诊断信息。
      */
-    private void showError(AiClient.Error error) {
+    private void showError(AiClient.Error error, String detail) {
         int resId;
         switch (error) {
             case NOT_CONFIGURED:
@@ -244,7 +248,11 @@ public class TodoExtractActivity extends Activity implements OnClickListener,
                 resId = R.string.todo_error_unknown;
                 break;
         }
-        showStatus(getString(resId));
+        String message = getString(resId);
+        if (!TextUtils.isEmpty(detail)) {
+            message = message + "\n" + detail;
+        }
+        showStatus(message);
     }
 
     @Override
