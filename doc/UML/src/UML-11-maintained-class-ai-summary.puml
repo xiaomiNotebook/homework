@@ -1,9 +1,11 @@
 @startuml
 !include _uml-style.puml
-title UML-11 维护后类图：M03 AI 智能摘要
+title UML-11 维护后类图：M03/M04 AI 能力
 
 class NoteEditActivity <<modified>> {
   - openAiSummary()
+  - openTodoExtract()
+  - onActivityResult(requestCode, resultCode, data)
   - saveNote() : boolean
 }
 class NoteSummaryActivity <<new>> {
@@ -11,6 +13,12 @@ class NoteSummaryActivity <<new>> {
   - showConfirmDialog()
   - startSummary()
   - saveAsNewNote()
+}
+class TodoExtractActivity <<new>> {
+  + onCreate(savedInstanceState)
+  - startExtraction(noteContent)
+  - onExtractionFinished(items)
+  - confirmChecklist()
 }
 class AiSummaryController <<new>> {
   + {static} summarize(config, content) : Result
@@ -20,6 +28,21 @@ class SummaryPrompts <<new>> {
 }
 class SummaryParser <<new>> {
   + {static} parse(text) : Summary
+}
+class TodoPrompt <<new>> {
+  + {static} buildUserPrompt(content) : String
+}
+class TodoParser <<new>> {
+  + {static} parse(rawResponse) : Result
+  + {static} isValid(item) : boolean
+}
+class TodoItem <<new>> {
+  - String title
+  - String date
+  - String priority
+  + getTitle() : String
+  + setDate(date)
+  + setPriority(priority)
 }
 class AiClient <<new>> {
   + call(config, request) : AiResponse
@@ -32,6 +55,9 @@ class HttpAiTransport <<new>> {
   + request(config, request) : String
 }
 class MockAiTransport <<new>> {
+  + request(config, request) : String
+}
+class MockTodoTransport <<new>> {
   + request(config, request) : String
 }
 class AiConfig <<new>> {
@@ -53,20 +79,36 @@ class WorkingNote <<modified>> {
 }
 class "AI 服务" as service <<external>>
 
-NoteEditActivity ..> NoteSummaryActivity : saveNote 后传 noteId
+' M03 摘要链路
+NoteEditActivity ..> NoteSummaryActivity : 打开 AI 摘要
 NoteSummaryActivity --> AiSettings : 加载配置
 AiSettings --> AiConfig : 无配置 / 失败回退 mock
 NoteSummaryActivity --> AiSummaryController : 用户确认后调用
 AiSummaryController --> SummaryPrompts : 构造提示词
 AiSummaryController --> AiClient : call(config, AiRequest)
+AiSummaryController --> SummaryParser : 解析响应文本
+NoteSummaryActivity ..> WorkingNote : 另存为独立新便签
+
+' M04 待办提取链路
+NoteEditActivity ..> TodoExtractActivity : 打开待办提取
+TodoExtractActivity ..> NoteEditActivity : 返回清单文本
+TodoExtractActivity --> AiSettings : 加载配置
+TodoExtractActivity --> AiClient : 调用公共 AI 服务
+TodoExtractActivity --> TodoPrompt : 构造提示词
+TodoExtractActivity --> TodoParser : 解析响应
+TodoExtractActivity --> TodoItem : 展示 / 编辑
+TodoExtractActivity ..> MockTodoTransport : mock 模式注入
+TodoParser ..> Json : 读取字段
+TodoParser --> TodoItem : 生成待办
+
+' 公共 AI 层
 AiClient --> AiTransport : 选择传输实现
 AiTransport <|.. HttpAiTransport
 AiTransport <|.. MockAiTransport
+AiTransport <|.. MockTodoTransport
 HttpAiTransport --> service : HTTPS POST
-AiSummaryController --> SummaryParser : 解析响应文本
 SummaryParser ..> Json : 字段 / 数组读取
 AiClient ..> Json : 提取 content
-NoteSummaryActivity ..> WorkingNote : 另存为独立新便签
 
 legend right
   |= 颜色 |= 元素状态 |
@@ -75,5 +117,5 @@ legend right
   | <back:#ECEFF1>蓝灰</back> | 未改动类 |
 endlegend
 
-caption 当前源码未包含 M04 TodoExtractActivity、TodoPrompt、TodoParser；本图仅表示已实现的 M03
+caption M03 与 M04 共用 AiClient/AiConfig/AiTransport：M03 使用 NoteSummaryActivity/SummaryPrompts/SummaryParser，M04 使用 TodoExtractActivity/TodoPrompt/TodoParser/TodoItem/MockTodoTransport
 @enduml
