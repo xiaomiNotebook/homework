@@ -172,6 +172,9 @@ public class NoteEditActivity extends Activity implements OnClickListener,
     // 桌面快捷方式的名称最多取正文的前 10 个字符。
     private static final int SHORTCUT_ICON_TITLE_MAX_LEN = 10;
 
+    // M04：AI 待办提取页的请求码，onActivityResult 中据此接收生成的清单文本。
+    private static final int REQUEST_TODO_EXTRACT = 1;
+
     // 清单模式保存时使用的前缀标记：√ 表示已完成，□ 表示未完成。数据库里的正文直接带着这些
     // 符号（形如“√ 买牛奶”），读取时再解析回复选框状态。
     public static final String TAG_CHECKED = String.valueOf('\u221A');
@@ -204,6 +207,35 @@ public class NoteEditActivity extends Activity implements OnClickListener,
             return;
         }
         initResources();
+    }
+
+    /**
+     * M04：接收 AI 待办提取页生成的清单文本。
+     *
+     * <p>只把结果套用成原有清单模式，不在这里写数据库：清单内容先进入界面与 WorkingNote，
+     * 仍由原有的 onPause / 返回键 / saveNote 流程统一保存，保持单一保存入口。
+     */
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode != REQUEST_TODO_EXTRACT || resultCode != RESULT_OK || data == null) {
+            return;
+        }
+        String checklist = data.getStringExtra(TodoExtractActivity.EXTRA_CHECKLIST_TEXT);
+        if (TextUtils.isEmpty(checklist)) {
+            return;
+        }
+        if (mWorkingNote.getCheckListMode() == TextNote.MODE_CHECK_LIST) {
+            // 已经是清单模式：直接用新文本重建条目列表。
+            switchToListMode(checklist);
+        } else {
+            // 普通模式：先把文本放进输入框，setCheckListMode 的回调会按输入框内容重建列表。
+            mNoteEditor.setText(checklist);
+            mWorkingNote.setCheckListMode(TextNote.MODE_CHECK_LIST);
+        }
+        // 切换完成后立即把界面上的清单回写进 WorkingNote，否则 onResume 的 initNoteScreen 会
+        // 用旧正文重建界面，覆盖刚生成的清单。
+        getWorkingText();
     }
 
     /**
@@ -820,6 +852,9 @@ public class NoteEditActivity extends Activity implements OnClickListener,
             case R.id.menu_ai_summary:
                 openAiSummary();
                 break;
+            case R.id.menu_todo_extract:
+                openTodoExtract();
+                break;
             case R.id.menu_share:
                 getWorkingText();
                 sendTo(this, mWorkingNote.getContent());
@@ -1353,6 +1388,25 @@ public class NoteEditActivity extends Activity implements OnClickListener,
         Intent intent = new Intent(this, NoteSummaryActivity.class);
         intent.putExtra(NoteSummaryActivity.EXTRA_NOTE_ID, mWorkingNote.getNoteId());
         startActivity(intent);
+    }
+
+    /**
+     * M04：把当前便签正文交给 AI 待办提取页。
+     *
+     * <p>先调用 saveNote() 同步界面内容，保证提取页拿到的是最新正文；正文为空时直接提示，
+     * 不发起请求。只传递正文快照与便签 id，提取页不直接操作数据库。
+     */
+    private void openTodoExtract() {
+        saveNote();
+        String content = mWorkingNote.getContent();
+        if (TextUtils.isEmpty(content)) {
+            Toast.makeText(this, R.string.todo_note_empty, Toast.LENGTH_SHORT).show();
+            return;
+        }
+        Intent intent = new Intent(this, TodoExtractActivity.class);
+        intent.putExtra(TodoExtractActivity.EXTRA_NOTE_ID, mWorkingNote.getNoteId());
+        intent.putExtra(TodoExtractActivity.EXTRA_NOTE_CONTENT, content);
+        startActivityForResult(intent, REQUEST_TODO_EXTRACT);
     }
 
     private void sendToDesktop() {

@@ -51,6 +51,10 @@
         android:title="@string/menu_ai_summary"/>
 
     <item
+        android:id="@+id/menu_todo_extract"
+        android:title="@string/menu_todo_extract"/>
+
+    <item
         android:id="@+id/menu_share"
         android:title="@string/menu_share"/>
 
