@@ -1,0 +1,79 @@
+@startuml
+!include _uml-style.puml
+title UML-11 维护后类图：M03 AI 智能摘要
+
+class NoteEditActivity <<modified>> {
+  - openAiSummary()
+  - saveNote() : boolean
+}
+class NoteSummaryActivity <<new>> {
+  + onCreate(savedInstanceState)
+  - showConfirmDialog()
+  - startSummary()
+  - saveAsNewNote()
+}
+class AiSummaryController <<new>> {
+  + {static} summarize(config, content) : Result
+}
+class SummaryPrompts <<new>> {
+  + {static} buildUserPrompt(content) : String
+}
+class SummaryParser <<new>> {
+  + {static} parse(text) : Summary
+}
+class AiClient <<new>> {
+  + call(config, request) : AiResponse
+  - extractContent(json) : String
+}
+interface "AiClient.AiTransport" as AiTransport <<new>> {
+  + request(config, request) : String
+}
+class HttpAiTransport <<new>> {
+  + request(config, request) : String
+}
+class MockAiTransport <<new>> {
+  + request(config, request) : String
+}
+class AiConfig <<new>> {
+  + {static} fromProperties(properties) : AiConfig
+  + {static} mock() : AiConfig
+}
+class AiSettings <<new>> {
+  + {static} load(context) : AiConfig
+}
+class Json <<new>> {
+  + {static} escape(value) : String
+  + {static} getString(json, key) : String
+  + {static} getStringArray(json, key) : List<String>
+}
+class WorkingNote <<modified>> {
+  + {static} createEmptyNote(...) : WorkingNote
+  + setWorkingText(text)
+  + saveNote() : boolean
+}
+class "AI 服务" as service <<external>>
+
+NoteEditActivity ..> NoteSummaryActivity : saveNote 后传 noteId
+NoteSummaryActivity --> AiSettings : 加载配置
+AiSettings --> AiConfig : 无配置 / 失败回退 mock
+NoteSummaryActivity --> AiSummaryController : 用户确认后调用
+AiSummaryController --> SummaryPrompts : 构造提示词
+AiSummaryController --> AiClient : call(config, AiRequest)
+AiClient --> AiTransport : 选择传输实现
+AiTransport <|.. HttpAiTransport
+AiTransport <|.. MockAiTransport
+HttpAiTransport --> service : HTTPS POST
+AiSummaryController --> SummaryParser : 解析响应文本
+SummaryParser ..> Json : 字段 / 数组读取
+AiClient ..> Json : 提取 content
+NoteSummaryActivity ..> WorkingNote : 另存为独立新便签
+
+legend right
+  |= 颜色 |= 元素状态 |
+  | <back:#E8F5E9>绿色</back> | 新增类 / 接口 |
+  | <back:#FFF3E0>橙色</back> | 修改类 |
+  | <back:#ECEFF1>蓝灰</back> | 未改动类 |
+endlegend
+
+caption 当前源码未包含 M04 TodoExtractActivity、TodoPrompt、TodoParser；本图仅表示已实现的 M03
+@enduml

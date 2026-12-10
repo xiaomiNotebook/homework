@@ -1,0 +1,90 @@
+@startuml
+!include _uml-style.puml
+title UML-15 维护后顺序图：M01 回收站生命周期
+
+actor 用户 as user #ECEFF1
+participant "NotesListActivity\n（修改）" as list #FFF3E0
+participant "DataUtils\n（修改）" as utils #FFF3E0
+participant "TrashPolicy\n（新增）" as policy #E8F5E9
+participant "ContentResolver\n（未改动）" as resolver #ECEFF1
+participant "NotesProvider\n（未改动）" as provider #ECEFF1
+database "note.db\n（既有 note / data）" as db #ECEFF1
+
+== 普通便签移入回收站 ==
+user -> list : 选择便签并确认删除
+list -> list : batchDelete()；AsyncTask.doInBackground()
+list -> utils : moveToTrash(resolver, selectedIds)
+loop 每个有效普通便签
+  utils -> resolver : query(noteId：PARENT_ID, TYPE)
+  resolver -> provider : 查询当前父文件夹与类型
+  provider -> db : SELECT note
+  db --> utils : originParent / type
+  opt TYPE_NOTE 且当前不在回收站
+    utils -> utils : 记录 ORIGIN_PARENT_ID\n设置 PARENT_ID=-3、DELETED_DATE=now、LOCAL_MODIFIED=1
+  end
+end
+utils -> resolver : applyBatch(Notes.AUTHORITY, updates)
+resolver -> provider : 批量 UPDATE note
+provider -> db : 持久化回收站元数据
+utils --> list : boolean
+list -> list : updateWidgets()；刷新列表
+list --> user : 便签从原列表消失，可在回收站查看
+
+== 从回收站恢复 ==
+user -> list : 选择回收站便签并点击“恢复”
+list -> list : batchRestore()；AsyncTask.doInBackground()
+list -> utils : restoreFromTrash(resolver, selectedIds)
+loop 每个有效回收站普通便签
+  utils -> resolver : query(ORIGIN_PARENT_ID, PARENT_ID, TYPE)
+  resolver -> provider : 读取恢复元数据
+  provider -> db : SELECT note
+  opt 原文件夹不可见或系统文件夹
+    utils -> utils : originParent = ID_ROOT_FOLDER
+  end
+  utils -> utils : 设置 PARENT_ID=originParent\nDELETED_DATE=0、LOCAL_MODIFIED=1
+end
+utils -> resolver : applyBatch(updates)
+resolver -> provider : 批量 UPDATE note
+provider -> db : 恢复原父文件夹并清空删除时间
+utils --> list : boolean
+list -> list : 更新小部件并刷新列表
+
+== 永久删除 / 清空回收站 ==
+alt 删除选中的回收站便签
+  user -> list : 确认彻底删除
+  list -> utils : permanentDelete(resolver, selectedIds)
+  utils -> utils : batchDeleteNotes(resolver, ids)
+  utils -> resolver : delete(note / data)
+else 清空回收站
+  user -> list : showEmptyTrashConfirm() 后二次确认
+  list -> utils : emptyTrash(resolver)
+  utils -> resolver : delete(PARENT_ID=-3 AND TYPE=TYPE_NOTE)
+end
+resolver -> provider : DELETE note
+provider -> db : 物理删除；触发器清理对应 data
+list -> list : 更新小部件并刷新列表
+
+== 启动时自动清理过期便签 ==
+list -> list : startAsyncNotesListQuery() 的后台任务
+list -> utils : deleteExpiredNotes(resolver, now, retentionDays)
+utils -> resolver : UPDATE DELETED_DATE=now\n仅处理回收站中 DELETED_DATE=0 的旧数据
+utils -> policy : normalizeRetentionDays(retentionDays)
+policy --> utils : 合法保留天数（默认 30 天）
+utils -> utils : cutoff = now - days × DAY_IN_MILLIS
+utils -> resolver : delete(回收站普通便签且\n0 < DELETED_DATE <= cutoff)
+resolver -> provider : DELETE 过期 note
+provider -> db : 返回删除数量
+utils --> list : 本次物理删除数量
+
+note over list,policy
+  回收站只恢复普通便签，不恢复文件夹。
+  deletedDate=0 的旧数据先补记时间，不在同次清理中直接删除。
+end note
+
+legend right
+  |= 颜色 |= 参与者状态 |
+  | <back:#E8F5E9>绿色</back> | 新增 |
+  | <back:#FFF3E0>橙色</back> | 修改 |
+  | <back:#ECEFF1>蓝灰</back> | 未改动 / 平台与既有数据 |
+endlegend
+@enduml

@@ -1,0 +1,80 @@
+@startuml
+!include _uml-style.puml
+title UML-13 维护后类图：文本导入、M07 模板中心与 M08 Markdown 导出
+
+class NotesListActivity <<modified>> {
+  - startImportTextPicker()
+  - importTextFromUri(uri)
+  - showTemplateCenter()
+  - createNoteFromTemplate(template)
+  - showCustomTemplateEditor(existing)
+  - exportAllToMarkdown()
+  - exportSelectedToMarkdown()
+}
+class NoteTextImporter <<new>> {
+  + RESULT_SUCCESS = 0
+  + RESULT_EMPTY = 1
+  + RESULT_INVALID_UTF8 = 2
+  + RESULT_TOO_LARGE = 3
+  + RESULT_IO_ERROR = 4
+  + MAX_BYTES = 1 MB
+  + {static} readUtf8Text(in) : Result
+}
+class "NoteTextImporter.Result" as ImportResult <<new>> {
+  + result : int
+  + text : String
+}
+class NoteTemplate <<new>> {
+  + name : String
+  + body : String
+  + builtIn : boolean
+  + withBody(newBody) : NoteTemplate
+}
+class TemplateStore <<new>> {
+  + getAll() : List<NoteTemplate>
+  + get(name) : NoteTemplate
+  + saveCustom(name, body) : boolean
+  + delete(name) : boolean
+  + serializeCustom() : String
+  + loadCustom(data)
+}
+class MarkdownExporter <<new>> {
+  + {static} toMarkdown(title, body) : String
+  + {static} toBatchMarkdown(entries) : String
+  - {static} ensureTrailingNewline(s) : String
+}
+class WorkingNote <<modified>> {
+  + {static} createEmptyNote(...) : WorkingNote
+  + setWorkingText(text)
+  + saveNote() : boolean
+}
+class ContentResolver <<unchanged>>
+class NotesProvider <<unchanged>>
+class "文本 / Markdown 文件" as files <<external>>
+
+NotesListActivity ..> NoteTextImporter : UTF-8 严格校验\n去 BOM；最大 1 MB
+NoteTextImporter ..> ImportResult : 返回解析结果
+NotesListActivity ..> WorkingNote : 导入文本 / 套用模板后\n创建并保存新便签
+WorkingNote ..> ContentResolver : 保存 note / data
+ContentResolver --> NotesProvider
+NotesListActivity --> TemplateStore : 加载内置与自定义模板
+TemplateStore "1" *-- "0..*" NoteTemplate : 6 个内置模板\n及自定义模板
+NotesListActivity ..> NoteTemplate : 选中 body 作为初始正文
+NotesListActivity ..> MarkdownExporter : 单条 / 批量格式化
+NotesListActivity --> ContentResolver : 读取所选文本\n查询待导出便签
+NoteTextImporter ..> files : InputStream（调用方关闭）
+MarkdownExporter ..> files : 写入 .md（由 Activity 执行）
+
+note bottom of NotesListActivity
+  文件选择使用 ACTION_GET_CONTENT、text/*、CATEGORY_OPENABLE。
+  当前界面只提供新建自定义模板入口；
+  不把未接入界面的模板编辑 / 删除操作画成用户流程。
+end note
+
+legend right
+  |= 颜色 |= 元素状态 |
+  | <back:#E8F5E9>绿色</back> | 新增类 |
+  | <back:#FFF3E0>橙色</back> | 修改类 |
+  | <back:#ECEFF1>蓝灰</back> | 未改动类 / 外部资源 |
+endlegend
+@enduml

@@ -1,0 +1,69 @@
+@startuml
+!include _uml-style.puml
+title UML-09 维护后包图\nsrc/maintained 当前工作树 · 2026-12-07
+left to right direction
+
+package "net.micode.notes.ui" as ui <<modified>> {
+  component "NotesListActivity\nNoteEditActivity\nNotesPreferenceActivity" as modifiedUi <<modified>>
+  component "NoteSummaryActivity" as summaryUi <<new>>
+  component "NoteStatsActivity\nStatsBarChartView" as statsUi <<new>>
+  component "NoteReadingActivity" as readingUi <<new>>
+  component "其他列表 / 提醒组件" as baseUi <<unchanged>>
+}
+package "net.micode.notes.model" as model <<modified>> {
+  component "WorkingNote" as working <<modified>>
+  component "Note" as note <<unchanged>>
+}
+package "net.micode.notes.data" as data <<modified>> {
+  component "Notes\nNotesDatabaseHelper" as modifiedData <<modified>>
+  component "NotesProvider\nContact" as baseData <<unchanged>>
+}
+package "net.micode.notes.tool" as tool <<modified>> {
+  component "DataUtils" as dataUtils <<modified>>
+  component "TrashPolicy / NotePriority\nHistoryUtils" as localTools <<new>>
+  component "NoteTextImporter / NoteTemplate\nTemplateStore / MarkdownExporter" as ioTools <<new>>
+  component "AiClient / AiConfig / AiSettings\nAiSummaryController / SummaryPrompts\nSummaryParser / Json / AiTransport 实现" as aiTools <<new>>
+  component "NoteStatsRepository\nNoteStatsCalculator" as statsTools <<new>>
+  component "ReadingPrefs\nReadingPreferenceStore" as readingTools <<new>>
+  component "BackupUtils / ResourceParser\nGTaskStringUtils" as baseTools <<unchanged>>
+}
+package "net.micode.notes.widget" as widget <<unchanged>> {
+  component "NoteWidgetProvider_2x / 4x" as widgets <<unchanged>>
+}
+package "net.micode.notes.gtask.data" as gdata <<unchanged>>
+package "net.micode.notes.gtask.remote" as gremote <<unchanged>>
+package "net.micode.notes.gtask.exception" as gexception <<unchanged>>
+cloud "AI 服务（可配置）" as ai
+cloud "Google Tasks" as google
+folder "文本 / Markdown 文件" as files
+
+modifiedUi --> working
+modifiedUi --> dataUtils
+modifiedUi --> ioTools
+modifiedUi --> statsUi
+summaryUi --> aiTools
+statsUi --> statsTools
+readingUi --> readingTools
+working --> modifiedData
+dataUtils --> modifiedData
+dataUtils ..> localTools : 回收站规则
+aiTools --> ai : 非 mock 配置时 HTTPS
+ioTools ..> files : 读取 / 写入
+statsTools --> baseData : 只读 Provider
+modifiedData ..> baseData : SQLite / Provider
+baseUi --> widgets : 刷新广播
+baseUi --> gremote : 原有同步
+gremote --> gdata
+gremote --> gexception
+gremote --> google
+baseTools ..> files : 原始文本导出
+
+legend right
+  |= 颜色 |= 元素状态 |
+  | <back:#E8F5E9>绿色</back> | 新增类或能力 |
+  | <back:#FFF3E0>橙色</back> | 修改类或包 |
+  | <back:#ECEFF1>蓝灰</back> | 未改动行为（保留上下文） |
+endlegend
+
+caption 未将仅存在于维护证据、当前源码不存在的 M04 Todo* 类纳入；widget 与 gtask 仅保留原有行为
+@enduml
