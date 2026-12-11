@@ -31,6 +31,7 @@ UML/
 |---|---|---|---|
 | UML-01 | 原始系统用例图 | [PUML](src/UML-01-original-use-case.puml) | [PNG](png/UML-01-original-use-case.png) · [SVG](svg/UML-01-original-use-case.svg) |
 | UML-02 | 原始系统包图 | [PUML](src/UML-02-original-package.puml) | [PNG](png/UML-02-original-package.png) · [SVG](svg/UML-02-original-package.svg) |
+| UML-19 | 维护后系统用例图 | [PUML](src/UML-19-maintained-use-case.puml) | [PNG](png/UML-19-maintained-use-case.png) · [SVG](svg/UML-19-maintained-use-case.svg) |
 | UML-03 | 原始类图：便签列表、编辑与持久化 | [PUML](src/UML-03-original-class-note-core.puml) | [PNG](png/UML-03-original-class-note-core.png) · [SVG](svg/UML-03-original-class-note-core.svg) |
 | UML-04 | 原始类图：Google Tasks 同步 | [PUML](src/UML-04-original-class-sync.puml) | [PNG](png/UML-04-original-class-sync.png) · [SVG](svg/UML-04-original-class-sync.svg) |
 | UML-05 | 原始类图：桌面小部件与提醒 | [PUML](src/UML-05-original-class-widget-reminder.puml) | [PNG](png/UML-05-original-class-widget-reminder.png) · [SVG](svg/UML-05-original-class-widget-reminder.svg) |

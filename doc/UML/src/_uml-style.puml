@@ -31,6 +31,29 @@ skinparam classBackgroundColor $BASE_FILL
 skinparam classAttributeIconSize 0
 skinparam usecaseBorderColor $BASE_BORDER
 skinparam usecaseBackgroundColor #F8FAFC
+skinparam usecase<<new>> {
+  BackgroundColor $NEW_FILL
+  BorderColor $NEW_BORDER
+  FontColor $TEXT
+}
+skinparam usecase<<modified>> {
+  BackgroundColor $MODIFIED_FILL
+  BorderColor $MODIFIED_BORDER
+  FontColor $TEXT
+}
+skinparam usecase<<unchanged>> {
+  BackgroundColor $BASE_FILL
+  BorderColor $BASE_BORDER
+  FontColor $TEXT
+}
+skinparam actor<<new>> {
+  BackgroundColor $NEW_FILL
+  BorderColor $NEW_BORDER
+}
+skinparam actor<<modified>> {
+  BackgroundColor $MODIFIED_FILL
+  BorderColor $MODIFIED_BORDER
+}
 skinparam actorBorderColor $BASE_BORDER
 skinparam actorBackgroundColor #F8FAFC
 skinparam boundaryBorderColor $BASE_BORDER

@@ -1,0 +1,117 @@
+@startuml
+!include _uml-style.puml
+title UML-19 维护后系统用例图\n小米便签 · src/maintained 2026-12-07
+left to right direction
+
+actor 用户 as user <<unchanged>>
+actor "桌面启动器" as launcher <<unchanged>>
+actor "Android 系统\n（时间 / 开机）" as android <<unchanged>>
+actor "Google Tasks" as google <<unchanged>>
+
+rectangle "小米便签维护后系统" {
+  ' —— 未改动（原始即存在，维护中未改变行为） ——
+  usecase "UC01 浏览便签与文件夹" as browse <<unchanged>>
+  usecase "UC03 切换文本 / 清单模式" as checklist <<unchanged>>
+  usecase "UC05 设置字号与背景" as appearance <<unchanged>>
+  usecase "UC06 分享便签" as share <<unchanged>>
+  usecase "UC07 添加桌面快捷方式" as shortcut <<unchanged>>
+  usecase "UC09 搜索便签" as search <<unchanged>>
+  usecase "UC10 新建 / 重命名 / 删除文件夹" as folders <<unchanged>>
+  usecase "UC12 设置同步账号与背景偏好" as settings <<unchanged>>
+  usecase "UC13 同步 / 取消同步" as sync <<unchanged>>
+  usecase "UC14 通过小部件查看 / 新建便签" as widget <<unchanged>>
+  usecase "UC15 接收提醒并打开便签" as alert <<unchanged>>
+  usecase "UC16 开机后恢复未来提醒" as boot <<unchanged>>
+
+  ' —— 修改（原始即存在，维护中扩展了行为） ——
+  usecase "UC02 新建 / 编辑便签\n（增加撤销、重做、历史恢复）" as edit <<modified>>
+  usecase "UC04 设置 / 取消提醒" as reminder <<modified>>
+  usecase "UC08 删除 / 移动便签\n（移入回收站、恢复、永久删除）" as organize <<modified>>
+  usecase "UC11 导出文本 / Markdown 备份" as export <<modified>>
+
+  ' —— 新增（维护引入的能力） ——
+  usecase "UC17 设置置顶与三级优先级" as priority <<new>>
+  usecase "UC18 回收站管理\n（清空、过期自动清理）" as trash <<new>>
+  usecase "UC19 AI 智能摘要\n（另存为新便签）" as ai <<new>>
+  usecase "UC20 查看 / 恢复历史版本" as history <<new>>
+  usecase "UC21 撤销 / 重做编辑" as undoredo <<new>>
+  usecase "UC22 导入 UTF-8 文本创建便签" as import <<new>>
+  usecase "UC23 模板中心\n（内置模板 + 自定义模板）" as templates <<new>>
+  usecase "UC24 查看使用统计\n（近 7/30 天新增、文件夹分布）" as stats <<new>>
+  usecase "UC25 沉浸阅读模式\n（主题 / 字号 / 行距 / 阅读时长）" as reading <<new>>
+}
+
+' —— 参与者关联 ——
+user -- browse
+user -- edit
+user -- priority
+user -- organize
+user -- trash
+user -- history
+user -- undoredo
+user -- reminder
+user -- search
+user -- folders
+user -- import
+user -- templates
+user -- export
+user -- ai
+user -- stats
+user -- reading
+user -- settings
+user -- sync
+launcher -- widget
+android -- alert
+android -- boot
+sync -- google
+
+' —— 关系 ——
+checklist ..> edit : <<extend>>
+appearance ..> edit : <<extend>>
+share ..> edit : <<extend>>
+shortcut ..> edit : <<extend>>
+reminder ..> edit : <<extend>>
+priority ..> edit : <<extend>>
+history ..> edit : <<extend>>
+undoredo ..> edit : <<extend>>
+ai ..> edit : <<include>> 保存当前正文后发起
+widget ..> edit : 打开编辑器
+alert ..> edit : 查看便签
+trash ..> organize : <<include>> 移入回收站
+organize ..> trash : <<extend>> 恢复或永久删除
+reading ..> browse : <<extend>> 打开阅读页
+
+note bottom of edit
+  原始 UC02 只负责新建 / 编辑。
+  维护后：编辑过程中有撤销 / 重做（两个 Stack）；
+  保存时先读旧正文，旧正文自动进入历史版本。
+end note
+
+note bottom of organize
+  原始 UC08 直接物理删除。
+  维护后：普通便签先移入回收站（PARENT_ID=-3、
+  记录 ORIGIN_PARENT_ID 与 DELETED_DATE）；
+  文件夹仍直接物理删除。
+end note
+
+note bottom of import
+  新增，严格校验 UTF-8（去 BOM），最大 1 MB。
+  文件选择用 ACTION_GET_CONTENT + text/*。
+  原始系统不提供文本导入。
+end note
+
+note bottom of ai
+  新增，支持 mock 与 HTTP 两种传输；
+  请求前让用户确认正文将外发。
+  可将摘要另存为新便签，不修改原便签。
+end note
+
+caption 依据：src/maintained/... 下 Activity、Fragment、工具类与 ContentProvider 实际实现；\nM04 待办提取在当前源码中不存在，因此未画入本图。
+
+legend right
+  |= 颜色 |= 用例状态 |
+  | <back:#ECEFF1>蓝灰</back> | 未改动 |
+  | <back:#FFF3E0>橙色</back> | 修改 |
+  | <back:#E8F5E9>绿色</back> | 新增 |
+endlegend
+@enduml
