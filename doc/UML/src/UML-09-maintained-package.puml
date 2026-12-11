@@ -1,6 +1,6 @@
 @startuml
 !include _uml-style.puml
-title UML-09 维护后包图\nsrc/maintained 当前工作树 · 2026-12-07
+title UML-09 维护后包图\nsrc/maintained 当前工作树 · 2026-12-10
 left to right direction
 
 package "net.micode.notes.ui" as ui <<modified>> {
@@ -65,5 +65,5 @@ legend right
   | <back:#ECEFF1>蓝灰</back> | 未改动行为（保留上下文） |
 endlegend
 
-caption 未将仅存在于维护证据、当前源码不存在的 M04 Todo* 类纳入；widget 与 gtask 仅保留原有行为
+caption M04 Todo* 类已归入 UML-11 的 AI 能力类图；widget 与 gtask 仅保留原有行为
 @enduml

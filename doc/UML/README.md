@@ -3,8 +3,8 @@
 ## 建模基线
 
 - **原始系统（UML-01～08）**：`src/original`，官方基线提交 `81a66024fe48eaa2206b854430856fe3875ff3ba`。
-- **维护后系统（UML-09～18）**：`src/maintained` 当前工作树，核对日期为 2026-12-07。
-- 维护图仅表示当前源码中实际存在的能力；当前源码没有 M04 待办提取相关类，因此未将其画入维护图。
+- **维护后系统（UML-09～18）**：`src/maintained` 当前工作树，核对日期为 2026-12-10。
+- 维护图仅表示当前源码中实际存在的能力；M04 已实现，与 M03 合并绘入 UML-11；UML-09 只画包结构，不展开 M04 类。
 
 ## 目录与统一规范
 
@@ -39,7 +39,7 @@ UML/
 | UML-08 | 原始顺序图：设置、触发与开机恢复提醒 | [PUML](src/UML-08-original-sequence-reminder.puml) | [PNG](png/UML-08-original-sequence-reminder.png) · [SVG](svg/UML-08-original-sequence-reminder.svg) |
 | UML-09 | 维护后包图 | [PUML](src/UML-09-maintained-package.puml) | [PNG](png/UML-09-maintained-package.png) · [SVG](svg/UML-09-maintained-package.svg) |
 | UML-10 | 维护后类图：M01 回收站与 M02 置顶优先级 | [PUML](src/UML-10-maintained-class-trash-priority.puml) | [PNG](png/UML-10-maintained-class-trash-priority.png) · [SVG](svg/UML-10-maintained-class-trash-priority.svg) |
-| UML-11 | 维护后类图：M03 AI 智能摘要 | [PUML](src/UML-11-maintained-class-ai-summary.puml) | [PNG](png/UML-11-maintained-class-ai-summary.png) · [SVG](svg/UML-11-maintained-class-ai-summary.svg) |
+| UML-11 | 维护后类图：M03/M04 AI 智能摘要与待办提取 | [PUML](src/UML-11-maintained-class-ai-summary.puml) | [PNG](png/UML-11-maintained-class-ai-summary.png) · [SVG](svg/UML-11-maintained-class-ai-summary.svg) |
 | UML-12 | 维护后类图：M05 历史版本与 M06 撤销重做 | [PUML](src/UML-12-maintained-class-history-editing.puml) | [PNG](png/UML-12-maintained-class-history-editing.png) · [SVG](svg/UML-12-maintained-class-history-editing.svg) |
 | UML-13 | 维护后类图：文本导入、M07 模板中心与 M08 Markdown 导出 | [PUML](src/UML-13-maintained-class-content-interchange.puml) | [PNG](png/UML-13-maintained-class-content-interchange.png) · [SVG](svg/UML-13-maintained-class-content-interchange.svg) |
 | UML-14 | 维护后类图：M09 使用统计与 M10 沉浸阅读 | [PUML](src/UML-14-maintained-class-stats-reading.puml) | [PNG](png/UML-14-maintained-class-stats-reading.png) · [SVG](svg/UML-14-maintained-class-stats-reading.svg) |
