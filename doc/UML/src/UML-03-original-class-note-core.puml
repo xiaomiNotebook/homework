@@ -1,0 +1,90 @@
+@startuml
+!include _uml-style.puml
+title UML-03 原始关键子系统类图：便签列表、编辑与持久化
+
+class NotesListActivity {
+  - mCurrentFolderId : long
+  + startAsyncNotesListQuery()
+  + onOptionsItemSelected(item)
+  - createNewNote()
+  - batchDelete()
+  - exportNoteToText()
+}
+class NoteEditActivity {
+  - mWorkingNote : WorkingNote
+  + onPause()
+  + onOptionsItemSelected(item)
+  - getWorkingText() : boolean
+  - saveNote() : boolean
+  - setReminder()
+}
+class WorkingNote {
+  - mNote : Note
+  - mContent : String
+  - mAlertDate : long
+  - mMode : int
+  + {static} createEmptyNote(...) : WorkingNote
+  + {static} load(context, id) : WorkingNote
+  + saveNote() : boolean
+  + setWorkingText(text)
+  + setAlertDate(date, set)
+}
+class Note {
+  - mNoteDiffValues : ContentValues
+  - mNoteData : NoteData
+  + {static} getNewNoteId(context, folderId) : long
+  + setNoteValue(key, value)
+  + setTextData(key, value)
+  + isLocalModified() : boolean
+  + syncNote(context, noteId) : boolean
+}
+class NoteItemData {
+  + NoteItemData(context, cursor)
+  + getId() : long
+  + getSnippet() : String
+  + getType() : int
+  + hasAlert() : boolean
+}
+class DataUtils {
+  + {static} batchDeleteNotes(resolver, ids)
+  + {static} batchMoveToFolder(resolver, ids, folderId)
+  + {static} getSnippetById(resolver, noteId)
+}
+class "android.content.ContentResolver" as ContentResolver <<external>>
+class NotesProvider {
+  - mHelper : NotesDatabaseHelper
+  + query(uri, projection, selection, args, sortOrder)
+  + insert(uri, values) : Uri
+  + update(uri, values, selection, args)
+  + delete(uri, selection, args)
+}
+class NotesDatabaseHelper {
+  - DB_VERSION = 4
+  + createNoteTable(db)
+  + createDataTable(db)
+  + onCreate(db)
+  + onUpgrade(db, oldVersion, newVersion)
+}
+class Notes {
+  + CONTENT_NOTE_URI : Uri
+  + CONTENT_DATA_URI : Uri
+  + ID_ROOT_FOLDER = 0
+  + ID_TRASH_FOLER = -2
+}
+
+NotesListActivity ..> NoteItemData : 列表项数据
+NotesListActivity ..> NoteEditActivity : 显式 Intent
+NotesListActivity ..> DataUtils : 删除 / 移动 / 导出辅助
+NoteEditActivity "1" *-- "1" WorkingNote : 当前编辑对象
+WorkingNote "1" *-- "1" Note : 累积变更
+WorkingNote ..> ContentResolver : 加载 note / data
+Note ..> ContentResolver : 插入与同步变更
+DataUtils ..> ContentResolver : 批量数据操作
+ContentResolver ..> NotesProvider : content://micode_notes
+NotesProvider "1" o-- "1" NotesDatabaseHelper : SQLiteOpenHelper
+NotesProvider ..> Notes : URI / 列契约
+WorkingNote ..> Notes : URI / 列契约
+
+note right of WorkingNote : saveNote() 先检查 isWorthSaving()；\n新便签分配 id，再调用 Note.syncNote()。
+note bottom of NotesDatabaseHelper : note 表保存属性，data 表保存正文或通话数据；\n触发器同步摘要、文件夹计数和级联删除。
+@enduml

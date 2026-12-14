@@ -1,0 +1,61 @@
+@startuml
+!include _uml-style.puml
+title UML-07 原始系统顺序图：Google Tasks 同步
+
+actor 用户 as user
+participant NotesListActivity as list
+participant GTaskSyncService as service
+participant GTaskASyncTask as task
+participant GTaskManager as manager
+participant GTaskClient as client
+participant SqlNote as sql
+participant "Google Tasks" as google
+participant NotesPreferenceActivity as prefs
+
+user -> list : 点击“同步”
+list -> service : startSync(activity)
+service -> manager : getInstance().setActivityContext(activity)
+list -> service : startService(ACTION_START_SYNC)
+service -> service : onStartCommand() → startSync()
+service -> task : new GTaskASyncTask(...); execute()
+task -> manager : sync(context, this)
+manager -> client : resetUpdateArray()
+manager -> client : login(activity)
+client -> google : 获取认证并登录
+
+alt 登录 / 网络失败
+  google --> client : 失败
+  client --> manager : NetworkFailureException
+  manager --> task : STATE_NETWORK_ERROR
+else 登录成功
+  manager -> manager : initGTaskList()
+  manager -> client : getTaskLists()
+  client -> google : HTTPS 获取列表
+  google --> client : JSON 列表
+  client --> manager : JSONArray
+  manager -> manager : syncContent() / syncFolder()
+
+  loop 本地与远程节点仍有同步动作
+    manager -> sql : 读取 / setContent() / commit()
+    sql --> manager : 本地便签与同步状态
+    opt 需要更新远程
+      manager -> client : addUpdateNode() / deleteNode()
+      manager -> client : commitUpdate()
+      client -> google : HTTPS 提交变更
+      google --> client : 响应
+    end
+  end
+  manager --> task : STATE_SUCCESS 或 STATE_SYNC_CANCELLED
+end
+
+task -> service : sendBroadcast(progress)
+task -> task : onPostExecute(result)
+opt STATE_SUCCESS
+  task -> prefs : setLastSyncTime(now)
+end
+task -> service : onComplete()
+service -> service : mSyncTask = null; stopSelf()
+service --> list : 同步状态 / 进度广播
+
+note over task,manager : 进度通过 onProgressUpdate() 显示通知；\n网络错误、内部错误与取消分别映射为不同结果状态。
+@enduml

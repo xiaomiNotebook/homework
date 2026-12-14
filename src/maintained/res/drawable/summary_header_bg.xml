@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- M03 AI 摘要页顶部渐变背景 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <gradient
+        android:angle="270"
+        android:endColor="@color/summary_brand_dark"
+        android:startColor="@color/summary_brand"
+        android:type="linear" />
+</shape>

@@ -1,0 +1,91 @@
+@startuml
+!include _uml-style.puml
+title UML-10 维护后类图：M01 回收站与 M02 置顶优先级
+
+class NotesListActivity <<modified>> {
+  + onStart()
+  - startAsyncNotesListQuery()
+  - batchDelete()
+  - showEmptyTrashConfirm()
+  - openTrash()
+}
+class NoteEditActivity <<modified>> {
+  - deleteCurrentNote()
+  + onOptionsItemSelected(item)
+  - showPrioritySelector()
+  - restoreCurrentNoteFromTrash()
+  - permanentDeleteCurrentNote()
+}
+class NotesPreferenceActivity <<modified>> {
+  + onCreate(savedInstanceState)
+}
+class WorkingNote <<modified>> {
+  - mPinned : boolean
+  - mPriority : int
+  + setPinned(pinned)
+  + setPriority(priority)
+  + isPinned() : boolean
+  + getPriority() : int
+  + saveNote() : boolean
+}
+class Note <<unchanged>> {
+  + setNoteValue(key, value)
+  + syncNote(context, noteId) : boolean
+}
+class NoteItemData <<modified>> {
+  + PROJECTION : String[]
+  + isPinned() : boolean
+  + getPriority() : int
+  + getDeletedDate() : long
+}
+class Notes <<modified>> {
+  + ID_TRASH_FOLER = -3
+  + PINNED = "pinned"
+  + PRIORITY = "priority"
+  + DELETED_DATE = "deleted_date"
+}
+class NotesDatabaseHelper <<modified>> {
+  - DB_VERSION = 6
+  + onCreate(db)
+  + onUpgrade(db, oldVersion, newVersion)
+}
+class DataUtils <<modified>> {
+  + {static} moveToTrash(resolver, ids) : boolean
+  + {static} restoreFromTrash(resolver, ids) : boolean
+  + {static} permanentDelete(resolver, ids) : boolean
+  + {static} emptyTrash(resolver) : boolean
+  + {static} deleteExpiredNotes(resolver, now, days) : int
+}
+class TrashPolicy <<new>> {
+  + DEFAULT_RETENTION_DAYS = 30
+  + {static} parseRetentionDays(value) : int
+  + {static} isExpired(deletedDate, now, days) : boolean
+  + {static} getRemainingDays(deletedDate, now, days) : int
+}
+class NotePriority <<new>> {
+  + LOW = 0
+  + MEDIUM = 1
+  + HIGH = 2
+  + {static} normalize(priority) : int
+}
+
+NotesListActivity ..> DataUtils : 删除 / 恢复 / 清理
+NoteEditActivity ..> DataUtils : 单条删除
+NoteEditActivity --> WorkingNote : 置顶 / 优先级
+WorkingNote "1" *-- "1" Note : 变更缓冲
+WorkingNote ..> NotePriority : 归一化
+NotesListActivity ..> NoteItemData : 展示状态
+NotesListActivity ..> Notes : PINNED DESC, PRIORITY DESC,\nMODIFIED_DATE DESC
+DataUtils ..> Notes : 回收站 ID / 数据列
+DataUtils ..> TrashPolicy : 过期判断
+NotesPreferenceActivity ..> TrashPolicy : 7 / 30 / 60 / 90 天
+NotesDatabaseHelper ..> Notes : v5 增加三列；v6 增加历史表
+NoteItemData ..> TrashPolicy : 剩余天数
+
+legend right
+  |= 颜色 |= 元素状态 |
+  | <back:#E8F5E9>绿色</back> | 新增类 |
+  | <back:#FFF3E0>橙色</back> | 修改类 |
+  | <back:#ECEFF1>蓝灰</back> | 未改动类 |
+endlegend
+@enduml

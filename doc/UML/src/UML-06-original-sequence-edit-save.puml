@@ -1,0 +1,54 @@
+@startuml
+!include _uml-style.puml
+title UML-06 原始系统顺序图：编辑并保存便签
+
+actor 用户 as user
+participant NoteEditActivity as activity
+participant WorkingNote as working
+participant Note as note
+participant "ContentResolver" as resolver
+participant NotesProvider as provider
+database "note.db" as db
+
+user -> activity : 输入正文后返回 / 离开页面
+activity -> activity : onBackPressed() / onPause()
+activity -> activity : saveNote()
+activity -> activity : getWorkingText()
+activity -> working : setWorkingText(text)
+activity -> working : saveNote()
+working -> working : isWorthSaving()
+
+alt 已删除、空新便签或无本地修改
+  working --> activity : false（不写库）
+else 新便签或已有便签发生修改
+  opt 新便签（noteId <= 0）
+    working -> note : getNewNoteId(context, folderId)
+    note -> resolver : insert(CONTENT_NOTE_URI, values)
+    resolver -> provider : insert(uri, values)
+    provider -> db : INSERT note
+    db --> provider : noteId
+    provider --> resolver : note Uri
+    resolver --> note : note Uri
+    note --> working : noteId
+  end
+
+  working -> note : syncNote(context, noteId)
+  note -> resolver : update(CONTENT_NOTE_URI/id, noteDiff)
+  resolver -> provider : update(...)
+  provider -> db : UPDATE note
+  opt 正文或通话数据有修改
+    note -> resolver : insert / update(CONTENT_DATA_URI, dataDiff)
+    resolver -> provider : insert / update(...)
+    provider -> db : 写入 data；触发器更新 note.snippet
+  end
+  note --> working : boolean（saveNote 未据此增加分支）
+  opt 已绑定有效桌面小部件
+    working -> activity : onWidgetChanged()
+    activity -> activity : updateWidget() / sendBroadcast()
+  end
+  working --> activity : true
+end
+activity --> user : 保存结束；成功时 setResult(RESULT_OK)
+
+note over working,note : WorkingNote 负责编辑状态与保存门槛，\nNote 负责累积 ContentValues 并同步到 Provider。
+@enduml

@@ -1,0 +1,14 @@
+# generated files
+bin/
+gen/
+
+# Local configuration file (sdk path, etc)
+project.properties
+.settings/
+.classpath
+.project
+
+# Gradle 本机构建环境与产物（不提交）
+.gradle/
+build/
+local.properties

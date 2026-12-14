@@ -1,0 +1,104 @@
+' 小米便签 UML 统一视觉规范；由全部 UML-*.puml 引用。
+!$BASE_FILL = "#ECEFF1"
+!$BASE_BORDER = "#546E7A"
+!$NEW_FILL = "#E8F5E9"
+!$NEW_BORDER = "#2E7D32"
+!$MODIFIED_FILL = "#FFF3E0"
+!$MODIFIED_BORDER = "#EF6C00"
+!$TEXT = "#263238"
+!$ARROW = "#455A64"
+
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 14
+skinparam defaultFontColor $TEXT
+skinparam titleFontSize 22
+skinparam titleFontColor #17455B
+skinparam captionFontSize 11
+skinparam dpi 120
+skinparam shadowing false
+skinparam roundCorner 6
+skinparam ArrowColor $ARROW
+skinparam ArrowFontColor $TEXT
+skinparam ArrowThickness 1.2
+skinparam linetype polyline
+skinparam packageBorderColor $BASE_BORDER
+skinparam packageBackgroundColor #F8FAFC
+skinparam packageFontColor $TEXT
+skinparam componentBorderColor $BASE_BORDER
+skinparam componentBackgroundColor $BASE_FILL
+skinparam classBorderColor $BASE_BORDER
+skinparam classBackgroundColor $BASE_FILL
+skinparam classAttributeIconSize 0
+skinparam usecaseBorderColor $BASE_BORDER
+skinparam usecaseBackgroundColor #F8FAFC
+skinparam actorBorderColor $BASE_BORDER
+skinparam actorBackgroundColor #F8FAFC
+skinparam boundaryBorderColor $BASE_BORDER
+skinparam NoteBackgroundColor #FFFDE7
+skinparam NoteBorderColor #8D6E63
+skinparam LegendBackgroundColor #FFFFFF
+skinparam LegendBorderColor #B0BEC5
+skinparam sequenceParticipantBorderColor $BASE_BORDER
+skinparam sequenceParticipantBackgroundColor $BASE_FILL
+skinparam sequenceLifeLineBorderColor #90A4AE
+skinparam sequenceArrowColor $ARROW
+skinparam sequenceGroupBackgroundColor #F8FAFC
+skinparam sequenceGroupBorderColor #B0BEC5
+skinparam sequenceDividerBackgroundColor #E3F2FD
+skinparam sequenceDividerBorderColor #64B5F6
+
+skinparam class<<new>> {
+  BackgroundColor $NEW_FILL
+  BorderColor $NEW_BORDER
+}
+skinparam class<<modified>> {
+  BackgroundColor $MODIFIED_FILL
+  BorderColor $MODIFIED_BORDER
+}
+skinparam class<<unchanged>> {
+  BackgroundColor $BASE_FILL
+  BorderColor $BASE_BORDER
+}
+skinparam class<<external>> {
+  BackgroundColor #F5F5F5
+  BorderColor #78909C
+  FontColor #455A64
+}
+skinparam interface<<new>> {
+  BackgroundColor $NEW_FILL
+  BorderColor $NEW_BORDER
+}
+skinparam interface<<modified>> {
+  BackgroundColor $MODIFIED_FILL
+  BorderColor $MODIFIED_BORDER
+}
+skinparam interface<<unchanged>> {
+  BackgroundColor $BASE_FILL
+  BorderColor $BASE_BORDER
+}
+skinparam package<<new>> {
+  BackgroundColor $NEW_FILL
+  BorderColor $NEW_BORDER
+}
+skinparam package<<modified>> {
+  BackgroundColor $MODIFIED_FILL
+  BorderColor $MODIFIED_BORDER
+}
+skinparam package<<unchanged>> {
+  BackgroundColor $BASE_FILL
+  BorderColor $BASE_BORDER
+}
+skinparam component<<new>> {
+  BackgroundColor $NEW_FILL
+  BorderColor $NEW_BORDER
+}
+skinparam component<<modified>> {
+  BackgroundColor $MODIFIED_FILL
+  BorderColor $MODIFIED_BORDER
+}
+skinparam component<<unchanged>> {
+  BackgroundColor $BASE_FILL
+  BorderColor $BASE_BORDER
+}
+hide empty fields
+hide empty methods

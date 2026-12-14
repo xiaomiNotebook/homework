@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 次操作按钮（复制/另存）：白底描边，禁用时变灰 -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_enabled="false">
+        <shape android:shape="rectangle">
+            <solid android:color="#F7F8FB" />
+            <stroke android:width="1dp" android:color="@color/summary_divider" />
+            <corners android:radius="20dp" />
+        </shape>
+    </item>
+    <item android:state_pressed="true">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/summary_brand_light" />
+            <stroke android:width="1dp" android:color="@color/summary_brand" />
+            <corners android:radius="20dp" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/summary_card_bg" />
+            <stroke android:width="1dp" android:color="@color/summary_brand" />
+            <corners android:radius="20dp" />
+        </shape>
+    </item>
+</selector>

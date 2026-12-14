@@ -1,0 +1,70 @@
+@startuml
+!include _uml-style.puml
+title UML-12 维护后类图：M05 历史版本与 M06 撤销重做
+
+class NoteEditActivity <<modified>> {
+  - mUndoStack : Stack<String>
+  - mRedoStack : Stack<String>
+  - mIsUndoRedoAction : boolean
+  - mLastText : String
+  - saveNote() : boolean
+  - showHistoryDialog()
+  - 匿名 TextWatcher.afterTextChanged(s)
+  - 撤销 / 重做按钮与菜单监听器
+}
+class HistoryUtils <<new>> {
+  + {static} getDbContent(context, noteId) : String
+  + {static} saveHistory(context, noteId, content)
+  + {static} getHistoryCursor(context, noteId) : Cursor
+}
+class WorkingNote <<modified>> {
+  + getContent() : String
+  + setWorkingText(text)
+  + saveNote() : boolean
+  + existInDatabase() : boolean
+}
+class "Stack<String>" as UndoStack <<unchanged>>
+class "Stack<String>" as RedoStack <<unchanged>>
+class ContentResolver <<unchanged>>
+class NotesProvider <<unchanged>>
+class NotesDatabaseHelper <<modified>> {
+  - DB_VERSION = 6
+  + onUpgrade(db, oldVersion, newVersion)
+}
+class "note_history\n（SQLite 表）" as history <<new>> {
+  + _id : INTEGER
+  + note_id : INTEGER
+  + content : TEXT
+  + modified_date : INTEGER
+}
+
+NoteEditActivity "1" *-- "1" UndoStack : mUndoStack
+NoteEditActivity "1" *-- "1" RedoStack : mRedoStack
+NoteEditActivity ..> HistoryUtils : 保存前读旧正文\n保存后写旧版本快照
+NoteEditActivity --> WorkingNote : setWorkingText / saveNote
+HistoryUtils --> ContentResolver : 按 note_id 查询完整 data.content
+ContentResolver --> NotesProvider : note / data 访问
+HistoryUtils --> NotesDatabaseHelper : 直接访问 note_history
+NotesDatabaseHelper --> history : v6 建表
+HistoryUtils --> history : INSERT；最多保留 10 条\nORDER BY modified_date DESC, _id DESC
+
+note right of NoteEditActivity
+  撤销与重做由 Activity 内两个 Stack 实现，
+  没有独立 UndoManager。
+  正常文本变化：旧文本入撤销栈、清空重做栈；
+  撤销 / 重做期间用 mIsUndoRedoAction 防止再次入栈。
+end note
+
+note bottom of HistoryUtils
+  getDbContent 必须先于 getWorkingText 与 WorkingNote.saveNote。
+  note_history 未暴露给 ContentProvider；
+  共享 SQLiteDatabase 不关闭，只关闭 Cursor。
+end note
+
+legend right
+  |= 颜色 |= 元素状态 |
+  | <back:#E8F5E9>绿色</back> | 新增类 / 表 |
+  | <back:#FFF3E0>橙色</back> | 修改类 |
+  | <back:#ECEFF1>蓝灰</back> | 未改动类 / 平台类型 |
+endlegend
+@enduml

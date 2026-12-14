@@ -1,0 +1,304 @@
+--------- beginning of main
+12-02 10:55:16.305   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:55:16.305   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:55:16.306   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:55:16.306   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:55:16.306  2635  2782 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-02 10:55:16.306   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:55:16.307   813   813 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:55:16.307  2635  2782 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-02 10:55:16.309  2635  2782 I AiAiEcho: EchoTargets: 
+12-02 10:55:16.309  2635  2782 I AiAiEcho: Filtered by AiAi flag check: 
+12-02 10:55:16.309  2635  2782 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+--------- beginning of system
+12-02 10:55:16.308   813   813 D BatterySaverPolicy: accessibility changed to false, updating policy.
+12-02 10:55:16.311  2635  2782 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-02 10:55:16.313  2635  2782 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface ambientcue with targets# 0 (types=[])
+12-02 10:55:16.314  1090  1294 I AmbientCueRepository: Receiving SmartSpace targets # 0
+12-02 10:55:16.316  2635  2782 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-02 10:55:16.323  2635  2782 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-02 10:55:16.325  1090  1090 W SsPagerDots: Total number of pages invalid: 0. Assuming 1 page.
+12-02 10:55:16.934   702  8329 D CCodecBufferChannel: [c2.android.vorbis.decoder#497] buffers after EOS ignored (0 us)
+12-02 10:55:16.937   702  8329 D CCodecBufferChannel: [c2.android.vorbis.decoder#497] buffers after EOS ignored (0 us)
+12-02 10:55:16.938   702  8327 D AudioTrack: stop(16): called with 91283 frames delivered
+12-02 10:55:16.942   813  1869 E AppOps  : attributionTag  not declared in manifest of net.micode.notes
+12-02 10:55:16.944   813  1869 E AppOps  : attributionTag  not declared in manifest of net.micode.notes
+12-02 10:55:17.337  8377  8377 W libbinder.BackendUnifiedServiceManager: Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: package
+12-02 10:55:17.373   638   746 D AF::Track: interceptBuffer: took 720us to intercept 0 tracks
+12-02 10:55:17.485  2585  5865 I artd    : GetBestInfo: odex next to the dex file (/product/priv-app/PrebuiltGmsCore/oat/x86_64/PrebuiltGmsCore.odex) is kOatUpToDate with filter 'verify' executable 'false'
+12-02 10:55:17.487  2585  5865 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000001/CronetDynamite.apk has no usable artifacts
+12-02 10:55:17.488  2585  5865 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000002/DynamiteLoader.apk has no usable artifacts
+12-02 10:55:17.492  2585  5865 I artd    : GetBestInfo: vdex next to the dex file (/data/user/0/com.google.android.gms/app_dg_cache/9BCBC14EE674B00B958D4B0C5B4BD883630AA39E/oat/x86_64/the.vdex) is kOatUpToDate with filter 'verify' executable 'false'
+12-02 10:55:17.495  2585  5865 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000006/MapsDynamite.apk has no usable artifacts
+12-02 10:55:17.496  2585  5865 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000005/GoogleCertificates.apk has no usable artifacts
+12-02 10:55:17.498  2585  5865 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000007/MeasurementDynamite.apk has no usable artifacts
+12-02 10:55:17.514   813   913 E AppOps  : attributionTag  not declared in manifest of net.micode.notes
+12-02 10:55:17.516   813   913 E AppOps  : attributionTag  not declared in manifest of net.micode.notes
+12-02 10:55:17.519   813   913 E AppOps  : attributionTag  not declared in manifest of net.micode.notes
+12-02 10:55:17.520   813   913 E AppOps  : attributionTag  not declared in manifest of net.micode.notes
+12-02 10:55:17.564   702  8327 W AudioTrack: pauseAndWait: timeout expired state:7 still pausing:7 after 42 ms
+12-02 10:55:17.570   813  2391 E AppOps  : attributionTag  not declared in manifest of net.micode.notes
+12-02 10:55:17.571   813  2391 E AppOps  : attributionTag  not declared in manifest of net.micode.notes
+12-02 10:55:17.575   702  2589 D MediaPlayerService: onAudioDeviceUpdate deviceIds: 2
+12-02 10:55:17.577   638  2535 D NativePermissionController: checkPermission: missing 13 for 10263
+12-02 10:55:17.578   702  8328 D MediaCodec: keep callback message for reclaim
+12-02 10:55:17.579   638  2535 D NativePermissionController: checkPermission: missing 13 for 10263
+12-02 10:55:17.579   702  8329 I CCodecConfig: query failed after returning 8 values (BAD_INDEX)
+12-02 10:55:17.582   702  8329 W Codec2Client: query -- param skipped: index = 1342179345.
+12-02 10:55:17.582   702  8329 W Codec2Client: query -- param skipped: index = 2415921170.
+12-02 10:55:17.582   638  2535 D NativePermissionController: checkPermission: missing 13 for 10263
+12-02 10:55:17.583   638  2535 D NativePermissionController: checkPermission: missing 13 for 10263
+12-02 10:55:17.588   706  8335 D C2SoftVorbisDec: vorbis_dsp_synthesis returned -135; ignored
+12-02 10:55:17.590   706  8335 D C2SoftVorbisDec: vorbis_dsp_synthesis returned -135; ignored
+12-02 10:55:17.600   702  8327 D AudioTrack: getTimestamp_l(16): device stall time corrected using current time 2413725535874
+12-02 10:55:19.157  1227  1357 D SatelliteController: iisInCarrierRoamingNbIotNtn: satellite is disabled
+12-02 10:55:19.158  1227  1357 D SatelliteController: getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-02 10:55:19.193   702  8329 D CCodecBufferChannel: [c2.android.vorbis.decoder#497] buffers after EOS ignored (0 us)
+12-02 10:55:19.194   702  8329 D CCodecBufferChannel: [c2.android.vorbis.decoder#497] buffers after EOS ignored (0 us)
+12-02 10:55:19.197   702  8329 D CCodecBufferChannel: [c2.android.vorbis.decoder#497] buffers after EOS ignored (0 us)
+12-02 10:55:19.449   702  8327 D AudioTrack: stop(16): called with 91283 frames delivered
+12-02 10:55:19.449   813   913 E AppOps  : attributionTag  not declared in manifest of net.micode.notes
+12-02 10:55:19.450   813   913 E AppOps  : attributionTag  not declared in manifest of net.micode.notes
+12-02 10:55:19.662   813   913 D WifiNl80211Manager: Scan result ready event
+12-02 10:55:19.662   813   913 D WifiNative: Scan result ready event
+12-02 10:55:19.666  1437  2516 I WifiScanner: onFullResults
+12-02 10:55:19.672   813   979 I HalDevMgr: bestIfaceCreationProposal is null, requestIface=STA, existingIface=[name=wlan0 type=STA]
+12-02 10:55:19.829   813  2391 E AppOps  : attributionTag  not declared in manifest of net.micode.notes
+12-02 10:55:19.830   813  2391 E AppOps  : attributionTag  not declared in manifest of net.micode.notes
+12-02 10:55:19.837   813  2391 E AppOps  : attributionTag  not declared in manifest of net.micode.notes
+12-02 10:55:19.838   813  2391 E AppOps  : attributionTag  not declared in manifest of net.micode.notes
+12-02 10:55:19.882   702  8327 W AudioTrack: pauseAndWait: timeout expired state:7 still pausing:7 after 41 ms
+12-02 10:55:19.885   813  2391 E AppOps  : attributionTag  not declared in manifest of net.micode.notes
+12-02 10:55:19.888   813  2391 E AppOps  : attributionTag  not declared in manifest of net.micode.notes
+12-02 10:55:19.895   702  8328 D MediaCodec: keep callback message for reclaim
+12-02 10:55:19.897   702  8329 I CCodecConfig: query failed after returning 8 values (BAD_INDEX)
+12-02 10:55:19.900   702  8329 W Codec2Client: query -- param skipped: index = 1342179345.
+12-02 10:55:19.901   702  8329 W Codec2Client: query -- param skipped: index = 2415921170.
+12-02 10:55:19.910   706  8335 D C2SoftVorbisDec: vorbis_dsp_synthesis returned -135; ignored
+12-02 10:55:19.912   706  8335 D C2SoftVorbisDec: vorbis_dsp_synthesis returned -135; ignored
+12-02 10:55:19.925   702  8327 D AudioTrack: getTimestamp_l(16): device stall time corrected using current time 2416049969274
+12-02 10:55:20.628   702  8329 D BufferPoolAccessor2.0: bufferpool2 0x75d70420d318 : 9(294912 size) total buffers - 5(163840 size) used buffers - 1912/1921 (recycle/alloc) - 24/3714 (fetch/transfer)
+12-02 10:55:20.633   706  8335 D BufferPoolAccessor2.0: bufferpool2 0x71e399a08ac8 : 3(98304 size) total buffers - 1(32768 size) used buffers - 1853/1856 (recycle/alloc) - 3/1806 (fetch/transfer)
+12-02 10:55:21.798   702  8327 D AudioTrack: stop(16): called with 91283 frames delivered
+12-02 10:55:21.799   813  2391 E AppOps  : attributionTag  not declared in manifest of net.micode.notes
+12-02 10:55:21.801   813  2391 E AppOps  : attributionTag  not declared in manifest of net.micode.notes
+12-02 10:55:22.186   813   913 E AppOps  : attributionTag  not declared in manifest of net.micode.notes
+12-02 10:55:22.187   813   913 E AppOps  : attributionTag  not declared in manifest of net.micode.notes
+12-02 10:55:22.191   813   913 E AppOps  : attributionTag  not declared in manifest of net.micode.notes
+12-02 10:55:22.192   813  2391 E AppOps  : attributionTag  not declared in manifest of net.micode.notes
+12-02 10:55:22.235   702  8327 W AudioTrack: pauseAndWait: timeout expired state:7 still pausing:7 after 41 ms
+12-02 10:55:22.242   813  2391 E AppOps  : attributionTag  not declared in manifest of net.micode.notes
+12-02 10:55:22.243   813  2391 E AppOps  : attributionTag  not declared in manifest of net.micode.notes
+12-02 10:55:22.246   702  1085 D MediaPlayerService: onAudioDeviceUpdate deviceIds: 2
+12-02 10:55:22.250   638  2535 D NativePermissionController: checkPermission: missing 13 for 10263
+12-02 10:55:22.252   702  8328 D MediaCodec: keep callback message for reclaim
+12-02 10:55:22.253   638  2535 D NativePermissionController: checkPermission: missing 13 for 10263
+12-02 10:55:22.255   702  8329 I CCodecConfig: query failed after returning 8 values (BAD_INDEX)
+12-02 10:55:22.256   638  2535 D NativePermissionController: checkPermission: missing 13 for 10263
+12-02 10:55:22.258   638  2535 D NativePermissionController: checkPermission: missing 13 for 10263
+12-02 10:55:22.259   702  8329 W Codec2Client: query -- param skipped: index = 1342179345.
+12-02 10:55:22.259   702  8329 W Codec2Client: query -- param skipped: index = 2415921170.
+12-02 10:55:22.266   706  8335 D C2SoftVorbisDec: vorbis_dsp_synthesis returned -135; ignored
+12-02 10:55:22.270   706  8335 D C2SoftVorbisDec: vorbis_dsp_synthesis returned -135; ignored
+12-02 10:55:22.277   702  8327 D AudioTrack: getTimestamp_l(16): device stall time corrected using current time 2418402400474
+12-02 10:55:22.699   638   746 D AudioFlinger: mixer(0x796068b70790) throttle end: throttle time(9)
+12-02 10:55:22.814   638   746 D AudioFlinger: mixer(0x796068b70790) throttle end: throttle time(23)
+12-02 10:55:23.956   702  8329 D CCodecBufferChannel: [c2.android.vorbis.decoder#497] buffers after EOS ignored (0 us)
+12-02 10:55:23.958   702  8329 D CCodecBufferChannel: [c2.android.vorbis.decoder#497] buffers after EOS ignored (0 us)
+12-02 10:55:23.960   702  8327 D AudioTrack: stop(16): called with 91283 frames delivered
+12-02 10:55:23.962   813  1869 E AppOps  : attributionTag  not declared in manifest of net.micode.notes
+12-02 10:55:23.964   813  1869 E AppOps  : attributionTag  not declared in manifest of net.micode.notes
+12-02 10:55:24.521   813  1869 E AppOps  : attributionTag  not declared in manifest of net.micode.notes
+12-02 10:55:24.523   813  1869 E AppOps  : attributionTag  not declared in manifest of net.micode.notes
+12-02 10:55:24.527   813  1869 E AppOps  : attributionTag  not declared in manifest of net.micode.notes
+12-02 10:55:24.530   813  1869 E AppOps  : attributionTag  not declared in manifest of net.micode.notes
+12-02 10:55:24.574   702  8327 W AudioTrack: pauseAndWait: timeout expired state:7 still pausing:7 after 42 ms
+12-02 10:55:24.586   813  1869 E AppOps  : attributionTag  not declared in manifest of net.micode.notes
+12-02 10:55:24.589   813  1869 E AppOps  : attributionTag  not declared in manifest of net.micode.notes
+12-02 10:55:24.597   702  8328 D MediaCodec: keep callback message for reclaim
+12-02 10:55:24.598   702  8329 I CCodecConfig: query failed after returning 8 values (BAD_INDEX)
+12-02 10:55:24.604   702  8329 W Codec2Client: query -- param skipped: index = 1342179345.
+12-02 10:55:24.604   702  8329 W Codec2Client: query -- param skipped: index = 2415921170.
+12-02 10:55:24.608   706  8335 D C2SoftVorbisDec: vorbis_dsp_synthesis returned -135; ignored
+12-02 10:55:24.612   706  8335 D C2SoftVorbisDec: vorbis_dsp_synthesis returned -135; ignored
+12-02 10:55:24.631   702  8327 D AudioTrack: getTimestamp_l(16): device stall time corrected using current time 2420755757074
+12-02 10:55:25.090  8382  8382 W libbinder.BackendUnifiedServiceManager: Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: SurfaceFlingerAIDL
+12-02 10:55:25.090  8382  8382 W libbinder.BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-02 10:55:25.090  8382  8382 W libbinder.ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-02 10:55:25.225   813   858 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:55:25.245   813   858 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:55:25.653   702  8329 D BufferPoolAccessor2.0: bufferpool2 0x75d70420d318 : 9(294912 size) total buffers - 5(163840 size) used buffers - 2155/2164 (recycle/alloc) - 27/4188 (fetch/transfer)
+12-02 10:55:25.958   706  8335 D BufferPoolAccessor2.0: bufferpool2 0x71e399a08ac8 : 4(131072 size) total buffers - 1(32768 size) used buffers - 2100/2104 (recycle/alloc) - 4/2048 (fetch/transfer)
+12-02 10:55:26.276   702  8329 D CCodecBufferChannel: [c2.android.vorbis.decoder#497] buffers after EOS ignored (0 us)
+12-02 10:55:26.277   702  8329 D CCodecBufferChannel: [c2.android.vorbis.decoder#497] buffers after EOS ignored (0 us)
+12-02 10:55:26.292   813   858 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+12-02 10:55:26.538   702  8327 D AudioTrack: stop(16): called with 91283 frames delivered
+12-02 10:55:26.539   813  2391 E AppOps  : attributionTag  not declared in manifest of net.micode.notes
+12-02 10:55:26.541   813  2391 E AppOps  : attributionTag  not declared in manifest of net.micode.notes
+12-02 10:55:26.923   813  2391 E AppOps  : attributionTag  not declared in manifest of net.micode.notes
+12-02 10:55:26.924   813  2391 E AppOps  : attributionTag  not declared in manifest of net.micode.notes
+12-02 10:55:26.936   813  2391 E AppOps  : attributionTag  not declared in manifest of net.micode.notes
+12-02 10:55:26.937   813  2391 E AppOps  : attributionTag  not declared in manifest of net.micode.notes
+12-02 10:55:26.981   702  8327 W AudioTrack: pauseAndWait: timeout expired state:7 still pausing:7 after 41 ms
+12-02 10:55:26.987   813  1869 E AppOps  : attributionTag  not declared in manifest of net.micode.notes
+12-02 10:55:26.989   813  1869 E AppOps  : attributionTag  not declared in manifest of net.micode.notes
+12-02 10:55:26.991   702  1085 D MediaPlayerService: onAudioDeviceUpdate deviceIds: 2
+12-02 10:55:26.992   638   906 D NativePermissionController: checkPermission: missing 13 for 10263
+12-02 10:55:26.994   638   906 D NativePermissionController: checkPermission: missing 13 for 10263
+12-02 10:55:26.995   702  8328 D MediaCodec: keep callback message for reclaim
+12-02 10:55:26.997   638   906 D NativePermissionController: checkPermission: missing 13 for 10263
+12-02 10:55:26.997   702  8329 I CCodecConfig: query failed after returning 8 values (BAD_INDEX)
+12-02 10:55:26.998   638   906 D NativePermissionController: checkPermission: missing 13 for 10263
+12-02 10:55:26.999   702  8329 W Codec2Client: query -- param skipped: index = 1342179345.
+12-02 10:55:27.000   702  8329 W Codec2Client: query -- param skipped: index = 2415921170.
+12-02 10:55:27.006   706  8335 D C2SoftVorbisDec: vorbis_dsp_synthesis returned -135; ignored
+12-02 10:55:27.008   706  8335 D C2SoftVorbisDec: vorbis_dsp_synthesis returned -135; ignored
+12-02 10:55:27.017   702  8327 D AudioTrack: getTimestamp_l(16): device stall time corrected using current time 2423142459574
+12-02 10:55:27.334  8385  8385 W libbinder.BackendUnifiedServiceManager: Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: package
+12-02 10:55:27.483  2585  5865 I artd    : GetBestInfo: odex next to the dex file (/product/priv-app/PrebuiltGmsCore/oat/x86_64/PrebuiltGmsCore.odex) is kOatUpToDate with filter 'verify' executable 'false'
+12-02 10:55:27.486  2585  5865 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000001/CronetDynamite.apk has no usable artifacts
+12-02 10:55:27.488  2585  5865 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000002/DynamiteLoader.apk has no usable artifacts
+12-02 10:55:27.492  2585  5865 I artd    : GetBestInfo: vdex next to the dex file (/data/user/0/com.google.android.gms/app_dg_cache/9BCBC14EE674B00B958D4B0C5B4BD883630AA39E/oat/x86_64/the.vdex) is kOatUpToDate with filter 'verify' executable 'false'
+12-02 10:55:27.494  2585  5865 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000006/MapsDynamite.apk has no usable artifacts
+12-02 10:55:27.496  2585  5865 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000005/GoogleCertificates.apk has no usable artifacts
+12-02 10:55:27.498  2585  5865 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000007/MeasurementDynamite.apk has no usable artifacts
+12-02 10:55:28.243   813   920 I UsageStatsService: User[0] Flushing usage stats to disk
+12-02 10:55:28.344   813  1041 D BackgroundInstallControlService: Package event received: 0
+12-02 10:55:28.707   702  8327 D AudioTrack: stop(16): called with 91283 frames delivered
+12-02 10:55:28.707   813  1869 E AppOps  : attributionTag  not declared in manifest of net.micode.notes
+12-02 10:55:28.711   813  1869 E AppOps  : attributionTag  not declared in manifest of net.micode.notes
+12-02 10:55:29.157  1227  1357 D SatelliteController: iisInCarrierRoamingNbIotNtn: satellite is disabled
+12-02 10:55:29.158  1227  1357 D SatelliteController: getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-02 10:55:29.239   813  1869 E AppOps  : attributionTag  not declared in manifest of net.micode.notes
+12-02 10:55:29.241   813  1869 E AppOps  : attributionTag  not declared in manifest of net.micode.notes
+12-02 10:55:29.246   813  1869 E AppOps  : attributionTag  not declared in manifest of net.micode.notes
+12-02 10:55:29.248   813  1869 E AppOps  : attributionTag  not declared in manifest of net.micode.notes
+12-02 10:55:29.296   702  8327 W AudioTrack: pauseAndWait: timeout expired state:7 still pausing:7 after 45 ms
+12-02 10:55:29.310   813  1758 E AppOps  : attributionTag  not declared in manifest of net.micode.notes
+12-02 10:55:29.312   813  1758 E AppOps  : attributionTag  not declared in manifest of net.micode.notes
+12-02 10:55:29.318   702  1085 D MediaPlayerService: onAudioDeviceUpdate deviceIds: 2
+12-02 10:55:29.322   638   906 D NativePermissionController: checkPermission: missing 13 for 10263
+12-02 10:55:29.324   638   906 D NativePermissionController: checkPermission: missing 13 for 10263
+12-02 10:55:29.325   702  8328 D MediaCodec: keep callback message for reclaim
+12-02 10:55:29.326   702  8329 I CCodecConfig: query failed after returning 8 values (BAD_INDEX)
+12-02 10:55:29.326   638   906 D NativePermissionController: checkPermission: missing 13 for 10263
+12-02 10:55:29.327   638  2535 D NativePermissionController: checkPermission: missing 13 for 10263
+12-02 10:55:29.330   702  8329 W Codec2Client: query -- param skipped: index = 1342179345.
+12-02 10:55:29.330   702  8329 W Codec2Client: query -- param skipped: index = 2415921170.
+12-02 10:55:29.336   706  8335 D C2SoftVorbisDec: vorbis_dsp_synthesis returned -135; ignored
+12-02 10:55:29.346   706  8335 D C2SoftVorbisDec: vorbis_dsp_synthesis returned -135; ignored
+12-02 10:55:29.367   702  8327 D AudioTrack: getTimestamp_l(16): device stall time corrected using current time 2425492211574
+12-02 10:55:30.951   702  8329 D CCodecBufferChannel: [c2.android.vorbis.decoder#497] buffers after EOS ignored (0 us)
+12-02 10:55:31.214   702  8327 D AudioTrack: stop(16): called with 91283 frames delivered
+12-02 10:55:31.216   813   913 E AppOps  : attributionTag  not declared in manifest of net.micode.notes
+12-02 10:55:31.218   813   913 E AppOps  : attributionTag  not declared in manifest of net.micode.notes
+12-02 10:55:31.593   813   913 E AppOps  : attributionTag  not declared in manifest of net.micode.notes
+12-02 10:55:31.596   813  1758 E AppOps  : attributionTag  not declared in manifest of net.micode.notes
+12-02 10:55:31.600   813  1758 E AppOps  : attributionTag  not declared in manifest of net.micode.notes
+12-02 10:55:31.600   813  1758 E AppOps  : attributionTag  not declared in manifest of net.micode.notes
+12-02 10:55:31.644   702  8327 W AudioTrack: pauseAndWait: timeout expired state:7 still pausing:7 after 42 ms
+12-02 10:55:31.647   813  1758 E AppOps  : attributionTag  not declared in manifest of net.micode.notes
+12-02 10:55:31.650   813  1758 E AppOps  : attributionTag  not declared in manifest of net.micode.notes
+12-02 10:55:31.655   702  8328 D MediaCodec: keep callback message for reclaim
+12-02 10:55:31.656   702  8329 I CCodecConfig: query failed after returning 8 values (BAD_INDEX)
+12-02 10:55:31.656   702  8329 D BufferPoolAccessor2.0: bufferpool2 0x75d70420d318 : 9(294912 size) total buffers - 5(163840 size) used buffers - 2421/2430 (recycle/alloc) - 29/4704 (fetch/transfer)
+12-02 10:55:31.658   702  8329 W Codec2Client: query -- param skipped: index = 1342179345.
+12-02 10:55:31.658   702  8329 W Codec2Client: query -- param skipped: index = 2415921170.
+12-02 10:55:31.665   706  8335 D BufferPoolAccessor2.0: bufferpool2 0x71e399a08ac8 : 4(131072 size) total buffers - 1(32768 size) used buffers - 2347/2351 (recycle/alloc) - 4/2289 (fetch/transfer)
+12-02 10:55:31.665   706  8335 D C2SoftVorbisDec: vorbis_dsp_synthesis returned -135; ignored
+12-02 10:55:31.668   706  8335 D C2SoftVorbisDec: vorbis_dsp_synthesis returned -135; ignored
+12-02 10:55:31.679   702  8327 D AudioTrack: getTimestamp_l(16): device stall time corrected using current time 2427804136974
+12-02 10:55:33.284   702  8329 D CCodecBufferChannel: [c2.android.vorbis.decoder#497] buffers after EOS ignored (0 us)
+12-02 10:55:33.547   702  8327 D AudioTrack: stop(16): called with 91283 frames delivered
+12-02 10:55:33.550   813  1758 E AppOps  : attributionTag  not declared in manifest of net.micode.notes
+12-02 10:55:33.552   813  1758 E AppOps  : attributionTag  not declared in manifest of net.micode.notes
+12-02 10:55:33.926   813  1758 E AppOps  : attributionTag  not declared in manifest of net.micode.notes
+12-02 10:55:33.929   813  1758 E AppOps  : attributionTag  not declared in manifest of net.micode.notes
+12-02 10:55:33.933   813   913 E AppOps  : attributionTag  not declared in manifest of net.micode.notes
+12-02 10:55:33.934   813  1758 E AppOps  : attributionTag  not declared in manifest of net.micode.notes
+12-02 10:55:33.977   702  8327 W AudioTrack: pauseAndWait: timeout expired state:7 still pausing:7 after 41 ms
+12-02 10:55:33.982   813  1758 E AppOps  : attributionTag  not declared in manifest of net.micode.notes
+12-02 10:55:33.983   813   913 E AppOps  : attributionTag  not declared in manifest of net.micode.notes
+12-02 10:55:33.989   702  8328 D MediaCodec: keep callback message for reclaim
+12-02 10:55:33.991   702  8329 I CCodecConfig: query failed after returning 8 values (BAD_INDEX)
+12-02 10:55:33.994   702  8329 W Codec2Client: query -- param skipped: index = 1342179345.
+12-02 10:55:33.995   702  8329 W Codec2Client: query -- param skipped: index = 2415921170.
+12-02 10:55:34.002   706  8335 D C2SoftVorbisDec: vorbis_dsp_synthesis returned -135; ignored
+12-02 10:55:34.005   706  8335 D C2SoftVorbisDec: vorbis_dsp_synthesis returned -135; ignored
+12-02 10:55:34.017   702  8327 D AudioTrack: getTimestamp_l(16): device stall time corrected using current time 2430141889474
+12-02 10:55:35.634   702  8327 D AudioTrack: stop(16): called with 91283 frames delivered
+12-02 10:55:35.636   813  1758 E AppOps  : attributionTag  not declared in manifest of net.micode.notes
+12-02 10:55:35.637   813   913 E AppOps  : attributionTag  not declared in manifest of net.micode.notes
+12-02 10:55:36.171   813   913 E AppOps  : attributionTag  not declared in manifest of net.micode.notes
+12-02 10:55:36.172   813  1758 E AppOps  : attributionTag  not declared in manifest of net.micode.notes
+12-02 10:55:36.176   813   913 E AppOps  : attributionTag  not declared in manifest of net.micode.notes
+12-02 10:55:36.177   813   913 E AppOps  : attributionTag  not declared in manifest of net.micode.notes
+12-02 10:55:36.223   702  8327 W AudioTrack: pauseAndWait: timeout expired state:7 still pausing:7 after 43 ms
+12-02 10:55:36.226   813   913 E AppOps  : attributionTag  not declared in manifest of net.micode.notes
+12-02 10:55:36.228   813   913 E AppOps  : attributionTag  not declared in manifest of net.micode.notes
+12-02 10:55:36.235   702  8328 D MediaCodec: keep callback message for reclaim
+12-02 10:55:36.237   702  8329 I CCodecConfig: query failed after returning 8 values (BAD_INDEX)
+12-02 10:55:36.240   702  8329 W Codec2Client: query -- param skipped: index = 1342179345.
+12-02 10:55:36.241   702  8329 W Codec2Client: query -- param skipped: index = 2415921170.
+12-02 10:55:36.246   706  8335 D C2SoftVorbisDec: vorbis_dsp_synthesis returned -135; ignored
+12-02 10:55:36.258   706  8335 D C2SoftVorbisDec: vorbis_dsp_synthesis returned -135; ignored
+12-02 10:55:36.273   702  8327 D AudioTrack: getTimestamp_l(16): device stall time corrected using current time 2432397721174
+12-02 10:55:36.962   702  8329 D BufferPoolAccessor2.0: bufferpool2 0x75d70420d318 : 9(294912 size) total buffers - 5(163840 size) used buffers - 2720/2729 (recycle/alloc) - 32/5290 (fetch/transfer)
+12-02 10:55:36.968   706  8335 D BufferPoolAccessor2.0: bufferpool2 0x71e399a08ac8 : 4(131072 size) total buffers - 1(32768 size) used buffers - 2640/2644 (recycle/alloc) - 4/2573 (fetch/transfer)
+12-02 10:55:37.328  8389  8389 W libbinder.BackendUnifiedServiceManager: Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: package
+12-02 10:55:37.471  2585  5865 I artd    : GetBestInfo: odex next to the dex file (/product/priv-app/PrebuiltGmsCore/oat/x86_64/PrebuiltGmsCore.odex) is kOatUpToDate with filter 'verify' executable 'false'
+12-02 10:55:37.472  2585  5865 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000001/CronetDynamite.apk has no usable artifacts
+12-02 10:55:37.473  2585  5865 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000002/DynamiteLoader.apk has no usable artifacts
+12-02 10:55:37.478  2585  5865 I artd    : GetBestInfo: vdex next to the dex file (/data/user/0/com.google.android.gms/app_dg_cache/9BCBC14EE674B00B958D4B0C5B4BD883630AA39E/oat/x86_64/the.vdex) is kOatUpToDate with filter 'verify' executable 'false'
+12-02 10:55:37.481  2585  5865 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000006/MapsDynamite.apk has no usable artifacts
+12-02 10:55:37.482  2585  5865 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000005/GoogleCertificates.apk has no usable artifacts
+12-02 10:55:37.483  2585  5865 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000007/MeasurementDynamite.apk has no usable artifacts
+12-02 10:55:37.859   702  8327 D AudioTrack: stop(16): called with 91283 frames delivered
+12-02 10:55:37.860   813   913 E AppOps  : attributionTag  not declared in manifest of net.micode.notes
+12-02 10:55:37.862   813   913 E AppOps  : attributionTag  not declared in manifest of net.micode.notes
+12-02 10:55:38.433   813   913 E AppOps  : attributionTag  not declared in manifest of net.micode.notes
+12-02 10:55:38.434   813   913 E AppOps  : attributionTag  not declared in manifest of net.micode.notes
+12-02 10:55:38.437   813   913 E AppOps  : attributionTag  not declared in manifest of net.micode.notes
+12-02 10:55:38.438   813   913 E AppOps  : attributionTag  not declared in manifest of net.micode.notes
+12-02 10:55:38.483   702  8327 W AudioTrack: pauseAndWait: timeout expired state:7 still pausing:7 after 41 ms
+12-02 10:55:38.490   813  1758 E AppOps  : attributionTag  not declared in manifest of net.micode.notes
+12-02 10:55:38.492   813  1869 E AppOps  : attributionTag  not declared in manifest of net.micode.notes
+12-02 10:55:38.498   702  2589 D MediaPlayerService: onAudioDeviceUpdate deviceIds: 2
+12-02 10:55:38.501   638  2535 D NativePermissionController: checkPermission: missing 13 for 10263
+12-02 10:55:38.501   702  8328 D MediaCodec: keep callback message for reclaim
+12-02 10:55:38.502   638   906 D NativePermissionController: checkPermission: missing 13 for 10263
+12-02 10:55:38.503   702  8329 I CCodecConfig: query failed after returning 8 values (BAD_INDEX)
+12-02 10:55:38.505   702  8329 W Codec2Client: query -- param skipped: index = 1342179345.
+12-02 10:55:38.506   702  8329 W Codec2Client: query -- param skipped: index = 2415921170.
+12-02 10:55:38.506   638   906 D NativePermissionController: checkPermission: missing 13 for 10263
+12-02 10:55:38.508   638   906 D NativePermissionController: checkPermission: missing 13 for 10263
+12-02 10:55:38.514   706  8335 D C2SoftVorbisDec: vorbis_dsp_synthesis returned -135; ignored
+12-02 10:55:38.517   706  8335 D C2SoftVorbisDec: vorbis_dsp_synthesis returned -135; ignored
+12-02 10:55:38.527   702  8327 D AudioTrack: getTimestamp_l(16): device stall time corrected using current time 2434652472074
+12-02 10:55:39.157  1227  1357 D SatelliteController: iisInCarrierRoamingNbIotNtn: satellite is disabled
+12-02 10:55:39.158  1227  1357 D SatelliteController: getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+12-02 10:55:40.366   702  8329 D CCodecBufferChannel: [c2.android.vorbis.decoder#497] buffers after EOS ignored (0 us)
+12-02 10:55:40.368   702  8329 D CCodecBufferChannel: [c2.android.vorbis.decoder#497] buffers after EOS ignored (0 us)
+12-02 10:55:40.369   702  8329 D CCodecBufferChannel: [c2.android.vorbis.decoder#497] buffers after EOS ignored (0 us)
+12-02 10:55:40.372   702  8327 D AudioTrack: stop(16): called with 91283 frames delivered
+12-02 10:55:40.374   813  1869 E AppOps  : attributionTag  not declared in manifest of net.micode.notes
+12-02 10:55:40.375   813  1869 E AppOps  : attributionTag  not declared in manifest of net.micode.notes
+12-02 10:55:40.772   813  1869 E AppOps  : attributionTag  not declared in manifest of net.micode.notes
+12-02 10:55:40.773   813  1869 E AppOps  : attributionTag  not declared in manifest of net.micode.notes
+12-02 10:55:40.778   813  1869 E AppOps  : attributionTag  not declared in manifest of net.micode.notes
+12-02 10:55:40.780   813  1869 E AppOps  : attributionTag  not declared in manifest of net.micode.notes
+12-02 10:55:40.824   702  8327 W AudioTrack: pauseAndWait: timeout expired state:7 still pausing:7 after 41 ms
+12-02 10:55:40.828   813  1869 E AppOps  : attributionTag  not declared in manifest of net.micode.notes
+12-02 10:55:40.830   813  1869 E AppOps  : attributionTag  not declared in manifest of net.micode.notes
+12-02 10:55:40.837   702  8328 D MediaCodec: keep callback message for reclaim
+12-02 10:55:40.839   702  8329 I CCodecConfig: query failed after returning 8 values (BAD_INDEX)
+12-02 10:55:40.841   702  8329 W Codec2Client: query -- param skipped: index = 1342179345.
+12-02 10:55:40.842   702  8329 W Codec2Client: query -- param skipped: index = 2415921170.
+12-02 10:55:40.849   706  8335 D C2SoftVorbisDec: vorbis_dsp_synthesis returned -135; ignored
+12-02 10:55:40.852   706  8335 D C2SoftVorbisDec: vorbis_dsp_synthesis returned -135; ignored
+12-02 10:55:40.865   702  8327 D AudioTrack: getTimestamp_l(16): device stall time corrected using current time 2436989641774
+12-02 10:55:42.157   702  8329 D BufferPoolAccessor2.0: bufferpool2 0x75d70420d318 : 9(294912 size) total buffers - 5(163840 size) used buffers - 2972/2981 (recycle/alloc) - 34/5780 (fetch/transfer)
+12-02 10:55:42.162   706  8335 D BufferPoolAccessor2.0: bufferpool2 0x71e399a08ac8 : 4(131072 size) total buffers - 1(32768 size) used buffers - 2885/2889 (recycle/alloc) - 4/2812 (fetch/transfer)
+12-02 10:55:42.747   702  8327 D AudioTrack: stop(16): called with 91283 frames delivered
+12-02 10:55:42.748   813  1869 E AppOps  : attributionTag  not declared in manifest of net.micode.notes
+12-02 10:55:42.750   813  1869 E AppOps  : attributionTag  not declared in manifest of net.micode.notes

@@ -1,0 +1,55 @@
+@startuml
+!include _uml-style.puml
+title UML-01 原始系统用例图\n小米便签 · 官方基线 81a6602
+left to right direction
+
+actor 用户 as user
+actor "桌面启动器" as launcher
+actor "Android 系统\n（时间 / 开机）" as android
+actor "Google Tasks" as google
+
+rectangle "小米便签原始系统" {
+  usecase "UC01 浏览便签与文件夹" as browse
+  usecase "UC02 新建 / 编辑便签" as edit
+  usecase "UC03 切换文本 / 清单模式" as checklist
+  usecase "UC04 设置 / 取消提醒" as reminder
+  usecase "UC05 设置字号与背景" as appearance
+  usecase "UC06 分享便签" as share
+  usecase "UC07 添加桌面快捷方式" as shortcut
+  usecase "UC08 删除 / 移动便签" as organize
+  usecase "UC09 搜索便签" as search
+  usecase "UC10 新建 / 重命名 / 删除文件夹" as folders
+  usecase "UC11 导出文本备份" as export
+  usecase "UC12 设置同步账号与背景偏好" as settings
+  usecase "UC13 同步 / 取消同步" as sync
+  usecase "UC14 通过小部件查看 / 新建便签" as widget
+  usecase "UC15 接收提醒并打开便签" as alert
+  usecase "UC16 开机后恢复未来提醒" as boot
+}
+
+user -- browse
+user -- edit
+user -- organize
+user -- search
+user -- folders
+user -- export
+user -- settings
+user -- sync
+launcher -- widget
+android -- alert
+android -- boot
+sync -- google
+
+checklist ..> edit : <<extend>>
+reminder ..> edit : <<extend>>
+appearance ..> edit : <<extend>>
+share ..> edit : <<extend>>
+shortcut ..> edit : <<extend>>
+widget ..> edit : 打开编辑器
+alert ..> edit : 查看便签
+
+note bottom of sync : 同步设置账号后启动 GTaskSyncService；\n同步中可取消并广播进度。
+note bottom of export : 导出到外部存储中的文本文件，\n原始系统不提供文本导入。
+
+caption 依据：AndroidManifest.xml、note_list.xml、note_edit.xml、preferences.xml 及对应 Activity 实现
+@enduml

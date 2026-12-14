@@ -1,0 +1,75 @@
+@startuml
+!include _uml-style.puml
+title UML-17 维护后顺序图：UTF-8 文本导入新便签
+
+actor 用户 as user #ECEFF1
+participant "NotesListActivity\n（修改）" as list #FFF3E0
+participant "系统文件选择器\n（未改动平台）" as picker #ECEFF1
+participant "AsyncTask\n（未改动平台）" as task #ECEFF1
+participant "ContentResolver\n（未改动）" as resolver #ECEFF1
+participant "NoteTextImporter\n（新增）" as importer #E8F5E9
+participant "WorkingNote\n（修改）" as working #FFF3E0
+participant "NotesProvider / SQLite\n（未改动）" as provider #ECEFF1
+
+user -> list : 点击“导入文本”
+list -> list : startImportTextPicker()
+list -> list : ACTION_GET_CONTENT\ntext/* + CATEGORY_OPENABLE
+alt 没有可处理 Intent 的应用
+  list --> user : 显示 I/O 错误提示
+else 文件选择器可用
+  list -> picker : startActivityForResult(REQUEST_CODE_IMPORT_TEXT)
+  picker --> user : 展示文本文件选择界面
+  alt 用户取消
+    picker --> list : onActivityResult(RESULT_CANCELED)
+    list --> user : 不导入，无副作用
+  else 用户选择文本文件
+    picker --> list : onActivityResult(RESULT_OK, uri)
+    list -> list : importTextFromUri(uri)
+    list -> task : execute(uri)
+    task -> resolver : openInputStream(uri)
+    resolver --> task : InputStream / IOException
+    alt 打开流成功
+      task -> importer : readUtf8Text(in)
+      importer -> importer : 分块读取；超过 1 MB 即返回 TOO_LARGE
+      importer -> importer : 去除 UTF-8 BOM；严格校验 UTF-8
+      importer --> task : Result(SUCCESS / EMPTY /\nINVALID_UTF8 / TOO_LARGE / IO_ERROR)
+      task -> task : finally 关闭 InputStream
+    else 打开流失败
+      task --> task : Result(RESULT_IO_ERROR)
+    end
+    task -> list : onPostExecute(result)
+
+    alt RESULT_SUCCESS
+      list -> working : createEmptyNote(context, currentFolderId, ...)
+      list -> working : setWorkingText(result.text)
+      list -> working : saveNote()
+      working -> provider : 创建新 note / data 记录
+      provider --> working : 持久化结果
+      working --> list : saved : boolean
+      alt saved=true
+        list -> list : 清空旧 Cursor；startAsyncNotesListQuery()
+        list --> user : 导入成功，新便签出现在当前文件夹
+      else saved=false
+        list --> user : 显示 I/O 错误提示
+      end
+    else RESULT_EMPTY
+      list --> user : 空文件提示；不创建便签
+    else RESULT_INVALID_UTF8
+      list --> user : 非 UTF-8 提示；不创建便签
+    else RESULT_TOO_LARGE
+      list --> user : 超过 1 MB 提示；不创建便签
+    else RESULT_IO_ERROR
+      list --> user : I/O 错误提示；不创建便签
+    end
+  end
+end
+
+note over importer : 解析器只负责字节到文本，不访问数据库；\n流由 NotesListActivity 的 AsyncTask 负责关闭。
+
+legend right
+  |= 颜色 |= 参与者状态 |
+  | <back:#E8F5E9>绿色</back> | 新增 |
+  | <back:#FFF3E0>橙色</back> | 修改 |
+  | <back:#ECEFF1>蓝灰</back> | 未改动 / 平台组件 |
+endlegend
+@enduml

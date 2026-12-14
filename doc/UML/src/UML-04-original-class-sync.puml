@@ -1,0 +1,102 @@
+@startuml
+!include _uml-style.puml
+title UML-04 原始关键子系统类图：Google Tasks 同步
+
+class GTaskSyncService {
+  - {static} mSyncTask : GTaskASyncTask
+  - {static} mSyncProgress : String
+  + {static} startSync(activity)
+  + {static} cancelSync(context)
+  + onStartCommand(intent, flags, startId)
+  + sendBroadcast(msg)
+}
+class GTaskASyncTask {
+  - mTaskManager : GTaskManager
+  - mOnCompleteListener : OnCompleteListener
+  + cancelSync()
+  + publishProgess(message)
+  # doInBackground(unused) : Integer
+  # onProgressUpdate(progress)
+  # onPostExecute(result)
+}
+class GTaskManager {
+  - {static} mInstance : GTaskManager
+  - mSyncing : boolean
+  - mCancelled : boolean
+  + {static} getInstance() : GTaskManager
+  + setActivityContext(activity)
+  + sync(context, asyncTask) : int
+  - initGTaskList()
+  - syncContent()
+  - syncFolder()
+  + cancelSync()
+}
+class GTaskClient {
+  - {static} mInstance : GTaskClient
+  + {static} getInstance() : GTaskClient
+  + login(activity) : boolean
+  + getTaskLists() : JSONArray
+  + getTaskList(listGid) : JSONArray
+  + addUpdateNode(node)
+  + commitUpdate()
+  + deleteNode(node)
+}
+abstract class Node {
+  - mGid : String
+  - mName : String
+  - mLastModified : long
+  - mDeleted : boolean
+  + {abstract} getCreateAction(actionId)
+  + {abstract} getUpdateAction(actionId)
+  + {abstract} getSyncAction(cursor) : int
+}
+class Task {
+  - mCompleted : boolean
+  - mNotes : String
+  - mParent : TaskList
+  + setMetaInfo(metaData)
+  + getLocalJSONFromContent()
+}
+class TaskList {
+  - mChildren : ArrayList<Task>
+  + addChildTask(task)
+  + removeChildTask(task)
+  + findChildTaskByGid(gid)
+}
+class MetaData {
+  - mRelatedGid : String
+  + setMeta(gid, metaInfo)
+}
+class SqlNote {
+  - mDataList : ArrayList<SqlData>
+  + setContent(js) : boolean
+  + getContent() : JSONObject
+  + commit(validateVersion)
+  + resetLocalModified()
+}
+class SqlData {
+  + setContent(js)
+  + getContent() : JSONObject
+  + commit(noteId, validateVersion, version)
+}
+class NetworkFailureException <<external>>
+class ActionFailureException <<external>>
+class "Google Tasks" as google <<external>>
+
+GTaskSyncService "1" *-- "0..1" GTaskASyncTask : 启动 / 持有
+GTaskASyncTask "1" --> "1" GTaskManager : doInBackground()
+GTaskManager "1" --> "1" GTaskClient : 单例调用
+GTaskClient ..> Node : 创建 / 更新 / 删除
+Node <|-- Task
+Node <|-- TaskList
+Task <|-- MetaData
+TaskList "1" *-- "0..*" Task : 子任务
+Task "1" o-- "0..1" MetaData : 同步元数据
+GTaskManager ..> SqlNote : 本地映射与提交
+SqlNote "1" *-- "0..*" SqlData : 正文 / 通话数据
+GTaskClient --> google : HTTPS
+GTaskClient ..> NetworkFailureException : 网络失败
+GTaskManager ..> ActionFailureException : 同步动作失败
+
+note bottom of GTaskManager : sync()：登录 → initGTaskList() → syncContent()；\n返回 SUCCESS / NETWORK_ERROR / INTERNAL_ERROR / CANCELLED。
+@enduml
