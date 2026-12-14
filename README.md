@@ -14,8 +14,8 @@ homework/
 ├── doc/
 │   ├── annotations/member-1..6/    # 六人的代码阅读与标注材料
 │   ├── evidence/member-1..6/       # 六项维护任务的个人证据包
-│   ├── report-reading-maintenance/ # 阅读、标注和维护报告
-│   ├── report-quality/             # 质量分析报告及工具原始结果
+│   ├── 开源代码阅读、标注和维护报告/ # 阅读、标注和维护报告
+│   ├── 开源软件的质量分析报告文档/   # 质量分析报告及工具原始结果
 │   ├── ppt/                        # PPT、演示脚本和答辩材料
 │   ├── UML/                        # UML 源文件和导出图
 │   ├── screenshots/                # 最终公共截图和索引
